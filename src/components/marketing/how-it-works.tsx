@@ -37,11 +37,11 @@ export function HowItWorks() {
       const items = gsap.utils.toArray<HTMLElement>("[data-step]");
       items.forEach((el, i) => {
         gsap.from(el, {
-          y: 40, opacity: 0, duration: 0.6, ease: "power2.out",
+          y: 40, opacity: 0, duration: 0.6, ease: "power2.out", immediateRender: false,
           scrollTrigger: { trigger: el, start: "top 80%" },
         });
         gsap.to(el.querySelector("[data-step-line]"), {
-          scaleY: 1, ease: "none",
+          scaleY: 1, ease: "none", immediateRender: false,
           scrollTrigger: { trigger: items[i + 1] ?? el, start: i === items.length - 1 ? "top 90%" : "top center" },
         });
       });

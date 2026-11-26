@@ -36,10 +36,11 @@ export function CommunitySection({ requests }: { requests: CommunityCard[] }) {
     const ctx = gsap.context(() => {
       gsap.from("[data-community-card]", {
         y: 26, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power2.out",
+        immediateRender: false, // never pre-hide content if the trigger doesn't fire
         scrollTrigger: { trigger: root.current, start: "top 75%" },
       });
       gsap.from("[data-community-progress]", {
-        width: 0, duration: 1.1, ease: "power3.out",
+        width: 0, duration: 1.1, ease: "power3.out", immediateRender: false,
         scrollTrigger: { trigger: root.current, start: "top 65%" },
       });
     }, root);

@@ -22,6 +22,7 @@ export function ServicesGrid({ categories }: { categories: GridCategory[] }) {
     const ctx = gsap.context(() => {
       gsap.from("[data-service-card]", {
         y: 28, opacity: 0, duration: 0.55, stagger: 0.05, ease: "power2.out",
+        immediateRender: false, // never pre-hide content if the trigger doesn't fire
         scrollTrigger: { trigger: root.current, start: "top 78%" },
       });
     }, root);

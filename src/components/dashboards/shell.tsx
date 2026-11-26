@@ -115,16 +115,18 @@ export function DashboardShell({
         <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true">
           <button
             aria-label="Close menu"
-            className="absolute inset-0 bg-olive-deep/60"
+            className="absolute inset-0 bg-olive-deep/50 backdrop-blur-sm"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="absolute inset-y-0 left-0 w-72">{sidebar}</div>
+          <div className="absolute inset-y-0 left-0 w-[min(18rem,80vw)] border-r border-olive-line bg-olive-deep/90 shadow-2xl backdrop-blur-2xl [animation:drawer-in_0.28s_ease-out]">
+            {sidebar}
+          </div>
         </div>
       )}
 
       <div className="flex min-h-screen flex-col">
         {/* Top bar */}
-        <header className="sticky top-0 z-40 flex items-center gap-3 border-b border-border bg-cream/90 px-4 py-3 backdrop-blur sm:px-6">
+        <header className="glass-bar sticky top-0 z-40 flex items-center gap-3 px-4 py-3 sm:px-6">
           <button
             className="rounded-md border border-border p-2 lg:hidden"
             onClick={() => setMobileOpen(true)}
@@ -152,7 +154,7 @@ export function DashboardShell({
       {bottomNav && (
         <nav
           aria-label="Bottom navigation"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-olive-line bg-olive-deep pb-[env(safe-area-inset-bottom)] lg:hidden"
+          className="glass-bar-dark fixed inset-x-0 bottom-0 z-40 pb-[env(safe-area-inset-bottom)] lg:hidden"
         >
           <ul className="grid grid-cols-5">
             {bottomNav.map((item) => {

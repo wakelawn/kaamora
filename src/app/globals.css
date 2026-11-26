@@ -137,8 +137,20 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    /* Smooth anchor scrolling with offset for the sticky nav */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+    text-wrap: pretty;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
   }
   ::selection {
     background: #a4c639;
@@ -148,6 +160,29 @@
   :focus-visible {
     outline: 2px solid #a4c639;
     outline-offset: 2px;
+  }
+  /* Site-wide slim scrollbar (WebKit) */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #4c621a66;
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4c621a99;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #4c621a88 transparent;
   }
 }
 
@@ -164,6 +199,13 @@
     }
   }
 
+  /* Drawer entrance for mobile navigation */
+  @keyframes drawer-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
   .text-balance {
     text-wrap: balance;
   }
@@ -174,7 +216,50 @@
     font-weight: 700;
   }
 
-  /* Thin scrollbars for dashboard lists */
+  /*
+   * Frosted glass system — backdrop blur + saturated translucency + hairline
+   * highlight, per the kit's soft-gradient surface treatments.
+   */
+  .glass {
+    background: color-mix(in srgb, #fdfef7 62%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    backdrop-filter: blur(20px) saturate(1.6);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 8px 32px rgba(21, 28, 8, 0.10),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .glass-dark {
+    background: color-mix(in srgb, #151c08 55%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(216, 235, 138, 0.18);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 rgba(245, 249, 220, 0.12);
+  }
+
+  /* Glass bar for sticky headers / floating docks */
+  .glass-bar {
+    background: color-mix(in srgb, #f5f9dc 72%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.7);
+    backdrop-filter: blur(18px) saturate(1.7);
+    border-bottom: 1px solid rgba(21, 28, 8, 0.08);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.5) inset;
+  }
+
+  .glass-bar-dark {
+    background: color-mix(in srgb, #151c08 82%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5);
+    backdrop-filter: blur(18px) saturate(1.5);
+    border-top: 1px solid rgba(216, 235, 138, 0.14);
+  }
+
+  /* Momentum scrolling + thin scrollbar for inner lists (mobile Safari) */
+  .scroll-thin {
+    -webkit-overflow-scrolling: touch;
+  }
   .scroll-thin::-webkit-scrollbar {
     width: 6px;
     height: 6px;

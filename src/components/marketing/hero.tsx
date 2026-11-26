@@ -54,7 +54,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
           <div className="mt-7 space-y-3">
             <div className="flex max-w-xl flex-col gap-2 sm:flex-row">
               <Select defaultValue={cities[0]?.id ?? ""}>
-                <SelectTrigger className="w-full bg-card sm:w-44" aria-label="Select city">
+                <SelectTrigger className="w-full bg-white/60 backdrop-blur-md sm:w-44" aria-label="Select city">
                   <MapPin className="mr-1 h-4 w-4 text-olive-forest" />
                   <SelectValue placeholder="City" />
                 </SelectTrigger>
@@ -73,7 +73,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
                   type="search"
                   placeholder="What needs fixing? e.g. leaking pipe"
                   aria-label="Search services"
-                  className="h-10 w-full rounded-md border border-input bg-card pl-9 pr-3 text-sm outline-none transition-colors focus:border-lime-brand"
+                  className="h-10 w-full rounded-md border border-white/60 bg-white/60 pl-9 pr-3 text-sm shadow-sm outline-none backdrop-blur-md transition-colors focus:border-lime-brand focus:bg-white/85"
                 />
               </form>
             </div>
@@ -115,7 +115,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
           <motion.div
             data-hero-float
             aria-hidden
-            className="absolute -left-3 top-10 hidden rounded-xl border border-olive-line bg-olive-deep/95 p-3 text-cream shadow-xl sm:block lg:-left-10"
+            className="glass-dark absolute -left-3 top-10 hidden rounded-xl p-3 text-cream sm:block lg:-left-10"
             animate={reduced ? undefined : { y: [0, -8, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -128,7 +128,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
           <motion.div
             data-hero-float
             aria-hidden
-            className="absolute -right-2 top-1/3 hidden rounded-xl border border-border bg-card p-3 shadow-xl sm:block lg:-right-6"
+            className="glass absolute -right-2 top-1/3 hidden rounded-xl p-3 sm:block lg:-right-6"
             animate={reduced ? undefined : { y: [0, 9, 0] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.8 }}
           >
@@ -139,7 +139,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
           <motion.div
             data-hero-float
             aria-hidden
-            className="absolute bottom-14 -left-4 hidden rounded-xl border border-border bg-card p-3 shadow-xl sm:block lg:-left-14"
+            className="glass absolute bottom-14 -left-4 hidden rounded-xl p-3 sm:block lg:-left-14"
             animate={reduced ? undefined : { y: [0, -6, 0] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.6 }}
           >

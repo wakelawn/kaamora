@@ -48,7 +48,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       </aside>
 
       {/* Form panel — Cream White surface */}
-      <main className="flex flex-1 flex-col px-5 py-8 sm:px-10 lg:justify-center">
+      <main className="flex flex-1 flex-col px-4 py-8 sm:px-10 lg:justify-center">
         <div className="mb-8 flex items-center justify-between lg:hidden">
           <Link href="/" aria-label="KAAMORA home">
             <KaamoraMark size={44} />
@@ -57,7 +57,15 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             Back to home
           </Link>
         </div>
-        <div className="mx-auto w-full max-w-md">{children}</div>
+        <div className="glass mx-auto w-full max-w-md rounded-2xl p-5 sm:p-8">
+          <div className="mb-6 hidden justify-center lg:flex">
+            <KaamoraLogo href="/" size={40} showTagline dark />
+          </div>
+          {children}
+        </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground lg:hidden">
+          Making Local Work · Jorhat, Assam
+        </p>
       </main>
     </div>
   );

@@ -15,9 +15,10 @@ export function ScrollReveal({ children, className }: { children: React.ReactNod
   useEffect(() => {
     if (reduced || !ref.current) return;
     const ctx = gsap.context(() => {
-      gsap.set(ref.current, { opacity: 0, y: 28 });
-      gsap.to(ref.current, {
-        opacity: 1, y: 0, duration: 0.65, ease: "power2.out",
+      // `from` + immediateRender:false keeps content visible if the
+      // scroll trigger never fires (headless, print, edge browsers).
+      gsap.from(ref.current, {
+        opacity: 0, y: 28, duration: 0.65, ease: "power2.out", immediateRender: false,
         scrollTrigger: { trigger: ref.current, start: "top 82%" },
       });
     }, ref);
