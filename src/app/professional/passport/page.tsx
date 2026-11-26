@@ -47,7 +47,9 @@ export default async function DigitalPassportPage() {
         <Card className="overflow-hidden bg-olive-deep text-cream">
           <CardContent className="p-0">
             <div className="flex items-center justify-between border-b border-olive-line bg-olive-hover/60 px-6 py-4">
-              <span className="brand-wordmark text-sm text-cream">KAAMORA</span>
+              <span className="text-sm font-bold tracking-[0.14em] text-cream">
+                KAAM<span className="text-lime-brand">ORA</span>
+              </span>
               <span className="text-[10px] uppercase tracking-[0.2em] text-lime-brand">Digital Passport</span>
             </div>
             <div className="grid gap-5 px-6 py-6 sm:grid-cols-[1fr_auto]">

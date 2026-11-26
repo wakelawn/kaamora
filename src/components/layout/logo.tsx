@@ -2,36 +2,106 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * KAAMORA brand lockup — K letterform + location pin + house silhouette +
- * wrench, drawn inline so it renders crisply at any size without asset loads.
+ * KAAMORA mark — from the official Brand Identity Kit.
+ * Geometry: a vertical location pin forms the K stem (circular counter,
+ * tapering to a point), two bold chevron bars complete the K, a wrench
+ * crosses the monogram diagonally, and a small house glyph anchors the
+ * base — trust (pin), repair (wrench), home (house).
+ *
+ * variant:
+ *  - "dark"  → deep-olive tile, lime mark, cream wrench/house (dark surfaces)
+ *  - "chip"  → lime tile, deep-olive mark (light surfaces, per kit chip lockup)
  */
-export function KaamoraMark({ className, size = 40 }: { className?: string; size?: number }) {
+export function KaamoraMark({
+  className,
+  size = 40,
+  variant = "dark",
+}: {
+  className?: string;
+  size?: number;
+  variant?: "dark" | "chip";
+}) {
+  const tile = variant === "dark" ? "#151C08" : "#A4C639";
+  const base = variant === "dark" ? "#A4C639" : "#151C08";
+  const contrast = tile; // holes read as cutouts of the tile
+  const accent = variant === "dark" ? "#F5F9DC" : "#151C08"; // wrench + house
+
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 96 96"
+      viewBox="0 0 120 120"
       role="img"
       aria-label="KAAMORA logo"
       className={cn("shrink-0", className)}
     >
-      <rect width="96" height="96" rx="22" className="fill-olive-deep" />
-      <rect x="16" y="23" width="8.5" height="50" rx="3" className="fill-cream" />
-      <g stroke="#F5F9DC" strokeWidth="8" strokeLinecap="round">
-        <line x1="24" y1="47" x2="37" y2="25" />
-        <line x1="24" y1="49" x2="38" y2="71" />
+      <rect width="120" height="120" rx="28" fill={tile} />
+      {/* K stem — location pin */}
+      <g fill={base}>
+        <rect x="24" y="10" width="34" height="52" rx="16" />
+        <path d="M24 50 L41 86 L58 50 Z" stroke={base} strokeWidth="8" strokeLinejoin="round" />
       </g>
-      <path
-        d="M66 16c-12.2 0-21 8.8-21 20.4C45 51.5 66 66 66 66s21-14.5 21-29.6C87 24.8 78.2 16 66 16z"
-        className="fill-lime-brand"
-      />
-      <circle cx="66" cy="36" r="10.5" className="fill-olive-deep" />
-      <path d="M59.5 38.5 66 32.2l6.5 6.3v7.2h-13z" className="fill-cream" />
-      <g stroke="#F5F9DC" fill="none" strokeLinecap="round">
-        <line x1="56" y1="70" x2="73.5" y2="53.5" strokeWidth="4.6" />
-        <circle cx="79.5" cy="48" r="6.2" strokeWidth="3.8" strokeDasharray="30 9" transform="rotate(215 79.5 48)" />
+      <circle cx="41" cy="28" r="9.5" fill={contrast} />
+      {/* K arms — bold chevrons */}
+      <g stroke={base} strokeWidth="16" strokeLinecap="round" fill="none">
+        <line x1="58" y1="46" x2="87" y2="15" />
+        <line x1="58" y1="52" x2="90" y2="93" />
       </g>
+      {/* wrench across the monogram */}
+      <g stroke={accent} fill="none" strokeLinecap="round">
+        <line x1="33" y1="97" x2="79" y2="37" strokeWidth="10" />
+        <circle
+          cx="84"
+          cy="29"
+          r="12"
+          strokeWidth="6.5"
+          strokeDasharray="56.5 18.9"
+          transform="rotate(-38 84 29)"
+        />
+      </g>
+      {/* house glyph */}
+      <path d="M14 92 L24 82.5 L34 92 L34 103 L14 103 Z" fill={accent} />
     </svg>
+  );
+}
+
+/**
+ * Wordmark per the kit: "KAAM" in ink/cream + "ORA" in Fresh Lime,
+ * tagline "Making Local Work." in spaced caps below (optional).
+ */
+export function KaamoraWordmark({
+  dark = false,
+  size = "base",
+  showTagline = false,
+  className,
+}: {
+  dark?: boolean;
+  size?: "base" | "lg";
+  showTagline?: boolean;
+  className?: string;
+}) {
+  return (
+    <span className={cn("flex flex-col leading-none", className)}>
+      <span
+        className={cn(
+          "font-bold tracking-[0.14em]",
+          size === "lg" ? "text-2xl" : "text-base sm:text-lg"
+        )}
+      >
+        <span className={dark ? "text-cream" : "text-olive-deep"}>KAAM</span>
+        <span className="text-lime-brand">ORA</span>
+      </span>
+      {showTagline && (
+        <span
+          className={cn(
+            "mt-1.5 text-[10px] font-medium uppercase tracking-[0.24em]",
+            dark ? "text-cream/70" : "text-olive-forest/80"
+          )}
+        >
+          Making Local Work.
+        </span>
+      )}
+    </span>
   );
 }
 
@@ -54,22 +124,8 @@ export function KaamoraLogo({
       aria-label="KAAMORA home"
       className={cn("flex items-center gap-3 rounded-md focus-visible:outline-2", className)}
     >
-      <KaamoraMark size={size} />
-      <span className="flex flex-col leading-none">
-        <span
-          className={cn(
-            "brand-wordmark text-base tracking-[0.18em] sm:text-lg",
-            dark ? "text-cream" : "text-foreground"
-          )}
-        >
-          KAAMORA
-        </span>
-        {showTagline && (
-          <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.22em] text-lime-brand">
-            Making Local Work
-          </span>
-        )}
-      </span>
+      <KaamoraMark size={size} variant={dark ? "dark" : "chip"} />
+      <KaamoraWordmark dark={dark} showTagline={showTagline} />
     </Link>
   );
 }

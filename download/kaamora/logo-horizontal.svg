@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-label="KAAMORA — Making Local Work.">
+<rect width="560" height="120" rx="28" fill="#151C08"/>
+
+  <rect width="120" height="120" rx="28" fill="#151C08"/>
+  <g fill="#A4C639">
+    <rect x="24" y="10" width="34" height="52" rx="16"/>
+    <path d="M24 50 L41 86 L58 50 Z" stroke="#A4C639" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+  <circle cx="41" cy="28" r="9.5" fill="#151C08"/>
+  <g stroke="#A4C639" stroke-width="16" stroke-linecap="round" fill="none">
+    <line x1="58" y1="46" x2="87" y2="15"/>
+    <line x1="58" y1="52" x2="90" y2="93"/>
+  </g>
+  <g stroke="#F5F9DC" fill="none" stroke-linecap="round">
+    <line x1="33" y1="97" x2="79" y2="37" stroke-width="10"/>
+    <circle cx="84" cy="29" r="12" stroke-width="6.5" stroke-dasharray="56.5 18.9" transform="rotate(-38 84 29)"/>
+  </g>
+  <path d="M14 92 L24 82.5 L34 92 L34 103 L14 103 Z" fill="#F5F9DC"/>
+<text x="150" y="60" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="5.5">
+  <tspan fill="#F5F9DC">KAAM</tspan><tspan fill="#A4C639">ORA</tspan>
+</text>
+<text x="151" y="88" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="4.2" fill="#F5F9DC" opacity="0.72">MAKING LOCAL WORK.</text>
+</svg>

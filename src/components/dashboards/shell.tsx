@@ -63,7 +63,9 @@ export function DashboardShell({
       <div className="flex items-center gap-3 px-5 py-5">
         <KaamoraMark size={36} />
         <div>
-          <p className="brand-wordmark text-sm text-cream">KAAMORA</p>
+          <p className="text-sm font-bold tracking-[0.14em] text-cream">
+            KAAM<span className="text-lime-brand">ORA</span>
+          </p>
           <p className="text-[9px] uppercase tracking-[0.2em] text-lime-brand">{title} Portal</p>
         </div>
       </div>

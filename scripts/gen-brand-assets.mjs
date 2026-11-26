@@ -1,4 +1,6 @@
-// KAAMORA brand asset generator: logo SVGs + PWA PNG icons + web manifest.
+// KAAMORA brand asset generator — mark geometry from the official
+// Brand Identity Kit: pin-K monogram + chevron arms + diagonal wrench +
+// house glyph. Outputs logo SVGs, PWA PNG icons and the web manifest.
 import { mkdirSync, writeFileSync } from "fs";
 import sharp from "sharp";
 
@@ -15,72 +17,59 @@ const C = {
   cream: "#F5F9DC",
 };
 
-// Shared mark: location pin + house silhouette + wrench (repair) motif
-function mark(inner) {
+// Shared mark geometry on a 120×120 grid (matches src/components/layout/logo.tsx)
+function mark({ tile, base, accent }) {
   return `
-  <g>
-    <!-- location pin -->
-    <path d="M66 16c-12.2 0-21 8.8-21 20.4C45 51.5 66 66 66 66s21-14.5 21-29.6C87 24.8 78.2 16 66 16z" fill="${C.lime}"/>
-    <circle cx="66" cy="36" r="10.5" fill="${C.deep}"/>
-    <!-- house silhouette inside pin -->
-    <path d="M59.5 38.5 66 32.2l6.5 6.3v7.2h-13z" fill="${C.cream}"/>
-    <!-- wrench, lower right of pin -->
-    <g stroke="${C.cream}" fill="none" stroke-linecap="round">
-      <line x1="56" y1="70" x2="73.5" y2="53.5" stroke-width="4.6"/>
-      <circle cx="79.5" cy="48" r="6.2" stroke-width="3.8" stroke-dasharray="30 9" transform="rotate(215 79.5 48)"/>
-    </g>
-    ${inner}
-  </g>`;
+  <rect width="120" height="120" rx="28" fill="${tile}"/>
+  <g fill="${base}">
+    <rect x="24" y="10" width="34" height="52" rx="16"/>
+    <path d="M24 50 L41 86 L58 50 Z" stroke="${base}" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+  <circle cx="41" cy="28" r="9.5" fill="${tile}"/>
+  <g stroke="${base}" stroke-width="16" stroke-linecap="round" fill="none">
+    <line x1="58" y1="46" x2="87" y2="15"/>
+    <line x1="58" y1="52" x2="90" y2="93"/>
+  </g>
+  <g stroke="${accent}" fill="none" stroke-linecap="round">
+    <line x1="33" y1="97" x2="79" y2="37" stroke-width="10"/>
+    <circle cx="84" cy="29" r="12" stroke-width="6.5" stroke-dasharray="56.5 18.9" transform="rotate(-38 84 29)"/>
+  </g>
+  <path d="M14 92 L24 82.5 L34 92 L34 103 L14 103 Z" fill="${accent}"/>`;
 }
 
-// Full logo tile: K letterform + mark on deep olive tile
-const logoFull = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="KAAMORA logo">
-  <rect width="96" height="96" rx="22" fill="${C.deep}"/>
-  <!-- K stem -->
-  <rect x="16" y="23" width="8.5" height="50" rx="3" fill="${C.cream}"/>
-  <!-- K arms -->
-  <g stroke="${C.cream}" stroke-width="8" stroke-linecap="round">
-    <line x1="24" y1="47" x2="37" y2="25"/>
-    <line x1="24" y1="49" x2="38" y2="71"/>
-  </g>
-  ${mark("")}
+// Dark tile mark (app icon / favicon / hero surfaces)
+const logoFull = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="KAAMORA logo">
+${mark({ tile: C.deep, base: C.lime, accent: C.cream })}
 </svg>`;
 
-// Standalone mark (favicon / app icon): pin on transparent bg with subtle tile
-const logoMark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="KAAMORA mark">
-  <rect width="96" height="96" rx="22" fill="${C.deep}"/>
-  ${mark("")}
+// Lime chip mark (light surfaces, per kit chip lockup)
+const logoChip = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="KAAMORA mark">
+${mark({ tile: C.lime, base: C.deep, accent: C.deep })}
 </svg>`;
 
-// Horizontal lockup for docs / email
-const logoHorizontal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-label="KAAMORA — Making Local Work">
-  <rect width="420" height="96" rx="22" fill="${C.deep}"/>
-  <rect x="16" y="23" width="8.5" height="50" rx="3" fill="${C.cream}"/>
-  <g stroke="${C.cream}" stroke-width="8" stroke-linecap="round">
-    <line x1="24" y1="47" x2="37" y2="25"/>
-    <line x1="24" y1="49" x2="38" y2="71"/>
-  </g>
-  ${mark("")}
-  <text x="108" y="52" font-family="Helvetica, Arial, sans-serif" font-size="26" font-weight="700" letter-spacing="4.5" fill="${C.cream}">KAAMORA</text>
-  <text x="108" y="72" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="2.5" fill="${C.lime}">MAKING LOCAL WORK</text>
+// Horizontal lockup: dark tile mark + two-tone wordmark + tagline
+const logoHorizontal = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 120" role="img" aria-label="KAAMORA — Making Local Work.">
+<rect width="560" height="120" rx="28" fill="${C.deep}"/>
+${mark({ tile: C.deep, base: C.lime, accent: C.cream })}
+<text x="150" y="60" font-family="Helvetica, Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="5.5">
+  <tspan fill="${C.cream}">KAAM</tspan><tspan fill="${C.lime}">ORA</tspan>
+</text>
+<text x="151" y="88" font-family="Helvetica, Arial, sans-serif" font-size="12" letter-spacing="4.2" fill="${C.cream}" opacity="0.72">MAKING LOCAL WORK.</text>
 </svg>`;
 
 writeFileSync(`${BRAND}/logo.svg`, logoFull);
-writeFileSync(`${BRAND}/logo-mark.svg`, logoMark);
+writeFileSync(`${BRAND}/logo-mark.svg`, logoChip);
 writeFileSync(`${BRAND}/logo-horizontal.svg`, logoHorizontal);
 
-// PWA PNG icons via sharp
+// PWA PNG icons from the dark tile mark
 for (const size of [192, 512]) {
-  await sharp(Buffer.from(logoFull))
-    .resize(size, size)
-    .png()
-    .toFile(`${ICONS}/icon-${size}.png`);
+  await sharp(Buffer.from(logoFull)).resize(size, size).png().toFile(`${ICONS}/icon-${size}.png`);
 }
 await sharp(Buffer.from(logoFull)).resize(180, 180).png().toFile(`${ICONS}/apple-touch-icon.png`);
 
-// Web manifest
+// Web manifest (unchanged brand tokens)
 const manifest = {
-  name: "KAAMORA — Making Local Work",
+  name: "KAAMORA — Making Local Work.",
   short_name: "KAAMORA",
   description:
     "Trusted local professionals for repairs, maintenance and essential services across Tier 2 and Tier 3 India.",
@@ -95,4 +84,4 @@ const manifest = {
   ],
 };
 writeFileSync("/home/z/my-project/public/manifest.webmanifest", JSON.stringify(manifest, null, 2));
-console.log("Brand assets generated");
+console.log("Brand kit assets regenerated (pin-K mark, chip + dark variants, two-tone lockups)");
