@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * KAAMORA design tokens — Making Local Work.
+ * Palette: Deep Olive #151C08 (60%) · Cream White / Soft Lime (30%) · Fresh Lime #A4C639 (10%)
+ * Supporting shade: Forest Olive #4C621A
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Helvetica Neue", var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Raw brand palette — usable as bg-olive-deep, text-lime-brand, etc. */
+  --color-olive-deep: #151c08;
+  --color-olive-forest: #4c621a;
+  --color-olive-mid: #3a4c14;
+  --color-olive-hover: #24300e;
+  --color-olive-line: #2c3a12;
+  --color-lime-brand: #a4c639;
+  --color-lime-bright: #b8d94e;
+  --color-lime-soft: #d8eb8a;
+  --color-lime-tint: #e7f1c0;
+  --color-cream: #f5f9dc;
+  --color-cream-card: #fdfef7;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #f5f9dc;
+  --foreground: #151c08;
+  --card: #fdfef7;
+  --card-foreground: #151c08;
+  --popover: #fdfef7;
+  --popover-foreground: #151c08;
+  --primary: #a4c639;
+  --primary-foreground: #151c08;
+  --secondary: #e7f1c0;
+  --secondary-foreground: #2a330d;
+  --muted: #eff4d8;
+  --muted-foreground: #55613a;
+  --accent: #e4efc4;
+  --accent-foreground: #2a330d;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #dfe7bf;
+  --input: #d8e2b2;
+  --ring: #a4c639;
+  --chart-1: #a4c639;
+  --chart-2: #4c621a;
+  --chart-3: #d8eb8a;
+  --chart-4: #7a9427;
+  --chart-5: #151c08;
+  --sidebar: #151c08;
+  --sidebar-foreground: #eaf2cc;
+  --sidebar-primary: #a4c639;
+  --sidebar-primary-foreground: #151c08;
+  --sidebar-accent: #24300e;
+  --sidebar-accent-foreground: #d8eb8a;
+  --sidebar-border: #2c3a12;
+  --sidebar-ring: #a4c639;
+}
+
+.dark {
+  --background: #101606;
+  --foreground: #eaf2cc;
+  --card: #1a230b;
+  --card-foreground: #eaf2cc;
+  --popover: #1a230b;
+  --popover-foreground: #eaf2cc;
+  --primary: #a4c639;
+  --primary-foreground: #151c08;
+  --secondary: #24300e;
+  --secondary-foreground: #d8eb8a;
+  --muted: #212b0d;
+  --muted-foreground: #a9b584;
+  --accent: #24300e;
+  --accent-foreground: #d8eb8a;
+  --destructive: #e5534b;
+  --destructive-foreground: #ffffff;
+  --border: #2c3a12;
+  --input: #2c3a12;
+  --ring: #a4c639;
+  --chart-1: #a4c639;
+  --chart-2: #d8eb8a;
+  --chart-3: #7a9427;
+  --chart-4: #4c621a;
+  --chart-5: #eaf2cc;
+  --sidebar: #151c08;
+  --sidebar-foreground: #eaf2cc;
+  --sidebar-primary: #a4c639;
+  --sidebar-primary-foreground: #151c08;
+  --sidebar-accent: #24300e;
+  --sidebar-accent-foreground: #d8eb8a;
+  --sidebar-border: #2c3a12;
+  --sidebar-ring: #a4c639;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: #a4c639;
+    color: #151c08;
+  }
+  /* Visible keyboard focus for accessibility */
+  :focus-visible {
+    outline: 2px solid #a4c639;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  /* Respect reduced-motion preferences globally */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* KAAMORA wordmark */
+  .brand-wordmark {
+    letter-spacing: 0.18em;
+    font-weight: 700;
+  }
+
+  /* Thin scrollbars for dashboard lists */
+  .scroll-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scroll-thin::-webkit-scrollbar-thumb {
+    background: #4c621a55;
+    border-radius: 3px;
+  }
+  .scroll-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

@@ -1,0 +1,614 @@
+// KAAMORA — database schema (SQLite demo deployment).
+//
+// Production note: the Supabase/PostgreSQL deployment path lives in
+// supabase/migrations/*.sql with native enums, PostGIS geography columns and
+// row-level security policies. SQLite does not support enums or Json columns,
+// so enum-like fields are Strings validated by zod schemas (src/schemas) and
+// structured payloads are stored in *Json String fields.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Identity ────────────────────────────────────────────────────────────────
+
+model User {
+  id                 String    @id @default(uuid())
+  email              String    @unique
+  passwordHash       String
+  role               String    @default("CUSTOMER") // CUSTOMER | PROFESSIONAL | ADMIN
+  name               String
+  phone              String?
+  avatarUrl          String?
+  cityId             String?
+  onboardingComplete Boolean   @default(false)
+  isActive           Boolean   @default(true)
+  suspendedAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  city                 City?                  @relation(fields: [cityId], references: [id])
+  addresses            CustomerAddress[]
+  professionalProfile  ProfessionalProfile?
+  customerBookings     Booking[]              @relation("CustomerBookings")
+  paymentsMade         Payment[]              @relation("PaymentsMade")
+  paymentsReceived     Payment[]              @relation("PaymentsReceived")
+  reviewsWritten       Review[]               @relation("ReviewsWritten")
+  communityCreated     CommunityRequest[]     @relation("CommunityCreator")
+  communityJoined      CommunityParticipant[]
+  urgentCreated        UrgentRequest[]
+  notifications        Notification[]
+  disputesRaised       Dispute[]              @relation("DisputeRaised")
+  disputesAgainst      Dispute[]              @relation("DisputeAgainst")
+  disputesResolved     Dispute[]              @relation("DisputeResolver")
+  auditLogs            AuditLog[]
+  savedProfessionals   SavedProfessional[]
+  communityShares      QuotationShare[]
+  aiConversations      AiConversation[]
+  resetTokens          PasswordResetToken[]
+  statusHistory        BookingStatusHistory[]
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+// ─── Geography ───────────────────────────────────────────────────────────────
+
+model City {
+  id        String  @id @default(uuid())
+  name      String
+  state     String
+  centerLat Float
+  centerLng Float
+  isActive  Boolean @default(true)
+
+  users          User[]
+  localities     Locality[]
+  addresses      CustomerAddress[]
+  professionals  ProfessionalProfile[]
+  bookings       Booking[]
+  communityRequests CommunityRequest[]
+  urgentRequests UrgentRequest[]
+
+  @@unique([name, state])
+}
+
+model Locality {
+  id         String  @id @default(uuid())
+  cityId     String
+  name       String
+  lat        Float
+  lng        Float
+  isUnderserved Boolean @default(false)
+
+  city              City               @relation(fields: [cityId], references: [id])
+  addresses         CustomerAddress[]
+  professionals     ProfessionalProfile[]
+  bookings          Booking[]
+  communityRequests CommunityRequest[]
+  urgentRequests    UrgentRequest[]
+
+  @@unique([cityId, name])
+  @@index([cityId])
+}
+
+model CustomerAddress {
+  id         String  @id @default(uuid())
+  userId     String
+  label      String  @default("Home")
+  line1      String
+  localityId String?
+  cityId     String?
+  lat        Float
+  lng        Float
+  isDefault  Boolean @default(false)
+  createdAt  DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id])
+  locality Locality? @relation(fields: [localityId], references: [id])
+  city     City?    @relation(fields: [cityId], references: [id])
+  bookings Booking[]
+
+  @@index([userId])
+}
+
+// ─── Professionals ───────────────────────────────────────────────────────────
+
+model ProfessionalProfile {
+  id                  String    @id @default(uuid())
+  userId              String    @unique
+  headline            String    @default("")
+  bio                 String    @default("")
+  experienceYears     Int       @default(0)
+  serviceRadiusKm     Float     @default(8)
+  cityId              String?
+  localityId          String?
+  lat                 Float?
+  lng                 Float?
+  isOnline            Boolean   @default(false)
+  verificationStatus  String    @default("UNVERIFIED") // UNVERIFIED | PENDING | VERIFIED | REJECTED
+  verificationNote    String?
+  verifiedAt          DateTime?
+  completedJobsCount  Int       @default(0)
+  avgRating           Float     @default(0)
+  ratingCount         Int       @default(0)
+  passportCode        String    @unique @default(uuid())
+  profileCompletion   Int       @default(20)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  user        User                     @relation(fields: [userId], references: [id])
+  city        City?                    @relation(fields: [cityId], references: [id])
+  locality    Locality?                @relation(fields: [localityId], references: [id])
+  skills      ProfessionalSkill[]
+  documents   ProfessionalDocument[]
+  availability ProfessionalAvailability[]
+  bookings    Booking[]                @relation("ProfessionalBookings")
+  quotations  Quotation[]
+  reviews     Review[]                 @relation("ReviewsReceived")
+  savedBy     SavedProfessional[]
+  portfolio   PortfolioItem[]
+  urgentAccepted UrgentRequest[]      @relation("UrgentAcceptor")
+  communityAssignments CommunityRequest[] @relation("CommunityProfessional")
+
+  @@index([cityId])
+  @@index([verificationStatus])
+}
+
+model ProfessionalSkill {
+  id             String @id @default(uuid())
+  professionalId String
+  serviceId      String?
+  categoryId     String
+  experienceYears Int   @default(1)
+
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+  category     ServiceCategory     @relation(fields: [categoryId], references: [id])
+  service      Service?            @relation(fields: [serviceId], references: [id])
+
+  @@unique([professionalId, categoryId, serviceId])
+  @@index([professionalId])
+  @@index([categoryId])
+}
+
+model ProfessionalDocument {
+  id             String    @id @default(uuid())
+  professionalId String
+  docType        String // ID_PROOF | ADDRESS_PROOF | SKILL_CERT | PROFILE_PHOTO
+  fileName       String
+  storagePath    String // private storage path — never public
+  mimeType       String
+  status         String    @default("PENDING") // PENDING | APPROVED | REJECTED
+  reviewedBy     String?
+  reviewedAt     DateTime?
+  reviewNote     String?
+  createdAt      DateTime  @default(now())
+
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+
+  @@index([professionalId])
+  @@index([status])
+}
+
+model ProfessionalAvailability {
+  id             String  @id @default(uuid())
+  professionalId String
+  weekday        Int // 0=Sunday … 6=Saturday
+  startMinute    Int // minutes from midnight
+  endMinute      Int
+  isEnabled      Boolean @default(true)
+
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+
+  @@unique([professionalId, weekday, startMinute])
+}
+
+model PortfolioItem {
+  id             String   @id @default(uuid())
+  professionalId String
+  caption        String
+  storagePath    String
+  mimeType       String
+  createdAt      DateTime @default(now())
+
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+
+  @@index([professionalId])
+}
+
+// ─── Catalogue ───────────────────────────────────────────────────────────────
+
+model ServiceCategory {
+  id            String  @id @default(uuid())
+  name          String  @unique
+  slug          String  @unique
+  description   String  @default("")
+  icon          String  @default("wrench") // lucide icon name
+  basePriceFrom Int     @default(0) // indicative labour price in ₹
+  isActive      Boolean @default(true)
+  sortOrder     Int     @default(0)
+  createdAt     DateTime @default(now())
+
+  services          Service[]
+  skills            ProfessionalSkill[]
+  bookings          Booking[]
+  communityRequests CommunityRequest[]
+  urgentRequests    UrgentRequest[]
+}
+
+model Service {
+  id              String  @id @default(uuid())
+  categoryId      String
+  name            String
+  slug            String  @unique
+  description     String  @default("")
+  basePriceFrom   Int     @default(0)
+  durationMinutes Int     @default(60)
+  isActive        Boolean @default(true)
+
+  category          ServiceCategory    @relation(fields: [categoryId], references: [id])
+  skills            ProfessionalSkill[]
+  bookings          Booking[]
+  communityRequests CommunityRequest[]
+  urgentRequests    UrgentRequest[]
+
+  @@index([categoryId])
+}
+
+// ─── Bookings ────────────────────────────────────────────────────────────────
+
+model Booking {
+  id                String    @id @default(uuid())
+  code              String    @unique // human-friendly KMB-XXXXXX
+  customerId        String
+  professionalId    String?
+  serviceId         String
+  categoryId        String
+  kind              String    @default("STANDARD") // STANDARD | FIXNOW | COMMUNITY
+  status            String    @default("REQUESTED")
+  // REQUESTED → ACCEPTED → QUOTATION_SUBMITTED → QUOTATION_APPROVED → SCHEDULED
+  //   → PROFESSIONAL_EN_ROUTE → IN_PROGRESS → COMPLETED → PAYMENT_CONFIRMED → REVIEWED
+  // side states: CANCELLED | REJECTED | DISPUTED | RESCHEDULED
+  problemDescription String
+  photosJson        String    @default("[]")
+  addressText       String
+  cityId            String
+  localityId        String?
+  lat               Float
+  lng               Float
+  scheduledAt       DateTime?
+  rescheduledFrom   DateTime?
+  acceptedAt        DateTime?
+  completedAt       DateTime?
+  paymentConfirmedAt DateTime?
+  cancellationReason String?
+  aiConversationId  String?
+  communityRequestId String? @unique
+  urgentRequestId   String? @unique
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  customer      User                  @relation("CustomerBookings", fields: [customerId], references: [id])
+  professional  ProfessionalProfile?  @relation("ProfessionalBookings", fields: [professionalId], references: [id])
+  service       Service               @relation(fields: [serviceId], references: [id])
+  category      ServiceCategory       @relation(fields: [categoryId], references: [id])
+  city          City                  @relation(fields: [cityId], references: [id])
+  locality      Locality?             @relation(fields: [localityId], references: [id])
+  address       CustomerAddress?      @relation(fields: [addressId], references: [id])
+  addressId     String?
+  statusHistory BookingStatusHistory[]
+  quotations    Quotation[]
+  payment       Payment?
+  review        Review?
+  dispute       Dispute?
+  communityRequest CommunityRequest?  @relation(fields: [communityRequestId], references: [id])
+  urgentRequest UrgentRequest?        @relation(fields: [urgentRequestId], references: [id])
+
+  @@index([customerId, status])
+  @@index([professionalId, status])
+  @@index([status])
+  @@index([categoryId])
+  @@index([cityId])
+}
+
+model BookingStatusHistory {
+  id             String   @id @default(uuid())
+  bookingId      String
+  fromStatus     String?
+  toStatus       String
+  changedByRole  String
+  changedByUserId String?
+  note           String?
+  createdAt      DateTime @default(now())
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+  actor   User?   @relation(fields: [changedByUserId], references: [id])
+
+  @@index([bookingId])
+}
+
+model Quotation {
+  id             String    @id @default(uuid())
+  bookingId      String?
+  professionalId String
+  labourTotal    Float     @default(0)
+  materialTotal  Float     @default(0)
+  total          Float     @default(0)
+  status         String    @default("SUBMITTED") // SUBMITTED | APPROVED | REJECTED
+  note           String?
+  validUntil     DateTime?
+  createdAt      DateTime  @default(now())
+
+  booking     Booking?        @relation(fields: [bookingId], references: [id])
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+  items       QuotationItem[]
+  groupShares QuotationShare[]
+
+  @@index([bookingId])
+}
+
+model QuotationItem {
+  id          String @id @default(uuid())
+  quotationId String
+  kind        String // LABOUR | MATERIAL
+  description String
+  qty         Float  @default(1)
+  unitPrice   Float
+  lineTotal   Float
+
+  quotation Quotation @relation(fields: [quotationId], references: [id])
+
+  @@index([quotationId])
+}
+
+// Per-participant share of a community group quotation
+model QuotationShare {
+  id                String   @id @default(uuid())
+  quotationId       String
+  communityRequestId String
+  participantUserId  String
+  shareAmount        Float
+  status             String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  decidedAt          DateTime?
+
+  quotation Quotation         @relation(fields: [quotationId], references: [id])
+  participant User            @relation(fields: [participantUserId], references: [id])
+  communityRequest CommunityRequest @relation(fields: [communityRequestId], references: [id])
+
+  @@unique([quotationId, participantUserId])
+  @@index([communityRequestId])
+}
+
+// ─── Payments ────────────────────────────────────────────────────────────────
+
+model Payment {
+  id              String    @id @default(uuid())
+  bookingId       String?   @unique
+  payerId         String
+  payeeId         String?
+  amount          Float
+  currency        String    @default("INR")
+  method          String    @default("DEMO") // RAZORPAY | DEMO | CASH
+  status          String    @default("CREATED") // CREATED | PAID | FAILED | REFUNDED
+  providerOrderId String?
+  providerPaymentId String?
+  signature       String?
+  idempotencyKey  String    @unique
+  isDemo          Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  booking Booking? @relation(fields: [bookingId], references: [id])
+  payer   User     @relation("PaymentsMade", fields: [payerId], references: [id])
+  payee   User?    @relation("PaymentsReceived", fields: [payeeId], references: [id])
+
+  @@index([payerId])
+  @@index([status])
+}
+
+// ─── Reviews ─────────────────────────────────────────────────────────────────
+
+model Review {
+  id             String   @id @default(uuid())
+  bookingId      String   @unique
+  customerId     String
+  professionalId String
+  rating         Int // 1..5
+  comment        String   @default("")
+  reply          String?
+  repliedAt      DateTime?
+  createdAt      DateTime @default(now())
+
+  booking      Booking             @relation(fields: [bookingId], references: [id])
+  customer     User                @relation("ReviewsWritten", fields: [customerId], references: [id])
+  professional ProfessionalProfile @relation("ReviewsReceived", fields: [professionalId], references: [id])
+
+  @@index([professionalId])
+}
+
+// ─── Community Fix ───────────────────────────────────────────────────────────
+
+model CommunityRequest {
+  id                 String    @id @default(uuid())
+  code               String    @unique
+  creatorId          String
+  categoryId         String
+  serviceId          String?
+  cityId             String
+  localityId         String
+  title              String
+  description        String
+  targetParticipants Int       @default(4)
+  currentParticipants Int      @default(1)
+  deadline           DateTime
+  status             String    @default("OPEN")
+  // OPEN | GROUPED | PROFESSIONAL_ASSIGNED | QUOTATION_SUBMITTED | IN_PROGRESS | COMPLETED | CANCELLED
+  proposedSavingsPct Float?
+  professionalId     String?
+  groupQuotationId   String?
+  bookingId          String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  creator      User                   @relation("CommunityCreator", fields: [creatorId], references: [id])
+  category     ServiceCategory        @relation(fields: [categoryId], references: [id])
+  service      Service?               @relation(fields: [serviceId], references: [id])
+  city         City                   @relation(fields: [cityId], references: [id])
+  locality     Locality               @relation(fields: [localityId], references: [id])
+  participants CommunityParticipant[]
+  professional ProfessionalProfile?   @relation("CommunityProfessional", fields: [professionalId], references: [id])
+  shares       QuotationShare[]
+  booking      Booking?
+  disputes     Dispute[]
+
+  @@index([cityId, localityId, status])
+  @@index([status])
+}
+
+model CommunityParticipant {
+  id               String    @id @default(uuid())
+  requestId        String
+  userId           String
+  addressText      String    @default("")
+  shareApproved    Boolean?
+  shareAmount      Float?
+  joinedAt         DateTime  @default(now())
+
+  request CommunityRequest @relation(fields: [requestId], references: [id])
+  user    User             @relation(fields: [userId], references: [id])
+
+  @@unique([requestId, userId])
+  @@index([requestId])
+}
+
+// ─── FixNow urgent network ───────────────────────────────────────────────────
+
+model UrgentRequest {
+  id                    String    @id @default(uuid())
+  code                  String    @unique
+  customerId            String
+  categoryId            String
+  serviceId             String?
+  description           String
+  addressText           String
+  cityId                String
+  localityId            String?
+  lat                   Float
+  lng                   Float
+  status                String    @default("OPEN")
+  // OPEN | ACCEPTED | EN_ROUTE | IN_PROGRESS | COMPLETED | CANCELLED | EXPIRED
+  acceptedProfessionalId String?
+  acceptedAt            DateTime?
+  arrivalWindowMinutes  Int?
+  bookingId             String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  customer   User                @relation(fields: [customerId], references: [id])
+  category   ServiceCategory     @relation(fields: [categoryId], references: [id])
+  service    Service?            @relation(fields: [serviceId], references: [id])
+  city       City                @relation(fields: [cityId], references: [id])
+  locality   Locality?           @relation(fields: [localityId], references: [id])
+  professional ProfessionalProfile? @relation("UrgentAcceptor", fields: [acceptedProfessionalId], references: [id])
+  booking    Booking?
+
+  @@index([status])
+  @@index([cityId])
+}
+
+// ─── AI assistant ────────────────────────────────────────────────────────────
+
+model AiConversation {
+  id           String   @id @default(uuid())
+  userId       String?
+  sessionKey   String
+  messagesJson String   @default("[]")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([sessionKey])
+}
+
+// ─── Platform ops ────────────────────────────────────────────────────────────
+
+model Notification {
+  id       String   @id @default(uuid())
+  userId   String
+  type     String // BOOKING | COMMUNITY | URGENT | PAYMENT | SYSTEM | VERIFICATION
+  title    String
+  body     String
+  linkUrl  String?
+  isRead   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, isRead])
+}
+
+model Dispute {
+  id                 String    @id @default(uuid())
+  bookingId          String?   @unique
+  communityRequestId String?
+  raisedById         String
+  againstUserId      String?
+  reason             String
+  status             String    @default("OPEN") // OPEN | UNDER_REVIEW | RESOLVED | REJECTED
+  resolution         String?
+  resolvedById       String?
+  resolvedAt         DateTime?
+  createdAt          DateTime  @default(now())
+
+  booking          Booking?          @relation(fields: [bookingId], references: [id])
+  communityRequest CommunityRequest? @relation(fields: [communityRequestId], references: [id])
+  raisedBy         User              @relation("DisputeRaised", fields: [raisedById], references: [id])
+  against          User?             @relation("DisputeAgainst", fields: [againstUserId], references: [id])
+  resolver         User?             @relation("DisputeResolver", fields: [resolvedById], references: [id])
+
+  @@index([status])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  actorUserId  String?
+  action       String
+  entityType   String
+  entityId     String?
+  metadataJson String?
+  createdAt    DateTime @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([actorUserId])
+  @@index([entityType, entityId])
+}
+
+model SavedProfessional {
+  id             String   @id @default(uuid())
+  userId         String
+  professionalId String
+  createdAt      DateTime @default(now())
+
+  user         User                @relation(fields: [userId], references: [id])
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+
+  @@unique([userId, professionalId])
+}
