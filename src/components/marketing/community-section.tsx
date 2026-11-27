@@ -65,8 +65,8 @@ export function CommunitySection({ requests }: { requests: CommunityCard[] }) {
             className="flex flex-col rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md"
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-tint px-2.5 py-1 text-xs font-semibold text-olive-forest">
-                <Tag className="h-3 w-3" /> {r.categoryName}
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-tint px-2.5 py-1 text-xs font-semibold text-lime-soft">
+                <Tag className="h-3 w-3 text-lime-brand" /> {r.categoryName}
               </span>
               <span className="text-xs font-medium text-muted-foreground">{statusLabel[r.status] ?? r.status}</span>
             </div>
@@ -78,7 +78,7 @@ export function CommunitySection({ requests }: { requests: CommunityCard[] }) {
             <div className="mt-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <Users className="h-3.5 w-3.5 text-olive-forest" />
+                  <Users className="h-3.5 w-3.5 text-lime-brand" />
                   {r.participants} of {r.target} households
                 </span>
                 <span className="flex items-center gap-1.5 text-muted-foreground">

@@ -119,11 +119,11 @@ export default async function ServicesPage({
         </section>
 
         {/* filters */}
-        <section className="border-b border-border bg-card py-4 text-olive-deep" aria-label="Filters">
+        <section className="border-b border-border bg-[#0B2B26]/70 py-4 text-cream backdrop-blur-md" aria-label="Filters">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 sm:px-6">
             <a
               href="/services"
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${!categorySlug ? "border-olive-forest bg-lime-tint text-olive-deep" : "border-border bg-cream text-olive-deep hover:border-olive-forest/50"}`}
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${!categorySlug ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}
             >
               All categories
             </a>
@@ -131,7 +131,7 @@ export default async function ServicesPage({
               <a
                 key={c.slug}
                 href={`/services?category=${c.slug}`}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${categorySlug === c.slug ? "border-olive-forest bg-lime-tint text-olive-deep" : "border-border bg-cream text-olive-deep hover:border-olive-forest/50"}`}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${categorySlug === c.slug ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}
               >
                 {c.name}
               </a>
@@ -139,13 +139,13 @@ export default async function ServicesPage({
             <div className="ml-auto flex items-center gap-2">
               <a
                 href={withParam(sp, "minRating", sp.minRating === "4" ? undefined : "4")}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${sp.minRating === "4" ? "border-olive-forest bg-lime-tint text-olive-deep" : "border-border bg-cream text-olive-deep hover:border-olive-forest/50"}`}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${sp.minRating === "4" ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}
               >
                 4★ &amp; above
               </a>
               <a
                 href={withParam(sp, "onlineOnly", onlineOnly ? undefined : "true")}
-                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${onlineOnly ? "border-olive-forest bg-lime-tint text-olive-deep" : "border-border bg-cream text-olive-deep hover:border-olive-forest/50"}`}
+                className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${onlineOnly ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}
               >
                 Online now
               </a>
@@ -154,7 +154,7 @@ export default async function ServicesPage({
         </section>
 
         {/* professionals */}
-        <section className="bg-cream py-12 text-olive-deep" aria-label="Available professionals">
+        <section className="bg-[#031314] py-10 text-cream" aria-label="Available professionals">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="flex items-end justify-between gap-4">
               <div>
@@ -186,7 +186,7 @@ export default async function ServicesPage({
         </section>
 
         {/* services under category */}
-        <section className="border-t border-border bg-card py-12 text-olive-deep" aria-label="Service catalogue">
+        <section className="border-t border-border bg-[#0B2B26]/65 py-10 text-cream" aria-label="Service catalogue">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <h2 className="text-xl font-semibold tracking-tight">Service catalogue &amp; indicative pricing</h2>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -194,13 +194,13 @@ export default async function ServicesPage({
                 <a
                   key={s.id}
                   href={`/services?category=${s.category.slug}&service=${s.slug}`}
-                  className="flex items-center justify-between rounded-xl border border-border bg-cream p-4 transition-colors hover:border-olive-forest"
+                  className="flex items-center justify-between rounded-xl border border-[#8EB69B]/20 bg-[#031314]/70 p-4 transition-colors hover:border-lime-brand"
                 >
                   <div>
-                    <p className="text-sm font-semibold">{s.name}</p>
+                    <p className="text-sm font-semibold text-cream">{s.name}</p>
                     <p className="mt-0.5 text-xs text-muted-foreground">{s.category.name}</p>
                   </div>
-                  <p className="text-sm font-semibold tabular-nums text-olive-forest">from ₹{s.basePriceFrom}</p>
+                  <p className="text-sm font-semibold tabular-nums text-lime-brand">from ₹{s.basePriceFrom}</p>
                 </a>
               ))}
             </div>

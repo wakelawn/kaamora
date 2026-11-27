@@ -65,7 +65,7 @@ export function HowItWorks() {
               )}
             </div>
             <div className="pb-2">
-              <p className="text-xs font-semibold tabular-nums text-olive-forest">
+              <p className="text-xs font-semibold tabular-nums text-lime-brand">
                 Step {i + 1}
               </p>
               <h3 className="mt-1 text-lg font-semibold sm:text-xl">{step.title}</h3>

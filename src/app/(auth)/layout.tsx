@@ -43,19 +43,19 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         </p>
       </aside>
 
-      {/* Form panel — Cream White surface */}
-      <main className="flex flex-1 flex-col bg-cream px-4 py-8 text-olive-deep sm:px-10 lg:justify-center">
+      {/* Form panel — Frosted dark surface */}
+      <main className="flex flex-1 flex-col bg-[#031314] px-4 py-8 text-cream sm:px-10 lg:justify-center">
         <div className="mb-8 flex items-center justify-between lg:hidden">
           <Link href="/" aria-label="KAAMORA home">
-            <KaamoraMark size={44} />
+            <KaamoraMark size={44} variant="dark" />
           </Link>
-          <Link href="/" className="text-sm font-medium text-olive-forest hover:underline">
+          <Link href="/" className="text-sm font-medium text-lime-brand hover:underline">
             Back to home
           </Link>
         </div>
-        <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-cream-card p-5 text-olive-deep shadow-sm sm:p-8">
+        <div className="mx-auto w-full max-w-md rounded-2xl border border-[#8EB69B]/20 bg-[#0B2B26]/65 p-5 text-cream shadow-[0_16px_48px_rgba(3,19,20,0.55),inset_0_1px_0_rgba(218,241,222,0.10)] backdrop-blur-xl sm:p-8">
           <div className="mb-6 hidden justify-center lg:flex">
-            <KaamoraLogo href="/" size={40} showTagline />
+            <KaamoraLogo href="/" size={40} showTagline dark />
           </div>
           {children}
         </div>

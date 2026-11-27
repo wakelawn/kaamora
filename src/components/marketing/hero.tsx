@@ -30,21 +30,21 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
   }, [reduced]);
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-transparent pb-16 pt-16 text-cream sm:pb-24 sm:pt-24">
+    <section ref={root} className="relative flex min-h-[calc(100vh-7.5rem)] items-center overflow-hidden bg-transparent py-6 text-cream">
       {/* Subtle center vignette so typography stays crisp over the full-page GradientASCII */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(3,19,20,0.58)_0%,rgba(3,19,20,0.20)_62%,transparent_100%)]"
       />
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <p data-hero-label className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/25 bg-[#0B2B26]/55 px-4 py-1.5 text-xs font-medium text-lime-soft backdrop-blur-xl shadow-[inset_0_1px_0_rgba(218,241,222,0.12)]">
+        <p data-hero-label className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/25 bg-[#0B2B26]/55 px-3.5 py-1 text-xs font-medium text-lime-soft backdrop-blur-xl shadow-[inset_0_1px_0_rgba(218,241,222,0.12)]">
           <span className="h-2 w-2 rounded-full bg-lime-brand" />
           Jorhat, Assam · Verified Local Trades
         </p>
 
         <h1
           data-hero-word
-          className="mt-4 text-cream"
+          className="mt-3 text-cream"
         >
           <ParticleText
             text={"Better Services.\nCloser to Home."}
@@ -64,23 +64,23 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
             repelRadius={120}
             idleDrift={0.7}
             trigger="hover"
-            fontSize="clamp(2.25rem, 6.2vw, 4.5rem)"
+            fontSize="clamp(2.1rem, 5.5vw, 4.1rem)"
             fontWeight={800}
             fontFamily="inherit"
             glow
-            className="h-[180px] sm:h-[220px] lg:h-[240px]"
+            className="h-[135px] sm:h-[165px] lg:h-[185px]"
           />
         </h1>
 
-        <p data-hero-sub className="mx-auto mt-6 max-w-[52ch] text-base leading-relaxed text-cream/85 sm:text-lg">
+        <p data-hero-sub className="mx-auto mt-2 max-w-[52ch] text-sm leading-relaxed text-cream/85 sm:text-base">
           Trusted plumbers, electricians, carpenters and technicians in your neighbourhood — with
           line-item quotations approved before work starts.
         </p>
 
         {/* Centered unified frosted glass search bar */}
-        <div className="mx-auto mt-9 flex max-w-2xl flex-col gap-2 rounded-xl border border-[#8EB69B]/25 bg-[#0B2B26]/55 p-1.5 text-cream shadow-[0_16px_48px_rgba(3,19,20,0.55),inset_0_1px_0_rgba(218,241,222,0.14)] backdrop-blur-2xl sm:flex-row sm:items-center">
+        <div className="mx-auto mt-5 flex max-w-2xl flex-col gap-2 rounded-xl border border-[#8EB69B]/25 bg-[#0B2B26]/55 p-1.5 text-cream shadow-[0_16px_48px_rgba(3,19,20,0.55),inset_0_1px_0_rgba(218,241,222,0.14)] backdrop-blur-2xl sm:flex-row sm:items-center">
           <Select defaultValue={cities[0]?.id ?? ""}>
-            <SelectTrigger className="h-11 w-full border-0 bg-olive-hover font-medium text-cream shadow-none sm:w-44" aria-label="Select city">
+            <SelectTrigger className="h-10 w-full border-0 bg-olive-hover font-medium text-cream shadow-none sm:w-44" aria-label="Select city">
               <MapPin className="mr-1.5 h-4 w-4 shrink-0 text-lime-brand" />
               <SelectValue placeholder="City" />
             </SelectTrigger>
@@ -99,7 +99,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
               type="search"
               placeholder="What needs fixing? e.g. leaking pipe, inverter, AC"
               aria-label="Search services"
-              className="h-11 w-full rounded-lg bg-transparent pl-9 pr-3 text-sm text-cream placeholder:text-cream/55 outline-none"
+              className="h-10 w-full rounded-lg bg-transparent pl-9 pr-3 text-sm text-cream placeholder:text-cream/55 outline-none"
             />
             <Button type="submit" size="sm" className="h-9 shrink-0 px-5 font-semibold">
               Search
@@ -107,19 +107,19 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
           </form>
         </div>
 
-        <div data-hero-cta className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <div data-hero-cta className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
           <Link href="/services">
-            <Button size="lg" className="min-w-40 font-semibold">
+            <Button size="default" className="min-w-36 font-semibold">
               <Wrench className="mr-2 h-4 w-4" /> Book a Service
             </Button>
           </Link>
           <a href="#ai-assistant">
-            <Button size="lg" variant="outline" className="border-lime-brand/40 bg-olive-deep/60 text-lime-soft backdrop-blur-md hover:bg-olive-hover hover:text-lime-soft">
+            <Button size="default" variant="outline" className="border-lime-brand/40 bg-olive-deep/60 text-lime-soft backdrop-blur-md hover:bg-olive-hover hover:text-lime-soft">
               <Sparkles className="mr-2 h-4 w-4 text-lime-brand" /> AI Fix Assistant
             </Button>
           </a>
           <a href="#directory">
-            <Button size="lg" variant="ghost" className="text-cream/85 hover:bg-olive-hover/70 hover:text-lime-soft">
+            <Button size="default" variant="ghost" className="text-cream/85 hover:bg-olive-hover/70 hover:text-lime-soft">
               Full Directory <ArrowDown className="ml-1.5 h-4 w-4" />
             </Button>
           </a>

@@ -38,10 +38,10 @@ export default async function PassportPublicPage({
   const initials = profile.user.name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
 
   return (
-    <div className="flex min-h-screen flex-col bg-cream text-olive-deep">
-      <header className="border-b border-border bg-cream">
+    <div className="flex min-h-screen flex-col bg-[#031314] text-cream">
+      <header className="border-b border-border bg-[#031314]">
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
-          <KaamoraLogo size={34} />
+          <KaamoraLogo size={34} dark />
           <p className="hidden items-center gap-1.5 text-xs font-medium text-muted-foreground sm:flex">
             <QrCode className="h-4 w-4" /> Digital Passport · scanned view
           </p>
@@ -76,10 +76,10 @@ export default async function PassportPublicPage({
 
         <div className="mx-auto max-w-4xl space-y-8 px-4 py-10 sm:px-6">
           <section>
-            <h2 className="text-base font-semibold text-olive-deep">Verified skills</h2>
+            <h2 className="text-base font-semibold text-cream">Verified skills</h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {profile.skills.map((s) => (
-                <span key={s.id} className="rounded-full bg-lime-tint px-3 py-1.5 text-sm font-medium text-olive-forest">
+                <span key={s.id} className="rounded-full border border-[#8EB69B]/25 bg-[#163832] px-3 py-1.5 text-sm font-medium text-cream">
                   {s.category.name} · {s.experienceYears}y
                 </span>
               ))}
@@ -88,11 +88,11 @@ export default async function PassportPublicPage({
           </section>
 
           <section>
-            <h2 className="text-base font-semibold text-olive-deep">Working hours</h2>
+            <h2 className="text-base font-semibold text-cream">Working hours</h2>
             <ul className="mt-3 grid grid-cols-2 gap-2 text-sm tabular-nums sm:grid-cols-4">
               {profile.availability.map((a) => (
                 <li key={a.id} className="rounded-lg border border-border bg-card p-3 text-center">
-                  <p className="font-medium">{WEEKDAYS[a.weekday]}</p>
+                  <p className="font-medium text-cream">{WEEKDAYS[a.weekday]}</p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {String(Math.floor(a.startMinute / 60)).padStart(2, "0")}:{String(a.startMinute % 60).padStart(2, "0")}–
                     {String(Math.floor(a.endMinute / 60)).padStart(2, "0")}:{String(a.endMinute % 60).padStart(2, "0")}
@@ -104,7 +104,7 @@ export default async function PassportPublicPage({
           </section>
 
           <section>
-            <h2 className="text-base font-semibold text-olive-deep">Reviews from KAAMORA customers</h2>
+            <h2 className="text-base font-semibold text-cream">Reviews from KAAMORA customers</h2>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               {profile.reviews.map((r) => (
                 <div key={r.id} className="rounded-xl border border-border bg-card p-4">

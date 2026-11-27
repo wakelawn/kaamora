@@ -44,7 +44,7 @@ export function ProfessionalCard({ pro, bookHref = "/services" }: { pro: Profess
                 {pro.name}
               </Link>
               {pro.verificationStatus === "VERIFIED" && (
-                <BadgeCheck className="h-4 w-4 shrink-0 text-olive-forest" aria-label="Verified professional" />
+                <BadgeCheck className="h-4 w-4 shrink-0 text-lime-brand" aria-label="Verified professional" />
               )}
             </div>
             <p className="truncate text-xs text-muted-foreground">{pro.headline}</p>
@@ -80,13 +80,13 @@ export function ProfessionalCard({ pro, bookHref = "/services" }: { pro: Profess
           <VerificationBadge status={pro.verificationStatus} />
           <div className="flex items-center gap-2">
             {pro.isOnline && (
-              <span className="flex items-center gap-1.5 text-[11px] font-medium text-olive-forest">
+              <span className="flex items-center gap-1.5 text-[11px] font-medium text-lime-brand">
                 <span className="h-1.5 w-1.5 rounded-full bg-lime-brand" /> Online
               </span>
             )}
             <Link
               href={bookHref}
-              className="rounded-md bg-olive-deep px-3 py-1.5 text-xs font-semibold text-lime-soft transition-colors hover:bg-olive-forest"
+              className="rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-colors hover:opacity-90"
             >
               View &amp; book
             </Link>

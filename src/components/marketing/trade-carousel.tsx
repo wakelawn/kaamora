@@ -42,7 +42,7 @@ export function TradeCarousel({ categories }: { categories: GridCategory[] }) {
 
   return (
     <div className="relative">
-      <div className="mx-auto mb-6 flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto mb-4 flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <p className="inline-flex items-center gap-2 text-xs font-medium text-lime-soft/85">
           <MoveHorizontal className="h-4 w-4 text-lime-brand" aria-hidden />
           Click &amp; drag or use arrows to explore trades

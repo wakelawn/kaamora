@@ -3,19 +3,19 @@ import { cn } from "@/lib/utils";
 import type { BookingStatus, CommunityStatus, UrgentStatus, VerificationStatus } from "@/lib/constants";
 
 const BOOKING_STYLES: Record<string, string> = {
-  REQUESTED: "bg-muted text-olive-deep border-border",
-  ACCEPTED: "bg-lime-tint text-olive-forest border-lime-brand/40",
-  QUOTATION_SUBMITTED: "bg-amber-100 text-amber-900 border-amber-300",
-  QUOTATION_APPROVED: "bg-lime-tint text-olive-forest border-lime-brand",
-  SCHEDULED: "bg-lime-tint text-olive-forest border-lime-brand",
-  RESCHEDULED: "bg-amber-50 text-amber-800 border-amber-200",
-  PROFESSIONAL_EN_ROUTE: "bg-olive-forest text-cream border-olive-forest",
-  IN_PROGRESS: "bg-olive-deep text-cream border-olive-deep",
+  REQUESTED: "bg-muted text-cream border-border",
+  ACCEPTED: "bg-lime-tint text-lime-soft border-lime-brand/40",
+  QUOTATION_SUBMITTED: "bg-amber-950/70 text-amber-200 border-amber-500/40",
+  QUOTATION_APPROVED: "bg-lime-tint text-lime-soft border-lime-brand/50",
+  SCHEDULED: "bg-lime-tint text-lime-soft border-lime-brand/50",
+  RESCHEDULED: "bg-amber-950/60 text-amber-200 border-amber-500/35",
+  PROFESSIONAL_EN_ROUTE: "bg-olive-forest text-cream border-lime-brand/40",
+  IN_PROGRESS: "bg-olive-deep text-cream border-lime-brand/40",
   COMPLETED: "bg-lime-brand text-olive-deep border-lime-brand",
-  PAYMENT_CONFIRMED: "bg-lime-tint text-olive-forest border-lime-brand",
-  REVIEWED: "bg-olive-forest text-cream border-olive-forest",
+  PAYMENT_CONFIRMED: "bg-lime-tint text-lime-soft border-lime-brand/50",
+  REVIEWED: "bg-olive-forest text-cream border-lime-brand/40",
   CANCELLED: "bg-muted text-muted-foreground border-border line-through",
-  REJECTED: "bg-destructive/10 text-destructive border-destructive/30",
+  REJECTED: "bg-destructive/15 text-red-300 border-destructive/40",
   DISPUTED: "bg-destructive text-destructive-foreground border-destructive",
 };
 
@@ -46,10 +46,10 @@ export function StatusBadge({ status, className }: { status: string; className?:
 
 export function VerificationBadge({ status, className }: { status: string; className?: string }) {
   const map: Record<VerificationStatus, { label: string; cls: string }> = {
-    VERIFIED: { label: "Verified", cls: "bg-lime-tint text-olive-forest border-lime-brand" },
-    PENDING: { label: "Verification pending", cls: "bg-amber-100 text-amber-900 border-amber-300" },
+    VERIFIED: { label: "Verified", cls: "bg-lime-tint text-lime-soft border-lime-brand/50" },
+    PENDING: { label: "Verification pending", cls: "bg-amber-950/70 text-amber-200 border-amber-500/40" },
     UNVERIFIED: { label: "Unverified", cls: "bg-muted text-muted-foreground border-border" },
-    REJECTED: { label: "Verification rejected", cls: "bg-destructive/10 text-destructive border-destructive/30" },
+    REJECTED: { label: "Verification rejected", cls: "bg-destructive/15 text-red-300 border-destructive/40" },
   };
   const v = map[status as VerificationStatus] ?? map.UNVERIFIED;
   return (
@@ -61,11 +61,11 @@ export function VerificationBadge({ status, className }: { status: string; class
 
 export function CommunityStatusBadge({ status }: { status: CommunityStatus | string }) {
   const map: Record<string, { label: string; cls: string }> = {
-    OPEN: { label: "Open to join", cls: "bg-lime-tint text-olive-forest border-lime-brand" },
-    GROUPED: { label: "Group ready", cls: "bg-lime-tint text-olive-forest border-lime-brand/50" },
-    PROFESSIONAL_ASSIGNED: { label: "Professional assigned", cls: "bg-olive-forest text-cream border-olive-forest" },
-    QUOTATION_SUBMITTED: { label: "Quotation submitted", cls: "bg-amber-100 text-amber-900 border-amber-300" },
-    IN_PROGRESS: { label: "Work in progress", cls: "bg-olive-deep text-cream border-olive-deep" },
+    OPEN: { label: "Open to join", cls: "bg-lime-tint text-lime-soft border-lime-brand/50" },
+    GROUPED: { label: "Group ready", cls: "bg-lime-tint text-lime-soft border-lime-brand/50" },
+    PROFESSIONAL_ASSIGNED: { label: "Professional assigned", cls: "bg-olive-forest text-cream border-lime-brand/40" },
+    QUOTATION_SUBMITTED: { label: "Quotation submitted", cls: "bg-amber-950/70 text-amber-200 border-amber-500/40" },
+    IN_PROGRESS: { label: "Work in progress", cls: "bg-olive-deep text-cream border-lime-brand/40" },
     COMPLETED: { label: "Completed", cls: "bg-lime-brand text-olive-deep border-lime-brand" },
     CANCELLED: { label: "Cancelled", cls: "bg-muted text-muted-foreground border-border" },
   };
@@ -75,10 +75,10 @@ export function CommunityStatusBadge({ status }: { status: CommunityStatus | str
 
 export function UrgentStatusBadge({ status }: { status: UrgentStatus | string }) {
   const map: Record<string, { label: string; cls: string }> = {
-    OPEN: { label: "Awaiting professional", cls: "bg-destructive/10 text-destructive border-destructive/40" },
-    ACCEPTED: { label: "Accepted — on the way", cls: "bg-lime-tint text-olive-forest border-lime-brand" },
-    EN_ROUTE: { label: "En route", cls: "bg-olive-forest text-cream border-olive-forest" },
-    IN_PROGRESS: { label: "Repair in progress", cls: "bg-olive-deep text-cream border-olive-deep" },
+    OPEN: { label: "Awaiting professional", cls: "bg-destructive/15 text-red-300 border-destructive/40" },
+    ACCEPTED: { label: "Accepted — on the way", cls: "bg-lime-tint text-lime-soft border-lime-brand/50" },
+    EN_ROUTE: { label: "En route", cls: "bg-olive-forest text-cream border-lime-brand/40" },
+    IN_PROGRESS: { label: "Repair in progress", cls: "bg-olive-deep text-cream border-lime-brand/40" },
     COMPLETED: { label: "Completed", cls: "bg-lime-brand text-olive-deep border-lime-brand" },
     CANCELLED: { label: "Cancelled", cls: "bg-muted text-muted-foreground border-border" },
     EXPIRED: { label: "Expired", cls: "bg-muted text-muted-foreground border-border" },
