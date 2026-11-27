@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, LogIn, Sparkles } from "lucide-react";
-import { KaamoraLogo } from "@/components/layout/logo";
+import { KaamoraLogo, KaamoraMark, KaamoraWordmark } from "@/components/layout/logo";
 import { Button } from "@/components/ui/button";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger,
@@ -42,14 +42,17 @@ export function MarketingNav({ user }: { user: NavUser }) {
       )}
     >
       <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
-        <KaamoraLogo size={36} />
+        <Link href="/" aria-label="KAAMORA home" className="flex items-center gap-3 rounded-md focus-visible:outline-2">
+          <KaamoraMark size={36} variant="chip" />
+          <KaamoraWordmark dark />
+        </Link>
 
         <ul className="hidden items-center gap-1 xl:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <Link
                 href={l.href}
-                className="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+                className="whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-cream/80 transition-colors hover:bg-olive-hover hover:text-cream"
               >
                 {l.label}
               </Link>
@@ -59,7 +62,7 @@ export function MarketingNav({ user }: { user: NavUser }) {
 
         <div className="flex items-center gap-2">
           <Link href="/#ai-assistant" className="hidden lg:block">
-            <Button variant="ghost" size="sm" className="text-olive-forest">
+            <Button variant="ghost" size="sm" className="text-soft-lime">
               <Sparkles className="mr-1.5 h-4 w-4" /> AI Fix Assistant
             </Button>
           </Link>

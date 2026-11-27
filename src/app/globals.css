@@ -63,9 +63,15 @@
 }
 
 :root {
+  /*
+   * Brand colour composition — 60 / 30 / 10 rule from the identity kit:
+   *   60% Deep Olive  #151C08  → page canvas, bands, chrome (dominant)
+   *   30% Cream White #F5F9DC  → cards, forms, content surfaces
+   *   10% Fresh Lime  #A4C639  → primary actions, accents, highlights
+   */
   --radius: 0.75rem;
-  --background: #f5f9dc;
-  --foreground: #151c08;
+  --background: #151c08;
+  --foreground: #f5f9dc;
   --card: #fdfef7;
   --card-foreground: #151c08;
   --popover: #fdfef7;
@@ -78,16 +84,16 @@
   --muted-foreground: #55613a;
   --accent: #e4efc4;
   --accent-foreground: #2a330d;
-  --destructive: #b3261e;
+  --destructive: #e5534b;
   --destructive-foreground: #ffffff;
-  --border: #dfe7bf;
-  --input: #d8e2b2;
+  --border: #2c3a12;
+  --input: #2c3a12;
   --ring: #a4c639;
   --chart-1: #a4c639;
-  --chart-2: #4c621a;
-  --chart-3: #d8eb8a;
-  --chart-4: #7a9427;
-  --chart-5: #151c08;
+  --chart-2: #d8eb8a;
+  --chart-3: #7a9427;
+  --chart-4: #4c621a;
+  --chart-5: #eaf2cc;
   --sidebar: #151c08;
   --sidebar-foreground: #eaf2cc;
   --sidebar-primary: #a4c639;
@@ -240,13 +246,13 @@
       inset 0 1px 0 rgba(245, 249, 220, 0.12);
   }
 
-  /* Glass bar for sticky headers / floating docks */
+  /* Glass bar for sticky headers / floating docks (dark chrome on olive canvas) */
   .glass-bar {
-    background: color-mix(in srgb, #f5f9dc 72%, transparent);
+    background: color-mix(in srgb, #151c08 72%, transparent);
     -webkit-backdrop-filter: blur(18px) saturate(1.7);
     backdrop-filter: blur(18px) saturate(1.7);
-    border-bottom: 1px solid rgba(21, 28, 8, 0.08);
-    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.5) inset;
+    border-bottom: 1px solid rgba(216, 235, 138, 0.14);
+    box-shadow: 0 1px 0 0 rgba(245, 249, 220, 0.06) inset;
   }
 
   .glass-bar-dark {

@@ -87,7 +87,7 @@ export default function LoginForm() {
       </p>
 
       <div className="mt-8 rounded-lg border border-border bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
-        <p className="font-semibold text-foreground">Demo accounts (buildathon)</p>
+        <p className="font-semibold text-olive-deep">Demo accounts (buildathon)</p>
         <p className="mt-1">customer@demo.kaamora.in · professional@demo.kaamora.in · admin@demo.kaamora.in</p>
         <p>Password for all: Demo@1234</p>
       </div>

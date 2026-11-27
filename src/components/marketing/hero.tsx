@@ -32,9 +32,9 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
   }, [reduced]);
 
   return (
-    <section ref={root} className="relative overflow-hidden bg-cream">
-      {/* brand backdrop — Deep Olive panel behind the portrait */}
-      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-olive-deep lg:block" />
+    <section ref={root} className="relative overflow-hidden bg-olive-deep text-cream">
+      {/* brand backdrop — Forest Olive glow behind the portrait */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-gradient-to-l from-olive-forest/50 via-olive-forest/20 to-transparent lg:block" />
       <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pb-16 pt-10 sm:px-6 lg:min-h-[calc(100vh-4rem)] lg:grid-cols-2 lg:items-center lg:gap-8 lg:pb-20">
         {/* Left */}
         <div className="relative z-10">
@@ -43,10 +43,10 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
             Your trusted local service network
           </p>
           <h1 className="mt-5 text-4xl font-bold leading-[1.06] tracking-tight sm:text-5xl xl:text-6xl">
-            <span data-hero-word className="block">Better Services.</span>
-            <span data-hero-word className="mt-1 block text-olive-forest">Closer to Home.</span>
+            <span data-hero-word className="block text-cream">Better Services.</span>
+            <span data-hero-word className="mt-1 block text-lime-soft">Closer to Home.</span>
           </h1>
-          <p data-hero-sub className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p data-hero-sub className="mt-5 max-w-lg text-base leading-relaxed text-cream/70 sm:text-lg">
             Find trusted local professionals for everyday repairs, maintenance and essential
             services — wherever you call home.
           </p>
@@ -85,12 +85,12 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
                 </Button>
               </Link>
               <Link href="/#find-work">
-                <Button size="lg" variant="outline" className="min-w-40 border-olive-forest text-olive-forest">
+                <Button size="lg" variant="outline" className="min-w-40 border-lime-soft/50 text-lime-soft hover:bg-lime-soft/10 hover:text-lime-soft">
                   Find Work <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
               <a href="#ai-assistant" className="inline-flex">
-                <Button size="lg" variant="ghost" className="text-olive-forest">
+                <Button size="lg" variant="ghost" className="text-soft-lime">
                   <Sparkles className="mr-2 h-4 w-4" /> AI Fix Assistant
                 </Button>
               </a>

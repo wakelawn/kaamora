@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import type { BookingStatus, CommunityStatus, UrgentStatus, VerificationStatus } from "@/lib/constants";
 
 const BOOKING_STYLES: Record<string, string> = {
-  REQUESTED: "bg-muted text-foreground border-border",
+  REQUESTED: "bg-muted text-olive-deep border-border",
   ACCEPTED: "bg-lime-tint text-olive-forest border-lime-brand/40",
   QUOTATION_SUBMITTED: "bg-amber-100 text-amber-900 border-amber-300",
   QUOTATION_APPROVED: "bg-lime-tint text-olive-forest border-lime-brand",

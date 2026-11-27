@@ -88,15 +88,15 @@ export default async function LandingPage() {
         <Hero cities={cities.map((c) => ({ id: c.id, name: c.name, state: c.state }))} />
 
         {/* 03 · Services */}
-        <section id="services" aria-labelledby="services-heading" className="bg-cream py-16 sm:py-20">
+        <section id="services" aria-labelledby="services-heading" className="bg-olive-deep py-16 text-cream sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <ScrollReveal>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-olive-forest">Services</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lime-soft">Services</p>
                 <h2 id="services-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
                   Everyday expertise, one neighbourhood away.
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-base leading-relaxed text-cream/70">
                   Twelve categories covering the repairs and maintenance that smaller-city homes and shops
                   actually need — with indicative starting prices and professionals who work where you live.
                 </p>
@@ -146,16 +146,16 @@ export default async function LandingPage() {
         </section>
 
         {/* 05 · Community Fix */}
-        <section id="community-fix" aria-labelledby="community-heading" className="bg-cream py-16 sm:py-20">
+        <section id="community-fix" aria-labelledby="community-heading" className="bg-olive-deep py-16 text-cream sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <ScrollReveal>
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-olive-forest">Community Fix</p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lime-soft">Community Fix</p>
                   <h2 id="community-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
                     Better Together. More Affordable.
                   </h2>
-                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  <p className="mt-4 text-base leading-relaxed text-cream/70">
                     Neighbours in the same locality combine similar needs into one coordinated booking —
                     one visit, one group quotation, individual approval for every household. Savings
                     appear only when a professional actually quotes for the group.
@@ -187,7 +187,7 @@ export default async function LandingPage() {
         </section>
 
         {/* 07 · Find Work */}
-        <section id="find-work" aria-labelledby="find-work-heading" className="bg-cream py-16 sm:py-20">
+        <section id="find-work" aria-labelledby="find-work-heading" className="bg-olive-deep py-16 text-cream sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <h2 id="find-work-heading" className="sr-only">Find work with KAAMORA</h2>
             <FindWork />
@@ -217,15 +217,15 @@ export default async function LandingPage() {
         </section>
 
         {/* 09 · City impact */}
-        <section id="city-impact" aria-labelledby="city-heading" className="bg-cream py-16 sm:py-20">
+        <section id="city-impact" aria-labelledby="city-heading" className="bg-olive-deep py-16 text-cream sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <ScrollReveal>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-olive-forest">City impact</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lime-soft">City impact</p>
                 <h2 id="city-heading" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
                   Where the work is — and where it isn&apos;t yet.
                 </h2>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-base leading-relaxed text-cream/70">
                   Demand and professional coverage across Jorhat, anonymized and seeded with
                   demonstration data. Underserved localities (dashed rings) guide where KAAMORA
                   recruits next.

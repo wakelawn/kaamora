@@ -121,8 +121,8 @@ export default function RegisterForm() {
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">
           By continuing you agree to KAAMORA&apos;s{" "}
-          <Link href="/terms" className="underline hover:text-foreground">Terms of Service</Link> and{" "}
-          <Link href="/privacy" className="underline hover:text-foreground">Privacy Policy</Link>.
+          <Link href="/terms" className="underline hover:text-olive-deep">Terms of Service</Link> and{" "}
+          <Link href="/privacy" className="underline hover:text-olive-deep">Privacy Policy</Link>.
         </p>
       </form>
 

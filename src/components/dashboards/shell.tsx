@@ -139,7 +139,7 @@ export function DashboardShell({
           </div>
           <Link
             href="/"
-            className="hidden items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted sm:flex"
+            className="hidden items-center gap-1.5 rounded-md border border-olive-line px-3 py-1.5 text-xs font-medium text-cream/70 hover:bg-olive-hover sm:flex"
           >
             <ExternalLink className="h-3.5 w-3.5" /> Public site
           </Link>

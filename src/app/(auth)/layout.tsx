@@ -53,17 +53,17 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           <Link href="/" aria-label="KAAMORA home">
             <KaamoraMark size={44} />
           </Link>
-          <Link href="/" className="text-sm font-medium text-olive-forest hover:underline">
+          <Link href="/" className="text-sm font-medium text-lime-soft hover:underline">
             Back to home
           </Link>
         </div>
-        <div className="glass mx-auto w-full max-w-md rounded-2xl p-5 sm:p-8">
+        <div className="mx-auto w-full max-w-md rounded-2xl border border-white/40 bg-cream-card/95 p-5 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:p-8">
           <div className="mb-6 hidden justify-center lg:flex">
             <KaamoraLogo href="/" size={40} showTagline dark />
           </div>
           {children}
         </div>
-        <p className="mt-6 text-center text-xs text-muted-foreground lg:hidden">
+        <p className="mt-6 text-center text-xs text-cream/60 lg:hidden">
           Making Local Work · Jorhat, Assam
         </p>
       </main>
