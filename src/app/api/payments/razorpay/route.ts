@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { createHmac, randomBytes } from "crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { db } from "@/lib/db";
 import { getActiveUser } from "@/lib/auth";
 import { ok, fail, unauthorized, handleRouteError } from "@/lib/api";
@@ -92,16 +92,27 @@ export async function PUT(req: NextRequest) {
     }
 
     const keySecret = process.env.RAZORPAY_KEY_SECRET;
-    const payment = await db.payment.findUnique({ where: { bookingId } });
     const quotation = await db.quotation.findFirst({ where: { bookingId, status: "APPROVED" }, orderBy: { createdAt: "desc" } });
     if (!quotation) return fail("No approved quotation.", 409);
 
-    let verified = false;
-    if (keySecret && razorpaySignature) {
+    if (keySecret) {
+      if (
+        typeof razorpayOrderId !== "string" ||
+        typeof razorpayPaymentId !== "string" ||
+        typeof razorpaySignature !== "string" ||
+        !razorpayOrderId ||
+        !razorpayPaymentId ||
+        !razorpaySignature
+      ) {
+        return fail("Missing Razorpay payment signature fields.", 400);
+      }
       const expected = createHmac("sha256", keySecret)
         .update(`${razorpayOrderId}|${razorpayPaymentId}`)
         .digest("hex");
-      verified = expected === razorpaySignature;
+      const expectedBuf = Buffer.from(expected, "hex");
+      const providedBuf = Buffer.from(razorpaySignature, "hex");
+      const verified =
+        expectedBuf.length === providedBuf.length && timingSafeEqual(expectedBuf, providedBuf);
       if (!verified) return fail("Payment signature verification failed.", 400);
     }
 

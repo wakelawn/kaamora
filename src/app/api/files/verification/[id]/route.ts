@@ -29,9 +29,9 @@ export async function GET(_req: NextRequest, { params }: Params) {
     const isAdmin = user.role === "ADMIN";
     if (!isOwner && !isAdmin) return forbidden("You do not have access to this document.");
 
-    const baseDir = path.resolve(process.env.UPLOAD_DIR ?? "/home/z/my-project/uploads");
+    const baseDir = path.resolve(process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads"));
     const resolved = path.resolve(doc.storagePath);
-    if (!resolved.startsWith(baseDir) || !existsSync(resolved)) {
+    if (!resolved.startsWith(baseDir + path.sep) || !existsSync(resolved)) {
       return fail("File missing from storage.", 404);
     }
 

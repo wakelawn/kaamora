@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import path from "path";
 import { db } from "@/lib/db";
 import { requireRole } from "@/lib/auth";
 import { onboardingSchema } from "@/schemas/auth";
@@ -87,15 +88,16 @@ export async function POST(req: NextRequest) {
     if (!user || !user.professionalProfile) return forbidden("Only professional accounts can submit documents.");
     const { docType, fileName, tempRef, mimeType } = await req.json();
     if (!["ID_PROOF", "ADDRESS_PROOF", "SKILL_CERT"].includes(docType)) return fail("Unknown document type.");
-    const match = /^verification:(.+)$/.exec(String(tempRef));
+    const match = /^verification:([0-9a-f-]{36}\.(?:jpg|png|webp|pdf))$/i.exec(String(tempRef));
     if (!match) return fail("Invalid upload reference.");
 
+    const baseDir = path.resolve(process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads"));
     const doc = await db.professionalDocument.create({
       data: {
         professionalId: user.professionalProfile.id,
         docType,
         fileName: String(fileName ?? "document"),
-        storagePath: `${process.env.UPLOAD_DIR ?? "/home/z/my-project/uploads"}/verification/${match[1]}`,
+        storagePath: path.join(baseDir, "verification", match[1]),
         mimeType: String(mimeType ?? "application/octet-stream"),
         status: "PENDING",
       },

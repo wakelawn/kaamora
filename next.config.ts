@@ -11,6 +11,7 @@ const csp = [
   `img-src 'self' data: blob: https://*.tile.openstreetmap.org https://*.tile.openstreetmap.de`,
   `connect-src 'self' https://api.razorpay.com https://*.tile.openstreetmap.org`,
   `font-src 'self' data:`,
+  `object-src 'none'`,
   `frame-ancestors 'none'`,
   `base-uri 'self'`,
   `form-action 'self'`,

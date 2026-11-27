@@ -10,8 +10,12 @@ import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, ROLES, type Role } from "@/lib/constants";
 
+const rawSecret = process.env.AUTH_SECRET;
+if (process.env.NODE_ENV === "production" && !rawSecret) {
+  throw new Error("AUTH_SECRET environment variable must be set in production.");
+}
 const secret = new TextEncoder().encode(
-  process.env.AUTH_SECRET ?? "kaamora-dev-secret-change-me-in-production"
+  rawSecret ?? "kaamora-dev-secret-change-me-in-production"
 );
 
 export type SessionPayload = {

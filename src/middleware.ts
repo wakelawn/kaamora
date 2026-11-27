@@ -2,8 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { SESSION_COOKIE } from "@/lib/constants";
 
+const rawSecret = process.env.AUTH_SECRET;
+if (process.env.NODE_ENV === "production" && !rawSecret) {
+  throw new Error("AUTH_SECRET environment variable must be set in production.");
+}
 const secret = new TextEncoder().encode(
-  process.env.AUTH_SECRET ?? "kaamora-dev-secret-change-me-in-production"
+  rawSecret ?? "kaamora-dev-secret-change-me-in-production"
 );
 
 const ROLE_HOME: Record<string, string> = {

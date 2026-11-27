@@ -24,6 +24,9 @@ export async function POST(req: NextRequest) {
       data: { passwordHash: await hashPassword(password) },
     });
     await db.passwordResetToken.update({ where: { id: record.id }, data: { usedAt: new Date() } });
+    if (!user.isActive || user.suspendedAt) {
+      return fail("This account has been suspended. Contact KAAMORA support.", 403);
+    }
     await setSessionCookie({ sub: user.id, role: user.role as Role, email: user.email, name: user.name });
 
     const redirectTo = user.role === "ADMIN" ? "/admin" : user.role === "PROFESSIONAL" ? "/professional" : "/customer";

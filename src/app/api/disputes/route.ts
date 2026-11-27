@@ -21,6 +21,35 @@ export async function POST(req: NextRequest) {
       return fail("A booking or community request is required.", 422);
     }
 
+    if (body.bookingId) {
+      const booking = await db.booking.findUnique({
+        where: { id: body.bookingId },
+        select: { customerId: true, professionalId: true },
+      });
+      if (!booking) return fail("Booking not found.", 404);
+      const isParticipant =
+        booking.customerId === user.id ||
+        (user.professionalProfile?.id != null && booking.professionalId === user.professionalProfile.id);
+      if (!isParticipant && user.role !== "ADMIN") {
+        return forbidden("You are not a participant in this booking.");
+      }
+    }
+
+    if (body.communityRequestId) {
+      const reqRecord = await db.communityRequest.findUnique({
+        where: { id: body.communityRequestId },
+        include: { participants: { where: { userId: user.id }, select: { id: true } } },
+      });
+      if (!reqRecord) return fail("Community request not found.", 404);
+      const isMember =
+        reqRecord.creatorId === user.id ||
+        reqRecord.participants.length > 0 ||
+        (user.professionalProfile?.id != null && reqRecord.professionalId === user.professionalProfile.id);
+      if (!isMember && user.role !== "ADMIN") {
+        return forbidden("You are not a participant in this community request.");
+      }
+    }
+
     const dispute = await db.dispute.create({
       data: {
         bookingId: body.bookingId ?? null,

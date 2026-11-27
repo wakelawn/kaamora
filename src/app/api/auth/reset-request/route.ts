@@ -29,11 +29,15 @@ export async function POST(req: NextRequest) {
       data: { userId: user.id, tokenHash, expiresAt: new Date(Date.now() + 30 * 60_000) },
     });
 
+    const isDev = process.env.NODE_ENV !== "production";
     return ok({
       success: true,
       message: "If that email is registered, a reset link has been created.",
-      demoResetUrl: `/reset-password?token=${token}`,
-      demoNotice: "DEMO MODE: no email/SMS provider is configured, so the reset link is shown here. Configure an email provider in production.",
+      ...(isDev && {
+        demoResetUrl: `/reset-password?token=${token}`,
+        demoNotice:
+          "DEMO MODE: no email/SMS provider is configured, so the reset link is shown here in development.",
+      }),
     });
   } catch (err) {
     return handleRouteError(err);
