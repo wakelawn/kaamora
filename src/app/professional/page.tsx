@@ -56,11 +56,15 @@ export default async function ProfessionalOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-olive-line bg-olive-deep p-5 text-cream shadow-sm sm:p-6">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Namaskar, {dash.user.name.split(" ")[0]}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {profile.isOnline ? "You're online — new requests will reach you." : "You're offline. Go online to receive job requests."}
+          <span className="inline-flex items-center gap-2 rounded-full border border-lime-brand/30 bg-olive-hover px-2.5 py-0.5 text-xs font-medium text-lime-soft">
+            <span className={profile.isOnline ? "h-2 w-2 rounded-full bg-lime-brand" : "h-2 w-2 rounded-full bg-cream/40"} />
+            {profile.isOnline ? "Online · Receiving requests" : "Offline"}
+          </span>
+          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-cream">Namaskar, {dash.user.name.split(" ")[0]}</h2>
+          <p className="mt-1 text-sm text-cream/75">
+            {profile.isOnline ? "New customer requests in your service area will appear below." : "Go online to receive new job requests and FixNow alerts."}
           </p>
         </div>
         <OnlineToggle initial={profile.isOnline} />
@@ -69,11 +73,13 @@ export default async function ProfessionalOverviewPage() {
       <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {cards.map((c) => (
           <Link key={c.label} href={c.href}>
-            <Card className="h-full transition-colors hover:border-lime-brand">
+            <Card className="h-full border-border bg-card transition-colors hover:border-olive-forest">
               <CardContent className="p-4">
-                <c.Icon className="h-4 w-4 text-olive-forest" aria-hidden />
-                <p className="mt-2 text-xl font-bold">{c.value}</p>
-                <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{c.label}</p>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lime-tint text-olive-forest">
+                  <c.Icon className="h-4 w-4" aria-hidden />
+                </span>
+                <p className="mt-3 text-xl font-bold tabular-nums text-olive-deep">{c.value}</p>
+                <p className="mt-0.5 text-xs leading-tight text-muted-foreground">{c.label}</p>
               </CardContent>
             </Card>
           </Link>
@@ -83,7 +89,7 @@ export default async function ProfessionalOverviewPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="new-requests">
           <div className="flex items-center justify-between">
-            <h3 id="new-requests" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+            <h3 id="new-requests" className="text-sm font-semibold text-olive-deep">
               New requests matching your skills
             </h3>
             <Link href="/professional/jobs" className="text-xs font-semibold text-olive-forest hover:underline">View all</Link>
@@ -95,9 +101,9 @@ export default async function ProfessionalOverviewPage() {
                   <li key={b.id} className="flex items-center justify-between gap-3 px-4 py-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">{b.service.name}</p>
-                      <p className="text-xs text-muted-foreground">{b.customer.name} · {b.addressText.slice(0, 40)}…</p>
+                      <p className="truncate text-xs text-muted-foreground">{b.customer.name} · {b.addressText}</p>
                     </div>
-                    <Link href="/professional/jobs" className="flex items-center gap-1 text-xs font-semibold text-olive-forest hover:underline">
+                    <Link href="/professional/jobs" className="flex shrink-0 items-center gap-1 text-xs font-semibold text-olive-forest hover:underline">
                       Open <ArrowRight className="h-3 w-3" />
                     </Link>
                   </li>
@@ -111,7 +117,7 @@ export default async function ProfessionalOverviewPage() {
         </section>
 
         <section aria-labelledby="profile-status">
-          <h3 id="profile-status" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          <h3 id="profile-status" className="text-sm font-semibold text-olive-deep">
             Profile status
           </h3>
           <Card className="mt-3">

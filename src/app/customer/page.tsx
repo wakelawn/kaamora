@@ -54,21 +54,23 @@ export default async function CustomerOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Greeting + quick actions */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-olive-line bg-olive-deep p-5 text-cream shadow-sm sm:p-6">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight">Welcome back, {user.name.split(" ")[0]}</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <h2 className="text-2xl font-bold tracking-tight text-cream">Welcome back, {user.name.split(" ")[0]}</h2>
+          <p className="mt-1 text-sm text-cream/75">
             {upcoming.length > 0
               ? `You have ${upcoming.length} active service ${upcoming.length === 1 ? "request" : "requests"}.`
               : "No active requests — what can we fix for you today?"}
           </p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Link href="/customer/services">
-            <Button size="sm"><PlusCircle className="mr-1.5 h-4 w-4" /> Book a service</Button>
+            <Button size="sm" className="font-semibold"><PlusCircle className="mr-1.5 h-4 w-4" /> Book a service</Button>
           </Link>
           <Link href="/customer/fixnow">
-            <Button size="sm" variant="outline"><Sparkles className="mr-1.5 h-4 w-4" /> Urgent repair</Button>
+            <Button size="sm" variant="outline" className="border-lime-soft/40 bg-transparent text-lime-soft hover:bg-olive-hover hover:text-lime-soft">
+              <Sparkles className="mr-1.5 h-4 w-4" /> Urgent repair
+            </Button>
           </Link>
         </div>
       </div>
@@ -76,7 +78,7 @@ export default async function CustomerOverviewPage() {
       {/* Upcoming bookings */}
       <section aria-labelledby="upcoming-heading">
         <div className="flex items-center justify-between">
-          <h3 id="upcoming-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+          <h3 id="upcoming-heading" className="text-sm font-semibold text-olive-deep">
             Upcoming bookings
           </h3>
           <Link href="/customer/bookings" className="text-xs font-semibold text-olive-forest hover:underline">

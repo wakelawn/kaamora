@@ -31,8 +31,8 @@ export function ProfessionalCard({ pro, bookHref = "/services" }: { pro: Profess
     .toUpperCase();
 
   return (
-    <Card className="h-full transition-shadow hover:shadow-md">
-      <CardContent className="p-5">
+    <Card className="h-full border-border transition-colors hover:border-olive-forest">
+      <CardContent className="flex h-full flex-col p-5">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12 border">
             <AvatarImage src={pro.avatarUrl ?? undefined} alt={pro.name} />
@@ -76,7 +76,7 @@ export function ProfessionalCard({ pro, bookHref = "/services" }: { pro: Profess
           </p>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-dashed border-border pt-3.5">
+        <div className="mt-auto flex items-center justify-between border-t border-border pt-3.5">
           <VerificationBadge status={pro.verificationStatus} />
           <div className="flex items-center gap-2">
             {pro.isOnline && (

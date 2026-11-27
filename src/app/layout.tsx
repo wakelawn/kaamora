@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/toaster";
 import { ServiceWorkerRegistration } from "@/components/layout/service-worker";
@@ -7,6 +7,13 @@ import { ServiceWorkerRegistration } from "@/components/layout/service-worker";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
@@ -29,8 +36,8 @@ export const metadata: Metadata = {
   authors: [{ name: "KAAMORA" }],
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/brand/logo-mark.svg", type: "image/svg+xml" }],
-    apple: "/icons/icon-192.png",
+    icon: [{ url: "/icons/icon-192.png", type: "image/png" }],
+    apple: "/icons/apple-touch-icon.png",
   },
   openGraph: {
     title: "KAAMORA — Making Local Work",
@@ -42,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#151C08",
+  themeColor: "#031314",
   width: "device-width",
   initialScale: 1,
 };
@@ -55,7 +62,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
+        className={`${inter.variable} ${jakarta.variable} antialiased bg-background text-foreground min-h-screen flex flex-col`}
       >
         {children}
         <Toaster />

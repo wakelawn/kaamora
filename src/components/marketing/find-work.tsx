@@ -66,8 +66,7 @@ export function FindWork() {
         </div>
       </ScrollReveal>
       <ScrollReveal className="lg:pl-6">
-        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-olive-forest">For professionals</p>
-        <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="text-3xl font-bold tracking-[-0.02em] text-cream sm:text-4xl">
           Your skill. Your city. Your business.
         </h2>
         <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">
@@ -77,11 +76,11 @@ export function FindWork() {
         <ul className="mt-7 grid gap-5 sm:grid-cols-2">
           {BENEFITS.map((b) => (
             <li key={b.title} className="flex gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-olive-deep">
-                <b.Icon className="h-4.5 w-4.5 text-lime-brand" aria-hidden />
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-olive-line bg-card text-lime-brand">
+                <b.Icon className="h-4 w-4" aria-hidden />
               </span>
               <div>
-                <p className="text-sm font-semibold">{b.title}</p>
+                <p className="text-sm font-semibold text-cream">{b.title}</p>
                 <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{b.body}</p>
               </div>
             </li>
@@ -89,7 +88,7 @@ export function FindWork() {
         </ul>
         <div className="mt-8">
           <Link href="/register">
-            <Button size="lg">
+            <Button size="lg" className="font-semibold">
               Become a KAAMORA Professional <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
@@ -105,10 +104,12 @@ export function TrustSafety() {
       <ScrollReveal>
         <div className="grid gap-4 sm:grid-cols-2">
           {TRUST.map((t) => (
-            <div key={t.title} className="rounded-2xl border border-olive-line bg-olive-hover/40 p-5">
-              <t.Icon className="h-5 w-5 text-lime-brand" aria-hidden />
-              <h3 className="mt-3 text-sm font-semibold text-soft-lime">{t.title}</h3>
-              <p className="mt-2 text-xs leading-relaxed text-cream/70">{t.body}</p>
+            <div key={t.title} className="rounded-2xl border border-olive-line bg-olive-deep p-5">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-olive-line bg-card text-lime-brand">
+                <t.Icon className="h-4 w-4" aria-hidden />
+              </span>
+              <h3 className="mt-3 text-sm font-semibold text-lime-soft">{t.title}</h3>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t.body}</p>
             </div>
           ))}
         </div>

@@ -20,7 +20,7 @@ const COMPANY_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-olive-deep text-cream">
+    <footer className="mt-auto border-t border-[#8EB69B]/18 bg-[#031314]/80 text-cream backdrop-blur-xl">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
@@ -36,13 +36,13 @@ export function SiteFooter() {
             Hyperlocal services for India&apos;s Tier 2 and Tier 3 cities — trusted professionals, community
             bookings and urgent repairs, starting in Jorhat, Assam.
           </p>
-          <p className="inline-flex items-center gap-2 rounded-full bg-olive-forest/60 px-3 py-1.5 text-xs font-medium text-soft-lime">
+          <p className="inline-flex items-center gap-2 rounded-full bg-olive-forest/60 px-3 py-1.5 text-xs font-medium text-lime-soft">
             <ShieldCheck className="h-3.5 w-3.5" /> Demo build — data shown is seeded for demonstration
           </p>
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-soft-lime">Services</p>
+          <p className="text-sm font-semibold text-lime-soft">Services</p>
           <ul className="mt-4 space-y-2.5">
             {SERVICE_LINKS.map((l) => (
               <li key={l.href}>
@@ -55,7 +55,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-soft-lime">Company</p>
+          <p className="text-sm font-semibold text-lime-soft">Company</p>
           <ul className="mt-4 space-y-2.5">
             {COMPANY_LINKS.map((l) => (
               <li key={l.href}>
@@ -74,7 +74,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-soft-lime">Contact</p>
+          <p className="text-sm font-semibold text-lime-soft">Contact</p>
           <ul className="mt-4 space-y-3 text-sm text-cream/75">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lime-brand" />
