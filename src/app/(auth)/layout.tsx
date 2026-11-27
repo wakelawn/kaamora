@@ -38,7 +38,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
             ))}
           </ul>
         </div>
-        <p className="text-xs uppercase tracking-[0.25em] text-cream/40">
+        <p className="text-xs uppercase tracking-[0.28em] text-cream/40">
           Making Local Work · Jorhat, Assam
         </p>
         <div

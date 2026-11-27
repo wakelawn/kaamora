@@ -170,7 +170,7 @@ export default async function LandingPage() {
         </section>
 
         {/* 06 · How KAAMORA works */}
-        <section id="how-it-works" aria-labelledby="how-heading" className="border-y border-border bg-card py-16 sm:py-20">
+        <section id="how-it-works" aria-labelledby="how-heading" className="border-y border-border bg-card py-16 text-olive-deep sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <ScrollReveal>
               <div className="mx-auto max-w-2xl text-center">
@@ -245,7 +245,7 @@ export default async function LandingPage() {
         </section>
 
         {/* 10 · FAQ */}
-        <section id="faq" aria-labelledby="faq-heading" className="border-t border-border bg-card py-16 sm:py-20">
+        <section id="faq" aria-labelledby="faq-heading" className="border-t border-border bg-card py-16 text-olive-deep sm:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <ScrollReveal>
               <div className="mx-auto max-w-2xl text-center">

@@ -102,7 +102,7 @@ export default async function DigitalPassportPage() {
                 rel="noreferrer"
                 className="mt-4 inline-flex items-center gap-2 rounded-md bg-olive-deep px-4 py-2 text-sm font-semibold text-lime-soft transition-colors hover:bg-olive-forest"
               >
-                <KaamoraMark size={20} /> Open my public profile
+                <KaamoraMark size={20} variant="chip" /> Open my public profile
               </a>
             </CardContent>
           </Card>

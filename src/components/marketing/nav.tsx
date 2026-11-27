@@ -43,7 +43,8 @@ export function MarketingNav({ user }: { user: NavUser }) {
     >
       <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" aria-label="KAAMORA home" className="flex items-center gap-3 rounded-md focus-visible:outline-2">
-          <KaamoraMark size={36} variant="chip" />
+          <KaamoraMark size={36} variant="dark" />
+          <span aria-hidden className="h-8 w-px self-center bg-cream/30" />
           <KaamoraWordmark dark />
         </Link>
 

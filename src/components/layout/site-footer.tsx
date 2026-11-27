@@ -29,7 +29,7 @@ export function SiteFooter() {
               <p className="text-lg font-bold tracking-[0.14em] text-cream">
                 KAAM<span className="text-lime-brand">ORA</span>
               </p>
-              <p className="mt-0.5 text-[10px] uppercase tracking-[0.24em] text-cream/70">Making Local Work.</p>
+              <p className="mt-0.5 text-[10px] uppercase tracking-[0.28em] text-cream/70">Making Local Work.</p>
             </div>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-cream/70">

@@ -1,18 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="KAAMORA logo">
 
-  <rect width="120" height="120" rx="28" fill="#151C08"/>
-  <g fill="#A4C639">
-    <rect x="24" y="10" width="34" height="52" rx="16"/>
-    <path d="M24 50 L41 86 L58 50 Z" stroke="#A4C639" stroke-width="8" stroke-linejoin="round"/>
+  <g transform="rotate(45 30 26)">
+    <path d="M30 74 C21 61 11 46 11 27 A19 19 0 1 1 49 27 C49 46 39 61 30 74 Z" fill="#A4C639"/>
   </g>
-  <circle cx="41" cy="28" r="9.5" fill="#151C08"/>
-  <g stroke="#A4C639" stroke-width="16" stroke-linecap="round" fill="none">
-    <line x1="58" y1="46" x2="87" y2="15"/>
-    <line x1="58" y1="52" x2="90" y2="93"/>
+  <circle cx="30" cy="26" r="8" fill="#151C08"/>
+  <g stroke="#A4C639" stroke-width="28" stroke-linecap="round" fill="none">
+    <line x1="58" y1="50" x2="90" y2="18"/>
+    <line x1="58" y1="56" x2="88" y2="86"/>
   </g>
-  <g stroke="#F5F9DC" fill="none" stroke-linecap="round">
-    <line x1="33" y1="97" x2="79" y2="37" stroke-width="10"/>
-    <circle cx="84" cy="29" r="12" stroke-width="6.5" stroke-dasharray="56.5 18.9" transform="rotate(-38 84 29)"/>
+  <path d="M52 92 L70 80 L88 92 L88 112 L52 112 Z" fill="#A4C639"/>
+  <g stroke="#151C08" stroke-width="3.5" fill="none">
+    <line x1="70" y1="82" x2="70" y2="112"/>
+    <line x1="52" y1="97" x2="88" y2="97"/>
   </g>
-  <path d="M14 92 L24 82.5 L34 92 L34 103 L14 103 Z" fill="#F5F9DC"/>
+  <g fill="none" stroke-linecap="round">
+    <line x1="30" y1="92" x2="76" y2="40" stroke="#F5F9DC" stroke-width="9"/>
+    <line x1="30" y1="92" x2="76" y2="40" stroke="#151C08" stroke-width="3"/>
+    <circle cx="82" cy="33" r="11" stroke="#F5F9DC" stroke-width="5" stroke-dasharray="52 17" transform="rotate(-40 82 33)"/>
+    <circle cx="82" cy="33" r="11" stroke="#151C08" stroke-width="1.5" stroke-dasharray="52 17" transform="rotate(-40 82 33)"/>
+  </g>
 </svg>

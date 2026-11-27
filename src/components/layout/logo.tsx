@@ -2,15 +2,15 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 /**
- * KAAMORA mark — from the official Brand Identity Kit.
- * Geometry: a vertical location pin forms the K stem (circular counter,
- * tapering to a point), two bold chevron bars complete the K, a wrench
- * crosses the monogram diagonally, and a small house glyph anchors the
- * base — trust (pin), repair (wrench), home (house).
- *
- * variant:
- *  - "dark"  → deep-olive tile, lime mark, cream wrench/house (dark surfaces)
- *  - "chip"  → lime tile, deep-olive mark (light surfaces, per kit chip lockup)
+ * KAAMORA mark — from the official logo artwork.
+ * Geometry: a tilted teardrop location pin (circular counter) forms the
+ * upper-left arm of a bold X, an outlined open-end wrench crosses the
+ * monogram diagonally, and a small house with a four-pane window anchors
+ * the base — trust (pin), repair (wrench), home (house).
+ * The mark is borderless (transparent) per the artwork; colours flip by
+ * surface:
+ *  - "dark" → lime shapes + cream wrench, for dark surfaces
+ *  - "chip" → deep-olive shapes, for light surfaces
  */
 export function KaamoraMark({
   className,
@@ -21,10 +21,9 @@ export function KaamoraMark({
   size?: number;
   variant?: "dark" | "chip";
 }) {
-  const tile = variant === "dark" ? "#151C08" : "#A4C639";
-  const base = variant === "dark" ? "#A4C639" : "#151C08";
-  const contrast = tile; // holes read as cutouts of the tile
-  const accent = variant === "dark" ? "#F5F9DC" : "#151C08"; // wrench + house
+  const base = variant === "dark" ? "#A4C639" : "#151C08"; // pin, X arms, house
+  const accent = variant === "dark" ? "#F5F9DC" : "#151C08"; // wrench outline
+  const surface = variant === "dark" ? "#151C08" : "#F5F9DC"; // holes + window cross
 
   return (
     <svg
@@ -35,39 +34,55 @@ export function KaamoraMark({
       aria-label="KAAMORA logo"
       className={cn("shrink-0", className)}
     >
-      <rect width="120" height="120" rx="28" fill={tile} />
-      {/* K stem — location pin */}
-      <g fill={base}>
-        <rect x="24" y="10" width="34" height="52" rx="16" />
-        <path d="M24 50 L41 86 L58 50 Z" stroke={base} strokeWidth="8" strokeLinejoin="round" />
-      </g>
-      <circle cx="41" cy="28" r="9.5" fill={contrast} />
-      {/* K arms — bold chevrons */}
-      <g stroke={base} strokeWidth="16" strokeLinecap="round" fill="none">
-        <line x1="58" y1="46" x2="87" y2="15" />
-        <line x1="58" y1="52" x2="90" y2="93" />
-      </g>
-      {/* wrench across the monogram */}
-      <g stroke={accent} fill="none" strokeLinecap="round">
-        <line x1="33" y1="97" x2="79" y2="37" strokeWidth="10" />
-        <circle
-          cx="84"
-          cy="29"
-          r="12"
-          strokeWidth="6.5"
-          strokeDasharray="56.5 18.9"
-          transform="rotate(-38 84 29)"
+      {/* tilted teardrop pin — upper-left arm of the X */}
+      <g transform="rotate(45 30 26)">
+        <path
+          d="M30 74 C21 61 11 46 11 27 A19 19 0 1 1 49 27 C49 46 39 61 30 74 Z"
+          fill={base}
         />
       </g>
-      {/* house glyph */}
-      <path d="M14 92 L24 82.5 L34 92 L34 103 L14 103 Z" fill={accent} />
+      <circle cx="30" cy="26" r="8" fill={surface} />
+      {/* bold X arms */}
+      <g stroke={base} strokeWidth="28" strokeLinecap="round" fill="none">
+        <line x1="58" y1="50" x2="90" y2="18" />
+        <line x1="58" y1="56" x2="88" y2="86" />
+      </g>
+      {/* house with four-pane window */}
+      <path d="M52 92 L70 80 L88 92 L88 112 L52 112 Z" fill={base} />
+      <g stroke={surface} strokeWidth="3.5" fill="none">
+        <line x1="70" y1="82" x2="70" y2="112" />
+        <line x1="52" y1="97" x2="88" y2="97" />
+      </g>
+      {/* outlined open-end wrench across the monogram */}
+      <g fill="none" strokeLinecap="round">
+        <line x1="30" y1="92" x2="76" y2="40" stroke={accent} strokeWidth="9" />
+        <line x1="30" y1="92" x2="76" y2="40" stroke={surface} strokeWidth="3" />
+        <circle
+          cx="82"
+          cy="33"
+          r="11"
+          stroke={accent}
+          strokeWidth="5"
+          strokeDasharray="52 17"
+          transform="rotate(-40 82 33)"
+        />
+        <circle
+          cx="82"
+          cy="33"
+          r="11"
+          stroke={surface}
+          strokeWidth="1.5"
+          strokeDasharray="52 17"
+          transform="rotate(-40 82 33)"
+        />
+      </g>
     </svg>
   );
 }
 
 /**
- * Wordmark per the kit: "KAAM" in ink/cream + "ORA" in Fresh Lime,
- * tagline "Making Local Work." in spaced caps below (optional).
+ * Wordmark per the artwork: "KAAM" in cream/ink + "ORA" in Fresh Lime,
+ * tagline "Making Local Work." in wide-spaced caps below (optional).
  */
 export function KaamoraWordmark({
   dark = false,
@@ -94,8 +109,8 @@ export function KaamoraWordmark({
       {showTagline && (
         <span
           className={cn(
-            "mt-1.5 text-[10px] font-medium uppercase tracking-[0.24em]",
-            dark ? "text-cream/70" : "text-olive-forest/80"
+            "mt-1.5 text-[10px] font-medium uppercase tracking-[0.28em]",
+            dark ? "text-cream/80" : "text-olive-forest/80"
           )}
         >
           Making Local Work.
@@ -105,6 +120,10 @@ export function KaamoraWordmark({
   );
 }
 
+/**
+ * Full lockup: mark · vertical divider · wordmark (+ optional tagline),
+ * matching the artwork's rule-separated arrangement.
+ */
 export function KaamoraLogo({
   href = "/",
   size = 40,
@@ -125,6 +144,10 @@ export function KaamoraLogo({
       className={cn("flex items-center gap-3 rounded-md focus-visible:outline-2", className)}
     >
       <KaamoraMark size={size} variant={dark ? "dark" : "chip"} />
+      <span
+        aria-hidden
+        className={cn("h-8 w-px self-center", dark ? "bg-cream/30" : "bg-olive-deep/25")}
+      />
       <KaamoraWordmark dark={dark} showTagline={showTagline} />
     </Link>
   );
