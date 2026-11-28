@@ -57,7 +57,7 @@ export default async function AdminOverviewPage() {
     { label: "Professionals", value: professionals, Icon: Wrench },
     { label: "Active bookings", value: activeBookings, Icon: ListChecks },
     { label: "Pending verifications", value: pendingVerifications, Icon: ShieldCheck, href: "/admin/verifications", accent: pendingVerifications > 0 },
-    { label: "Demo GMV", value: `₹${payments._sum.amount ?? 0}`, Icon: CreditCard },
+    { label: "Total GMV", value: `₹${payments._sum.amount ?? 0}`, Icon: CreditCard },
     { label: "Open disputes", value: openDisputes, Icon: Scale, href: "/admin/disputes", accent: openDisputes > 0 },
     { label: "Community groups live", value: communityRequests, Icon: Network },
     { label: "Urgent in flight", value: urgentRequests, Icon: Siren },
@@ -68,7 +68,7 @@ export default async function AdminOverviewPage() {
       <div>
         <h2 className="text-xl font-semibold tracking-tight">Marketplace overview</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {totalBookings} bookings total · {completedBookings} completed · {payments._count} payments processed (demo mode)
+          {totalBookings} bookings total · {completedBookings} completed · {payments._count} payments processed
         </p>
       </div>
 

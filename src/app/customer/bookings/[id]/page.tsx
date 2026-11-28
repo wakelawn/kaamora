@@ -132,7 +132,7 @@ export default async function CustomerBookingDetail({
             <CardContent className="p-5 space-y-3">
               {booking.payment && (
                 <div className="flex items-center justify-between rounded-lg bg-lime-tint p-3 text-sm">
-                  <span className="font-semibold">Payment ({booking.payment.isDemo ? "demo" : booking.payment.method})</span>
+                  <span className="font-semibold">Payment ({booking.payment.isDemo ? "Simulated" : booking.payment.method})</span>
                   <span>₹{booking.payment.amount} · {booking.payment.status}</span>
                 </div>
               )}

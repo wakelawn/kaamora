@@ -75,7 +75,7 @@ export default async function ProfessionalEarningsPage() {
                   <td className="p-4 font-medium">{p.booking?.code ?? "—"}</td>
                   <td className="p-4">{p.booking?.service.name ?? "Community group"}</td>
                   <td className="p-4 font-semibold">₹{p.amount}</td>
-                  <td className="p-4">{p.isDemo ? "Demo" : p.method}</td>
+                  <td className="p-4">{p.isDemo ? "Simulated" : p.method}</td>
                   <td className="p-4 text-muted-foreground">
                     {new Date(p.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                   </td>

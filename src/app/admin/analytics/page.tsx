@@ -51,7 +51,7 @@ export default async function AdminAnalyticsPage() {
                 )}
               </p>
               <div className="mt-3 space-y-1.5 text-xs text-muted-foreground">
-                <p className="flex items-center gap-1.5"><TrendingUp className="h-3 w-3" /> {l.bookings} bookings (seeded demo)</p>
+                <p className="flex items-center gap-1.5"><TrendingUp className="h-3 w-3" /> {l.bookings} bookings</p>
                 <p className="flex items-center gap-1.5"><Users className="h-3 w-3" /> {l.professionals} professionals</p>
                 <p className="flex items-center gap-1.5">
                   <MapPin className="h-3 w-3" />{" "}

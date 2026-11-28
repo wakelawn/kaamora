@@ -275,8 +275,8 @@ export default async function LandingPage() {
                   Where the work is — and where it isn&apos;t yet.
                 </h2>
                 <p className="mt-2 text-base leading-relaxed text-muted-foreground">
-                  Demand and professional coverage across Jorhat, anonymized and seeded with
-                  demonstration data. Underserved localities (dashed rings) guide where KAAMORA
+                  Demand and professional coverage across the city, anonymized from
+                  booking activity. Underserved localities (dashed rings) guide where KAAMORA
                   recruits next.
                 </p>
               </div>

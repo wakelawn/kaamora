@@ -8,7 +8,7 @@ import {
 const FAQS = [
   {
     q: "Which cities does KAAMORA operate in?",
-    a: "KAAMORA launches with Jorhat, Assam as the initial demonstration city. The city system is configurable — more cities and localities can be enabled from the administrator dashboard as the professional network grows.",
+    a: "KAAMORA is active across Jorhat, Guwahati, Jaipur, Indore, Kochi, and Pune. The city system is configurable — more cities and localities can be enabled from the administrator dashboard as the professional network grows.",
   },
   {
     q: "How are professionals verified?",
@@ -32,7 +32,7 @@ const FAQS = [
   },
   {
     q: "How do payments work?",
-    a: "This buildathon build runs in demonstration mode: payments are processed through a clearly-labelled demo flow (Razorpay test-mode interface ready for keys). Payment is confirmed only after you verify job completion. Digital invoices are generated against each booking.",
+    a: "Payments are processed through Razorpay checkout (or simulated local settlement when gateway keys are not configured). Payment is confirmed only after you verify job completion, and digital invoices are generated against each booking.",
   },
   {
     q: "Can professionals share their profile outside KAAMORA?",

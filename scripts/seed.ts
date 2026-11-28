@@ -15,19 +15,79 @@
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 import { mkdirSync, writeFileSync } from "fs";
+import path from "path";
 
 const db = new PrismaClient();
 
-// Jorhat, Assam — demo city (configurable; add more cities via admin dashboard)
-const JORHAT = { lat: 26.7509, lng: 94.2037 };
-
-const LOCALITIES = [
-  { name: "Tarajan", lat: 26.7694, lng: 94.1806, isUnderserved: false },
-  { name: "Sadar", lat: 26.7538, lng: 94.2131, isUnderserved: false },
-  { name: "Cinnamara", lat: 26.7303, lng: 94.2351, isUnderserved: true },
-  { name: "Rowriah", lat: 26.7717, lng: 94.2319, isUnderserved: false },
-  { name: "Titabor", lat: 26.5889, lng: 94.3062, isUnderserved: true },
-  { name: "Mariani", lat: 26.6667, lng: 94.3333, isUnderserved: true },
+// Multi-city Indian demo dataset (Jorhat as initial city + Guwahati, Jaipur, Indore, Kochi, Pune)
+const CITIES: Array<{
+  name: string;
+  state: string;
+  lat: number;
+  lng: number;
+  localities: Array<{ name: string; lat: number; lng: number; isUnderserved: boolean }>;
+}> = [
+  {
+    name: "Jorhat", state: "Assam", lat: 26.7509, lng: 94.2037,
+    localities: [
+      { name: "Tarajan", lat: 26.7694, lng: 94.1806, isUnderserved: false },
+      { name: "Sadar", lat: 26.7538, lng: 94.2131, isUnderserved: false },
+      { name: "Cinnamara", lat: 26.7303, lng: 94.2351, isUnderserved: true },
+      { name: "Rowriah", lat: 26.7717, lng: 94.2319, isUnderserved: false },
+      { name: "Titabor", lat: 26.5889, lng: 94.3062, isUnderserved: true },
+      { name: "Mariani", lat: 26.6667, lng: 94.3333, isUnderserved: true },
+    ],
+  },
+  {
+    name: "Guwahati", state: "Assam", lat: 26.1445, lng: 91.7362,
+    localities: [
+      { name: "Dispur", lat: 26.1433, lng: 91.7898, isUnderserved: false },
+      { name: "Zoo Road", lat: 26.1665, lng: 91.7787, isUnderserved: false },
+      { name: "Beltola", lat: 26.1264, lng: 91.8012, isUnderserved: false },
+      { name: "Paltan Bazar", lat: 26.1816, lng: 91.7512, isUnderserved: false },
+      { name: "Maligaon", lat: 26.1624, lng: 91.6897, isUnderserved: true },
+    ],
+  },
+  {
+    name: "Jaipur", state: "Rajasthan", lat: 26.9124, lng: 75.7873,
+    localities: [
+      { name: "Malviya Nagar", lat: 26.8549, lng: 75.8243, isUnderserved: false },
+      { name: "Vaishali Nagar", lat: 26.9068, lng: 75.7485, isUnderserved: false },
+      { name: "Mansarovar", lat: 26.8682, lng: 75.7646, isUnderserved: false },
+      { name: "C-Scheme", lat: 26.9061, lng: 75.8021, isUnderserved: false },
+      { name: "Sanganer", lat: 26.8206, lng: 75.7924, isUnderserved: true },
+    ],
+  },
+  {
+    name: "Indore", state: "Madhya Pradesh", lat: 22.7196, lng: 75.8577,
+    localities: [
+      { name: "Vijay Nagar", lat: 22.7533, lng: 75.8937, isUnderserved: false },
+      { name: "Palasia", lat: 22.7244, lng: 75.8839, isUnderserved: false },
+      { name: "Bhawarkua", lat: 22.6926, lng: 75.8676, isUnderserved: false },
+      { name: "Rajwada", lat: 22.7186, lng: 75.8551, isUnderserved: false },
+      { name: "Rau", lat: 22.6391, lng: 75.8147, isUnderserved: true },
+    ],
+  },
+  {
+    name: "Kochi", state: "Kerala", lat: 9.9312, lng: 76.2673,
+    localities: [
+      { name: "Edappally", lat: 10.0261, lng: 76.3125, isUnderserved: false },
+      { name: "Kakkanad", lat: 10.0159, lng: 76.3419, isUnderserved: false },
+      { name: "Fort Kochi", lat: 9.9658, lng: 76.2421, isUnderserved: false },
+      { name: "Vyttila", lat: 9.9679, lng: 76.3186, isUnderserved: false },
+      { name: "Aluva", lat: 10.1004, lng: 76.3570, isUnderserved: true },
+    ],
+  },
+  {
+    name: "Pune", state: "Maharashtra", lat: 18.5204, lng: 73.8567,
+    localities: [
+      { name: "Kothrud", lat: 18.5074, lng: 73.8077, isUnderserved: false },
+      { name: "Baner", lat: 18.5590, lng: 73.7868, isUnderserved: false },
+      { name: "Viman Nagar", lat: 18.5679, lng: 73.9143, isUnderserved: false },
+      { name: "Hadapsar", lat: 18.5089, lng: 73.9259, isUnderserved: false },
+      { name: "Wakad", lat: 18.5987, lng: 73.7610, isUnderserved: true },
+    ],
+  },
 ];
 
 const CATEGORIES: Array<{
@@ -184,10 +244,85 @@ const PROFESSIONALS = [
   },
   {
     email: "parash.gogoi@demo.kaamora.in", name: "Parash Gogoi", phone: "+91 90001 00006",
-    locality: "Titabor", headline: "Painter — interior & exterior",
+    city: "Jorhat", locality: "Titabor", headline: "Painter — interior & exterior",
     bio: "Painting crews for homes and small commercial buildings. Putty, primer, enamel and emulsion work.",
     experience: 10, categories: ["painting", "general-maintenance"],
     status: "PENDING", rating: 0, ratingCount: 0, completed: 0, radius: 20, online: false,
+  },
+  // Guwahati
+  {
+    email: "nabajit.kalita@demo.kaamora.in", name: "Nabajit Kalita", phone: "+91 90002 00001",
+    city: "Guwahati", locality: "Dispur", headline: "Plumber & overhead tank technician",
+    bio: "Covers Dispur, Zoo Road and Beltola for bathroom fittings, pipe leaks and borewell pump checks.",
+    experience: 11, categories: ["plumbing", "water-pump-repair"],
+    status: "VERIFIED", rating: 4.8, ratingCount: 39, completed: 44, radius: 12, online: true,
+  },
+  {
+    email: "priyanka.sarma@demo.kaamora.in", name: "Priyanka Sarma", phone: "+91 90002 00002",
+    city: "Guwahati", locality: "Zoo Road", headline: "Electrician & solar inverter specialist",
+    bio: "Residential wiring, inverter setup and rooftop solar cleaning/maintenance across Guwahati.",
+    experience: 7, categories: ["electrical", "solar-services"],
+    status: "VERIFIED", rating: 4.7, ratingCount: 25, completed: 31, radius: 14, online: true,
+  },
+  // Jaipur
+  {
+    email: "rajesh.sharma@demo.kaamora.in", name: "Rajesh Sharma", phone: "+91 90003 00001",
+    city: "Jaipur", locality: "Malviya Nagar", headline: "AC, fridge & appliance technician",
+    bio: "Same-day washing machine, refrigerator and desert cooler servicing across South Jaipur.",
+    experience: 10, categories: ["appliance-repair", "electrical"],
+    status: "VERIFIED", rating: 4.9, ratingCount: 64, completed: 78, radius: 15, online: true,
+  },
+  {
+    email: "mahendra.kumawat@demo.kaamora.in", name: "Mahendra Kumawat", phone: "+91 90003 00002",
+    city: "Jaipur", locality: "Vaishali Nagar", headline: "Carpenter & modular kitchen fitter",
+    bio: "Teak doors, wardrobe hinges, modular kitchen repairs and custom shelving.",
+    experience: 14, categories: ["carpentry", "general-maintenance"],
+    status: "VERIFIED", rating: 4.6, ratingCount: 41, completed: 49, radius: 12, online: true,
+  },
+  // Indore
+  {
+    email: "ankit.patidar@demo.kaamora.in", name: "Ankit Patidar", phone: "+91 90004 00001",
+    city: "Indore", locality: "Vijay Nagar", headline: "Plumber & water purifier/pump pro",
+    bio: "Leak detection, geyser fitting and submersible pump repair around Vijay Nagar & Palasia.",
+    experience: 8, categories: ["plumbing", "water-pump-repair"],
+    status: "VERIFIED", rating: 4.7, ratingCount: 33, completed: 40, radius: 12, online: true,
+  },
+  {
+    email: "sunita.verma@demo.kaamora.in", name: "Sunita Verma", phone: "+91 90004 00002",
+    city: "Indore", locality: "Palasia", headline: "Deep cleaning & pest-control crew",
+    bio: "Trained 4-member home deep-cleaning and safe cockroach/termite treatment team.",
+    experience: 6, categories: ["home-cleaning", "pest-control"],
+    status: "VERIFIED", rating: 4.8, ratingCount: 27, completed: 35, radius: 15, online: true,
+  },
+  // Kochi
+  {
+    email: "arjun.menon@demo.kaamora.in", name: "Arjun Menon", phone: "+91 90005 00001",
+    city: "Kochi", locality: "Edappally", headline: "Licensed electrician & solar installer",
+    bio: "Three-phase fault finding, inverter backups and monsoon-safe earthing across Ernakulam.",
+    experience: 11, categories: ["electrical", "solar-services", "technology-support"],
+    status: "VERIFIED", rating: 4.9, ratingCount: 51, completed: 63, radius: 14, online: true,
+  },
+  {
+    email: "joseph.mathew@demo.kaamora.in", name: "Joseph Mathew", phone: "+91 90005 00002",
+    city: "Kochi", locality: "Kakkanad", headline: "Appliance & plumbing maintenance",
+    bio: "Front-load washer, fridge and bathroom fixture repairs for apartments in Kakkanad & Vyttila.",
+    experience: 9, categories: ["appliance-repair", "plumbing"],
+    status: "VERIFIED", rating: 4.6, ratingCount: 22, completed: 29, radius: 12, online: true,
+  },
+  // Pune
+  {
+    email: "sachin.kulkarni@demo.kaamora.in", name: "Sachin Kulkarni", phone: "+91 90006 00001",
+    city: "Pune", locality: "Kothrud", headline: "Plumber & waterproofing/painting lead",
+    bio: "Bathroom grouting, pipe leak fixes and interior wall painting across Kothrud and Baner.",
+    experience: 13, categories: ["plumbing", "painting", "general-maintenance"],
+    status: "VERIFIED", rating: 4.8, ratingCount: 58, completed: 71, radius: 15, online: true,
+  },
+  {
+    email: "sneha.patil@demo.kaamora.in", name: "Sneha Patil", phone: "+91 90006 00002",
+    city: "Pune", locality: "Baner", headline: "Home deep cleaning & sofa care",
+    bio: "Eco-safe kitchen, bathroom and sofa shampooing services across Baner, Wakad and Viman Nagar.",
+    experience: 5, categories: ["home-cleaning", "more-services"],
+    status: "VERIFIED", rating: 4.7, ratingCount: 31, completed: 37, radius: 15, online: true,
   },
 ];
 
@@ -223,17 +358,28 @@ async function main() {
   await db.locality.deleteMany();
   await db.city.deleteMany();
 
-  // ─── City & localities ──
-  const jorhat = await db.city.create({
-    data: { name: "Jorhat", state: "Assam", centerLat: JORHAT.lat, centerLng: JORHAT.lng, isActive: true },
-  });
-  const localities: Record<string, { id: string; lat: number; lng: number }> = {};
-  for (const loc of LOCALITIES) {
-    const created = await db.locality.create({
-      data: { cityId: jorhat.id, name: loc.name, lat: loc.lat, lng: loc.lng, isUnderserved: loc.isUnderserved },
+  // ─── Cities & localities ──
+  const cities: Record<string, { id: string; lat: number; lng: number }> = {};
+  const localities: Record<string, { id: string; lat: number; lng: number; cityId: string }> = {};
+  let totalLocalities = 0;
+
+  for (const c of CITIES) {
+    const createdCity = await db.city.create({
+      data: { name: c.name, state: c.state, centerLat: c.lat, centerLng: c.lng, isActive: true },
     });
-    localities[loc.name] = { id: created.id, lat: loc.lat, lng: loc.lng };
+    cities[c.name] = { id: createdCity.id, lat: c.lat, lng: c.lng };
+    for (const loc of c.localities) {
+      const createdLoc = await db.locality.create({
+        data: { cityId: createdCity.id, name: loc.name, lat: loc.lat, lng: loc.lng, isUnderserved: loc.isUnderserved },
+      });
+      localities[`${c.name}:${loc.name}`] = { id: createdLoc.id, lat: loc.lat, lng: loc.lng, cityId: createdCity.id };
+      if (c.name === "Jorhat") {
+        localities[loc.name] = { id: createdLoc.id, lat: loc.lat, lng: loc.lng, cityId: createdCity.id };
+      }
+      totalLocalities++;
+    }
   }
+  const jorhat = cities["Jorhat"];
 
   // ─── Catalogue ──
   const categories: Record<string, { id: string; base: number }> = {};
@@ -297,17 +443,19 @@ async function main() {
   // ─── Professionals ──
   const profs: Record<string, { profileId: string; userId: string }> = {};
   for (const p of PROFESSIONALS) {
-    const loc = localities[p.locality];
+    const cityName = ("city" in p && typeof p.city === "string") ? p.city : "Jorhat";
+    const city = cities[cityName];
+    const loc = localities[`${cityName}:${p.locality}`] ?? localities[p.locality];
     const u = await db.user.create({
       data: {
         email: p.email, passwordHash, role: "PROFESSIONAL", name: p.name, phone: p.phone,
-        cityId: jorhat.id, onboardingComplete: true,
+        cityId: city.id, onboardingComplete: true,
       },
     });
     const profile = await db.professionalProfile.create({
       data: {
         userId: u.id, headline: p.headline, bio: p.bio, experienceYears: p.experience,
-        serviceRadiusKm: p.radius, cityId: jorhat.id, localityId: loc.id,
+        serviceRadiusKm: p.radius, cityId: city.id, localityId: loc.id,
         lat: loc.lat + (Math.random() - 0.5) * 0.01, lng: loc.lng + (Math.random() - 0.5) * 0.01,
         isOnline: p.online, verificationStatus: p.status,
         verifiedAt: p.status === "VERIFIED" ? new Date(Date.now() - 30 * 86400000) : null,
@@ -330,11 +478,13 @@ async function main() {
   }
 
   // Pending verification documents for the admin demo (private demo file)
-  mkdirSync("/home/z/my-project/uploads/demo", { recursive: true });
-  writeFileSync("/home/z/my-project/uploads/demo/id-proof-parash.txt", "DEMO DOCUMENT — Aadhaar (masked) of Parash Gogoi. Replace via real upload flow in production.");
+  const demoUploadDir = path.join(process.env.UPLOAD_DIR ?? path.join(process.cwd(), "uploads"), "demo");
+  mkdirSync(demoUploadDir, { recursive: true });
+  const demoIdPath = path.join(demoUploadDir, "id-proof-parash.txt");
+  writeFileSync(demoIdPath, "DEMO DOCUMENT — Aadhaar (masked) of Parash Gogoi. Replace via real upload flow in production.");
   const parash = profs["parash.gogoi@demo.kaamora.in"];
   await db.professionalDocument.create({
-    data: { professionalId: parash.profileId, docType: "ID_PROOF", fileName: "aadhaar-parash.txt", storagePath: "/home/z/my-project/uploads/demo/id-proof-parash.txt", mimeType: "text/plain", status: "PENDING" },
+    data: { professionalId: parash.profileId, docType: "ID_PROOF", fileName: "aadhaar-parash.txt", storagePath: demoIdPath, mimeType: "text/plain", status: "PENDING" },
   });
 
   // Portfolio images for passport demo
@@ -517,7 +667,7 @@ async function main() {
   });
 
   console.log("Seed complete:");
-  console.log(`  City: Jorhat (${LOCALITIES.length} localities)`);
+  console.log(`  Cities: ${CITIES.map((c) => c.name).join(", ")} (${totalLocalities} localities)`);
   console.log(`  Categories: ${CATEGORIES.length}, Services: ${Object.keys(services).length}`);
   console.log(`  Users: ${5 + PROFESSIONALS.length} (3 customers + admin + ${PROFESSIONALS.length} professionals)`);
   console.log(`  Bookings: 5 · Community: 2 · Urgent: 1`);

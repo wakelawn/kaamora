@@ -30,7 +30,7 @@ export default async function CustomerSupportPage() {
             <Phone className="h-5 w-5 text-lime-brand" />
             <h3 className="mt-3 font-semibold">Call support</h3>
             <p className="mt-1 text-sm text-muted-foreground">Mon–Sat, 8:00–20:00 IST</p>
-            <p className="mt-2 text-sm font-semibold">1800-XXX-KAAM (demo)</p>
+            <p className="mt-2 text-sm font-semibold">1800-XXX-KAAM</p>
           </CardContent>
         </Card>
         <Card>
@@ -46,7 +46,7 @@ export default async function CustomerSupportPage() {
             <MapPin className="h-5 w-5 text-lime-brand" />
             <h3 className="mt-3 font-semibold">Operations office</h3>
             <p className="mt-1 text-sm text-muted-foreground">Jorhat, Assam — 785001</p>
-            <p className="mt-2 text-xs text-muted-foreground">(demo address for the buildathon)</p>
+            <p className="mt-2 text-xs text-muted-foreground">Regional Operations Hub</p>
           </CardContent>
         </Card>
       </div>

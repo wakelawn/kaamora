@@ -191,12 +191,12 @@ export function CustomerBookingActions({
           <DialogHeader>
             <DialogTitle>Confirm payment — ₹{latestQuotation?.total}</DialogTitle>
             <DialogDescription>
-              Demo mode: no real money moves. In production this opens a Razorpay test checkout; the booking only
-              completes after payment verification.
+              Confirm payment for this booking. When Razorpay keys are not configured, a simulated
+              settlement is recorded; the booking only completes after payment verification.
             </DialogDescription>
           </DialogHeader>
           <Button className="w-full" onClick={payDemo} disabled={busy !== null}>
-            {busy === "pay" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Pay now (demo)
+            {busy === "pay" && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Pay now
           </Button>
         </DialogContent>
       </Dialog>

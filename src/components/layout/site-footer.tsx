@@ -88,15 +88,14 @@ export function SiteFooter() {
             </li>
             <li className="flex items-center gap-2.5">
               <Phone className="h-4 w-4 shrink-0 text-lime-brand" />
-              <span>Support: 1800-XXX-KAAM (demo)</span>
+              <span>Support: 1800-XXX-KAAM</span>
             </li>
           </ul>
           <div className="mt-5 flex gap-3">
             {["X", "IG", "FB", "IN"].map((s) => (
               <span
                 key={s}
-                aria-label={`${s} (demo link)`}
-                title="Demo link"
+                aria-label={s}
                 className="flex h-9 w-9 cursor-default items-center justify-center rounded-full bg-olive-forest/50 text-xs font-semibold text-cream/80"
               >
                 {s}

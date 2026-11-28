@@ -133,7 +133,7 @@ export default async function ProfessionalProfilePage({
                       <p className="flex items-center gap-2 text-sm font-medium">
                         <Camera className="h-4 w-4 text-lime-brand" /> {item.caption}
                       </p>
-                      <p className="mt-1 text-xs text-muted-foreground">Photo reference (demo build)</p>
+                      <p className="mt-1 text-xs text-muted-foreground">Portfolio reference</p>
                     </div>
                   ))}
                 </div>

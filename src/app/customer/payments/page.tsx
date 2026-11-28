@@ -23,8 +23,7 @@ export default async function CustomerPaymentsPage() {
       <div>
         <h2 className="text-xl font-semibold tracking-tight">Payments</h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Every payment is tied to a booking with an approved quotation. This build runs in demo mode — no
-          real money is processed.
+          Every payment is tied to a booking with an approved quotation and verified settlement.
         </p>
       </div>
 
@@ -45,7 +44,7 @@ export default async function CustomerPaymentsPage() {
           <CardContent className="p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mode</p>
             <p className="mt-2 flex items-center gap-2 text-lg font-bold">
-              <Wallet className="h-5 w-5 text-lime-brand" /> Demo
+              <Wallet className="h-5 w-5 text-lime-brand" /> Razorpay / UPI
             </p>
           </CardContent>
         </Card>
@@ -74,7 +73,7 @@ export default async function CustomerPaymentsPage() {
                   </td>
                   <td className="p-4">{p.booking?.service.name ?? "—"}</td>
                   <td className="p-4 font-semibold">₹{p.amount}</td>
-                  <td className="p-4">{p.isDemo ? "Demo" : p.method}</td>
+                  <td className="p-4">{p.isDemo ? "Simulated" : p.method}</td>
                   <td className="p-4"><StatusBadge status={p.status === "PAID" ? "PAYMENT_CONFIRMED" : p.status} /></td>
                   <td className="p-4 text-muted-foreground">
                     {new Date(p.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}

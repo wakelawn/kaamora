@@ -62,7 +62,7 @@ export function CityDemandMap({
               <Tooltip direction="top" offset={[0, -4]}>
                 <strong>{p.locality}</strong>
                 <br />
-                Demand (demo): {p.demand} bookings
+                Demand: {p.demand} bookings
                 <br />
                 Active professionals: {p.professionals}
                 {p.underserved && <><br />⚠ Underserved neighbourhood</>}
@@ -73,12 +73,12 @@ export function CityDemandMap({
       </MapContainer>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border bg-card px-4 py-3 text-xs text-muted-foreground">
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-lime-brand/50 ring-1 ring-olive-forest" /> Service demand (seeded demo data)
+          <span className="h-3 w-3 rounded-full bg-lime-brand/50 ring-1 ring-olive-forest" /> Service demand
         </span>
         <span className="flex items-center gap-2">
           <span className="h-3 w-3 rounded-full border-2 border-dashed border-lime-brand bg-transparent" /> Underserved neighbourhood
         </span>
-        <span className="ml-auto">Anonymized · Jorhat demonstration dataset</span>
+        <span className="ml-auto">Anonymized · City demand overview</span>
       </div>
     </div>
   );

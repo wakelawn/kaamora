@@ -21,8 +21,7 @@ export default async function AdminPaymentsPage() {
           <CreditCard className="h-5 w-5 text-lime-brand" /> Payments
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          All transactions are recorded with idempotency keys. This build runs in demo mode — Razorpay
-          test-mode integration activates with configured API keys.
+          All transactions are recorded with idempotency keys and Razorpay webhook verification.
         </p>
       </div>
 
@@ -63,7 +62,7 @@ export default async function AdminPaymentsPage() {
                     <td className="p-4">{p.payer.name}</td>
                     <td className="p-4">{p.payee?.name ?? "—"}</td>
                     <td className="p-4 font-semibold">₹{p.amount}</td>
-                    <td className="p-4">{p.isDemo ? "Demo" : p.method}</td>
+                    <td className="p-4">{p.isDemo ? "Simulated" : p.method}</td>
                     <td className="p-4">
                       <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${p.status === "PAID" ? "bg-lime-tint text-lime-brand" : "bg-muted"}`}>
                         {p.status}

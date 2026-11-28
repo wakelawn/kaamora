@@ -28,7 +28,7 @@ export function AdminCharts({
         </div>
       </div>
       <div className="rounded-2xl border bg-card p-5">
-        <h3 className="text-sm font-semibold">Demand by category (seeded demo data)</h3>
+        <h3 className="text-sm font-semibold">Demand by category</h3>
         <div className="mt-4 h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={demandByCategory}>
