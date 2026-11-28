@@ -27,21 +27,23 @@ export default async function ServicesPage({
       ? { name: session.name, role: session.role }
       : null;
 
-  const [categories, services] = await Promise.all([
+  const [categories, services, cities] = await Promise.all([
     db.serviceCategory.findMany({ where: { isActive: true }, orderBy: { sortOrder: "asc" } }),
     db.service.findMany({
       where: { isActive: true, ...(categorySlug ? { category: { slug: categorySlug } } : {}) },
       include: { category: { select: { id: true, name: true, slug: true } } },
       orderBy: { name: "asc" },
     }),
+    db.city.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
   ]);
 
-  // Professionals pool with lightweight geo ranking (city centroid as origin)
-  const city = await db.city.findFirst({ where: { isActive: true } });
+  const selectedCityId = sp.city && cities.some((c) => c.id === sp.city) ? sp.city : undefined;
+  const city = selectedCityId ? cities.find((c) => c.id === selectedCityId) : cities[0];
   const profiles = await db.professionalProfile.findMany({
     where: {
       verificationStatus: "VERIFIED",
       user: { isActive: true, suspendedAt: null },
+      ...(selectedCityId ? { cityId: selectedCityId } : {}),
       ...(categorySlug ? { skills: { some: { category: { slug: categorySlug } } } } : {}),
       ...(minRating ? { avgRating: { gte: minRating } } : {}),
       ...(onlineOnly ? { isOnline: true } : {}),
@@ -96,7 +98,11 @@ export default async function ServicesPage({
           <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-6 px-4 sm:px-6">
             <div>
               <h1 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">
-                {activeCategory ? `${activeCategory.name} in ${city?.name ?? "your city"}` : "Book trusted local services"}
+                {activeCategory
+                  ? `${activeCategory.name} in ${selectedCityId && city ? city.name : "India"}`
+                  : selectedCityId && city
+                    ? `Trusted local services in ${city.name}`
+                    : "Book trusted local services"}
               </h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-cream/75">
                 {activeCategory?.description ??
@@ -136,7 +142,22 @@ export default async function ServicesPage({
                 {c.name}
               </a>
             ))}
-            <div className="ml-auto flex items-center gap-2">
+            <div className="ml-auto flex flex-wrap items-center gap-2">
+              <a
+                href={withParam(sp, "city", undefined)}
+                className={`rounded-full border px-3 py-1.5 text-xs font-medium ${!selectedCityId ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}
+              >
+                All cities
+              </a>
+              {cities.map((c) => (
+                <a
+                  key={c.id}
+                  href={withParam(sp, "city", c.id)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium ${selectedCityId === c.id ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}
+                >
+                  {c.name}
+                </a>
+              ))}
               <a
                 href={withParam(sp, "minRating", sp.minRating === "4" ? undefined : "4")}
                 className={`rounded-full border px-3.5 py-1.5 text-xs font-medium ${sp.minRating === "4" ? "border-lime-brand bg-[#163832] text-cream" : "border-border bg-[#031314]/80 text-cream/80 hover:border-lime-brand/50"}`}

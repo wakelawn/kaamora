@@ -10,7 +10,8 @@ import { AiAssistantWidget } from "@/components/marketing/ai-assistant-widget";
 import { CommunitySection, type CommunityCard } from "@/components/marketing/community-section";
 import { HowItWorksSection } from "@/components/marketing/how-it-works";
 import { FindWork, TrustSafety } from "@/components/marketing/find-work";
-import { CityDemandMap, type MapPoint } from "@/components/marketing/city-map-lazy";
+import { CityImpactSection, type CityMapDataset } from "@/components/marketing/city-impact-section";
+import { type MapPoint } from "@/components/marketing/city-map-lazy";
 import { FaqSection } from "@/components/marketing/faq";
 import { Button } from "@/components/ui/button";
 import { ShieldCheck, Users2, Coins, Sprout, ArrowRight } from "lucide-react";
@@ -19,15 +20,20 @@ import GradientASCII from "@/components/marketing/GradientASCII";
 
 export const dynamic = "force-dynamic";
 
-export default async function LandingPage() {
+export default async function LandingPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ city?: string }>;
+}) {
+  const sp = (await searchParams) ?? {};
   const session = await getSession();
   const navUser: NavUser =
     session && (session.role === "CUSTOMER" || session.role === "PROFESSIONAL" || session.role === "ADMIN")
       ? { name: session.name, role: session.role }
       : null;
 
-  const [cities, categories, communityRequests, city] = await Promise.all([
-    db.city.findMany({ where: { isActive: true }, orderBy: { name: "asc" } }),
+  const [cities, categories, communityRequests, bookingCounts, profCounts] = await Promise.all([
+    db.city.findMany({ where: { isActive: true }, orderBy: { name: "asc" }, include: { localities: true } }),
     db.serviceCategory.findMany({
       where: { isActive: true },
       orderBy: { sortOrder: "asc" },
@@ -39,8 +45,46 @@ export default async function LandingPage() {
       take: 3,
       include: { category: true, locality: true, city: true },
     }),
-    db.city.findFirst({ where: { isActive: true }, include: { localities: true } }),
+    db.booking.groupBy({
+      by: ["localityId"],
+      where: { localityId: { not: null } },
+      _count: { _all: true },
+    }),
+    db.professionalProfile.groupBy({
+      by: ["localityId"],
+      where: { localityId: { not: null }, verificationStatus: "VERIFIED" },
+      _count: { _all: true },
+    }),
   ]);
+
+  const demandByLoc = new Map(bookingCounts.map((b) => [b.localityId!, b._count._all]));
+  const prosByLoc = new Map(profCounts.map((p) => [p.localityId!, p._count._all]));
+
+  const cityDatasets: CityMapDataset[] = cities.map((c) => {
+    const points: MapPoint[] = c.localities.map((loc) => {
+      const pros = prosByLoc.get(loc.id) ?? 0;
+      const bookings = demandByLoc.get(loc.id) ?? 0;
+      return {
+        locality: loc.name,
+        lat: loc.lat,
+        lng: loc.lng,
+        demand: bookings + pros * 2 + 3,
+        professionals: pros,
+        underserved: loc.isUnderserved,
+      };
+    });
+    const verifiedProsCount = c.localities.reduce((sum, l) => sum + (prosByLoc.get(l.id) ?? 0), 0);
+    return {
+      city: { id: c.id, name: c.name, state: c.state, centerLat: c.centerLat, centerLng: c.centerLng },
+      points,
+      verifiedProsCount,
+    };
+  });
+
+  const initialCityId =
+    (sp.city && cities.some((c) => c.id === sp.city) ? sp.city : undefined) ??
+    cities.find((c) => c.name === "Jorhat")?.id ??
+    cities[0]?.id;
 
   const gridCategories: GridCategory[] = categories.map((c) => ({
     id: c.id,
@@ -64,33 +108,6 @@ export default async function LandingPage() {
     deadline: r.deadline.toISOString(),
     status: r.status,
   }));
-
-  // Anonymized city demand (seeded demo data): 2 groupBy queries instead of 2N per-locality counts
-  let mapPoints: MapPoint[] = [];
-  if (city && city.localities.length > 0) {
-    const [bookingCounts, profCounts] = await Promise.all([
-      db.booking.groupBy({
-        by: ["localityId"],
-        where: { cityId: city.id, localityId: { not: null } },
-        _count: { _all: true },
-      }),
-      db.professionalProfile.groupBy({
-        by: ["localityId"],
-        where: { cityId: city.id, localityId: { not: null } },
-        _count: { _all: true },
-      }),
-    ]);
-    const demandByLoc = new Map(bookingCounts.map((b) => [b.localityId!, b._count._all]));
-    const prosByLoc = new Map(profCounts.map((p) => [p.localityId!, p._count._all]));
-    mapPoints = city.localities.map((loc) => ({
-      locality: loc.name,
-      lat: loc.lat,
-      lng: loc.lng,
-      demand: (demandByLoc.get(loc.id) ?? 0) + 4,
-      professionals: prosByLoc.get(loc.id) ?? 0,
-      underserved: loc.isUnderserved,
-    }));
-  }
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#031314]">
@@ -119,7 +136,16 @@ export default async function LandingPage() {
         <MarketingNav user={navUser} />
 
         <main className="flex-1">
-          <Hero cities={cities.map((c) => ({ id: c.id, name: c.name, state: c.state }))} />
+          <Hero
+            cities={cities.map((c) => ({
+              id: c.id,
+              name: c.name,
+              state: c.state,
+              centerLat: c.centerLat,
+              centerLng: c.centerLng,
+            }))}
+            initialCityId={initialCityId}
+          />
 
           {/* Interactive Drag-to-Explore Showcase (Kind-50 style) */}
           <section id="services" aria-label="Featured local trades" className="bg-transparent pb-10 pt-0 text-cream sm:pb-12">
@@ -281,13 +307,7 @@ export default async function LandingPage() {
                 </p>
               </div>
               <div className="mt-7">
-                {city && mapPoints.length > 0 ? (
-                  <CityDemandMap center={{ lat: city.centerLat, lng: city.centerLng }} points={mapPoints} />
-                ) : (
-                  <p className="rounded-xl border border-dashed border-border bg-card p-8 text-center text-sm text-muted-foreground">
-                    City map activates once the first city is seeded.
-                  </p>
-                )}
+                <CityImpactSection datasets={cityDatasets} initialCityId={initialCityId} />
               </div>
             </div>
           </section>

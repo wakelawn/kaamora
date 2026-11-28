@@ -4,18 +4,23 @@ import { useRef, useEffect } from "react";
 import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "framer-motion";
-import { Search, MapPin, Sparkles, Wrench, ArrowDown } from "lucide-react";
+import { Search, MapPin, Sparkles, Wrench, ArrowDown, LocateFixed, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import ParticleText from "./ParticleText";
+import { useActiveCity, type HeroCity } from "./location-sync";
 
-export type HeroCity = { id: string; name: string; state: string };
+export type { HeroCity };
 
-export function Hero({ cities }: { cities: HeroCity[] }) {
+export function Hero({ cities, initialCityId }: { cities: HeroCity[]; initialCityId?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
+  const { activeCity, cityId, selectCity, detectLocation, locating, locationNote } = useActiveCity(
+    cities,
+    initialCityId
+  );
 
   useEffect(() => {
     if (reduced || !root.current) return;
@@ -39,7 +44,7 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
       <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
         <p data-hero-label className="inline-flex items-center gap-2 rounded-full border border-[#8EB69B]/25 bg-[#0B2B26]/55 px-3.5 py-1 text-xs font-medium text-lime-soft backdrop-blur-xl shadow-[inset_0_1px_0_rgba(218,241,222,0.12)]">
           <span className="h-2 w-2 rounded-full bg-lime-brand" />
-          Jorhat, Assam · Verified Local Trades
+          {activeCity ? `${activeCity.name}, ${activeCity.state}` : "India"} · Verified Local Trades
         </p>
 
         <h1
@@ -79,20 +84,33 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
 
         {/* Centered unified frosted glass search bar */}
         <div className="mx-auto mt-5 flex max-w-2xl flex-col gap-2 rounded-xl border border-[#8EB69B]/25 bg-[#0B2B26]/55 p-1.5 text-cream shadow-[0_16px_48px_rgba(3,19,20,0.55),inset_0_1px_0_rgba(218,241,222,0.14)] backdrop-blur-2xl sm:flex-row sm:items-center">
-          <Select defaultValue={cities[0]?.id ?? ""}>
-            <SelectTrigger className="h-10 w-full border-0 bg-olive-hover font-medium text-cream shadow-none sm:w-44" aria-label="Select city">
-              <MapPin className="mr-1.5 h-4 w-4 shrink-0 text-lime-brand" />
-              <SelectValue placeholder="City" />
-            </SelectTrigger>
-            <SelectContent>
-              {cities.map((c) => (
-                <SelectItem key={c.id} value={c.id}>
-                  {c.name}, {c.state}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <div className="flex items-center gap-1">
+            <Select value={cityId} onValueChange={(v) => selectCity(v, null)}>
+              <SelectTrigger className="h-10 w-full border-0 bg-olive-hover font-medium text-cream shadow-none sm:w-44" aria-label="Select city">
+                <MapPin className="mr-1.5 h-4 w-4 shrink-0 text-lime-brand" />
+                <SelectValue placeholder="City" />
+              </SelectTrigger>
+              <SelectContent>
+                {cities.map((c) => (
+                  <SelectItem key={c.id} value={c.id}>
+                    {c.name}, {c.state}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <button
+              type="button"
+              onClick={detectLocation}
+              disabled={locating}
+              title="Detect my location"
+              aria-label="Detect my location"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-olive-hover/80 text-lime-soft transition-colors hover:bg-olive-hover hover:text-lime-brand disabled:opacity-60"
+            >
+              {locating ? <Loader2 className="h-4 w-4 animate-spin" /> : <LocateFixed className="h-4 w-4" />}
+            </button>
+          </div>
           <form action="/services" method="get" className="relative flex flex-1 items-center gap-1.5">
+            {cityId && <input type="hidden" name="city" value={cityId} />}
             <Search className="pointer-events-none absolute left-3 h-4 w-4 text-cream/55" aria-hidden />
             <input
               name="q"
@@ -106,9 +124,12 @@ export function Hero({ cities }: { cities: HeroCity[] }) {
             </Button>
           </form>
         </div>
+        {locationNote && (
+          <p className="mt-2 text-xs text-lime-soft/90">{locationNote}</p>
+        )}
 
         <div data-hero-cta className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
-          <Link href="/services">
+          <Link href={cityId ? `/services?city=${cityId}` : "/services"}>
             <Button size="default" className="min-w-36 font-semibold">
               <Wrench className="mr-2 h-4 w-4" /> Book a Service
             </Button>

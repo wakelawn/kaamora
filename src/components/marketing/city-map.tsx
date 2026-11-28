@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect } from "react";
-import { MapContainer, TileLayer, CircleMarker, Tooltip } from "react-leaflet";
+import { MapContainer, TileLayer, CircleMarker, Tooltip, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
+
+function MapRecenter({ center }: { center: { lat: number; lng: number } }) {
+  const map = useMap();
+  useEffect(() => {
+    map.setView([center.lat, center.lng], 11, { animate: true });
+  }, [map, center.lat, center.lng]);
+  return null;
+}
 
 export type MapPoint = {
   locality: string;
@@ -44,6 +52,7 @@ export function CityDemandMap({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <MapRecenter center={center} />
         {points.map((p) => {
           const radius = 10 + (p.demand / maxDemand) * 22;
           return (
