@@ -13,7 +13,7 @@ export default async function AdminNotificationsPage() {
     <div className="space-y-6">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <Bell className="h-5 w-5 text-olive-forest" /> Notifications
+          <Bell className="h-5 w-5 text-lime-brand" /> Notifications
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Platform-wide notification stream (last 60). Every booking transition, verification decision and
@@ -25,7 +25,7 @@ export default async function AdminNotificationsPage() {
           <ul className="divide-y divide-border">
             {notifications.map((n) => (
               <li key={n.id} className="flex items-start gap-3 px-4 py-3">
-                <Bell className={`mt-0.5 h-4 w-4 shrink-0 ${n.isRead ? "text-muted-foreground/40" : "text-olive-forest"}`} />
+                <Bell className={`mt-0.5 h-4 w-4 shrink-0 ${n.isRead ? "text-muted-foreground/40" : "text-lime-brand"}`} />
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-2 text-sm font-medium">
                     {n.title}

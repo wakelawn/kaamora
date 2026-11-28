@@ -76,7 +76,7 @@ export function NotificationsPanel({ initialUnread }: { initialUnread: number })
                       {n.type} · {new Date(n.createdAt).toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" })}
                     </span>
                     {n.linkUrl && (
-                      <Link href={n.linkUrl} onClick={() => setOpen(false)} className="text-xs font-semibold text-olive-forest hover:underline">
+                      <Link href={n.linkUrl} onClick={() => setOpen(false)} className="text-xs font-semibold text-lime-brand hover:underline">
                         Open
                       </Link>
                     )}

@@ -45,7 +45,7 @@ export default async function CustomerPaymentsPage() {
           <CardContent className="p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Mode</p>
             <p className="mt-2 flex items-center gap-2 text-lg font-bold">
-              <Wallet className="h-5 w-5 text-olive-forest" /> Demo
+              <Wallet className="h-5 w-5 text-lime-brand" /> Demo
             </p>
           </CardContent>
         </Card>

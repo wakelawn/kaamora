@@ -18,7 +18,7 @@ export default async function AdminPaymentsPage() {
     <div className="space-y-6">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <CreditCard className="h-5 w-5 text-olive-forest" /> Payments
+          <CreditCard className="h-5 w-5 text-lime-brand" /> Payments
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           All transactions are recorded with idempotency keys. This build runs in demo mode — Razorpay
@@ -65,7 +65,7 @@ export default async function AdminPaymentsPage() {
                     <td className="p-4 font-semibold">₹{p.amount}</td>
                     <td className="p-4">{p.isDemo ? "Demo" : p.method}</td>
                     <td className="p-4">
-                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${p.status === "PAID" ? "bg-lime-tint text-olive-forest" : "bg-muted"}`}>
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${p.status === "PAID" ? "bg-lime-tint text-lime-brand" : "bg-muted"}`}>
                         {p.status}
                       </span>
                     </td>

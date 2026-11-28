@@ -63,12 +63,12 @@ export default async function ProfessionalJobsPage() {
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="flex items-center gap-2 text-sm font-semibold">
-                        <Icon className="h-4 w-4 text-olive-forest" /> {b.service.name}
+                        <Icon className="h-4 w-4 text-lime-brand" /> {b.service.name}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">{b.code} · {b.category.name}</p>
                     </div>
                     {b.distanceKm != null && (
-                      <span className="flex items-center gap-1 rounded-full bg-lime-tint px-2.5 py-1 text-[11px] font-semibold text-olive-forest">
+                      <span className="flex items-center gap-1 rounded-full bg-lime-tint px-2.5 py-1 text-[11px] font-semibold text-lime-brand">
                         <MapPin className="h-3 w-3" /> {b.distanceKm} km
                       </span>
                     )}

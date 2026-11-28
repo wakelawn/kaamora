@@ -43,7 +43,7 @@ export default async function AdminCustomersPage() {
                     <td className="p-4">{c.city?.name ?? "—"}</td>
                     <td className="p-4">{c._count.customerBookings}</td>
                     <td className="p-4">
-                      <Badge variant="outline" className={c.isActive ? "border-lime-brand text-olive-forest" : "border-destructive/40 text-destructive"}>
+                      <Badge variant="outline" className={c.isActive ? "border-lime-brand text-lime-brand" : "border-destructive/40 text-destructive"}>
                         {c.isActive ? "Active" : "Suspended"}
                       </Badge>
                     </td>

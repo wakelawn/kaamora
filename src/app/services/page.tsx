@@ -177,7 +177,7 @@ export default async function ServicesPage({
                 <p className="mt-2 text-sm text-muted-foreground">
                   KAAMORA is actively recruiting in this category — try another category or clear filters.
                 </p>
-                <a href="/services" className="mt-4 inline-block text-sm font-semibold text-olive-forest underline">
+                <a href="/services" className="mt-4 inline-block text-sm font-semibold text-lime-brand underline">
                   Clear filters
                 </a>
               </div>

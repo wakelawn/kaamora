@@ -78,10 +78,10 @@ export default async function CustomerOverviewPage() {
       {/* Upcoming bookings */}
       <section aria-labelledby="upcoming-heading">
         <div className="flex items-center justify-between">
-          <h3 id="upcoming-heading" className="text-sm font-semibold text-olive-deep">
+          <h3 id="upcoming-heading" className="text-sm font-semibold text-cream">
             Upcoming bookings
           </h3>
-          <Link href="/customer/bookings" className="text-xs font-semibold text-olive-forest hover:underline">
+          <Link href="/customer/bookings" className="text-xs font-semibold text-lime-brand hover:underline">
             View all
           </Link>
         </div>
@@ -103,7 +103,7 @@ export default async function CustomerOverviewPage() {
                 </div>
                 <Link
                   href={`/customer/bookings/${b.id}`}
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-olive-forest hover:underline"
+                  className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-lime-brand hover:underline"
                 >
                   Open booking <ArrowRight className="h-3 w-3" />
                 </Link>
@@ -160,12 +160,12 @@ export default async function CustomerOverviewPage() {
               <ul className="divide-y divide-border">
                 {notifications.map((n) => (
                   <li key={n.id} className="flex items-start gap-3 px-4 py-3">
-                    <Bell className={`mt-0.5 h-4 w-4 shrink-0 ${n.isRead ? "text-muted-foreground/40" : "text-olive-forest"}`} />
+                    <Bell className={`mt-0.5 h-4 w-4 shrink-0 ${n.isRead ? "text-muted-foreground/40" : "text-lime-brand"}`} />
                     <div className="min-w-0">
                       <p className="text-sm font-medium">{n.title}</p>
                       <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">{n.body}</p>
                       {n.linkUrl && (
-                        <Link href={n.linkUrl} className="mt-1 inline-block text-xs font-semibold text-olive-forest hover:underline">
+                        <Link href={n.linkUrl} className="mt-1 inline-block text-xs font-semibold text-lime-brand hover:underline">
                           Open
                         </Link>
                       )}

@@ -42,7 +42,7 @@ export default async function ProfessionalQuotationsPage() {
                 </p>
                 <Badge
                   variant="outline"
-                  className={q.status === "APPROVED" ? "border-lime-brand text-olive-forest" : q.status === "REJECTED" ? "border-destructive/40 text-destructive" : "border-amber-300 text-amber-800"}
+                  className={q.status === "APPROVED" ? "border-lime-brand text-lime-brand" : q.status === "REJECTED" ? "border-destructive/40 text-destructive" : "border-amber-300 text-amber-800"}
                 >
                   {q.status}
                 </Badge>
@@ -57,7 +57,7 @@ export default async function ProfessionalQuotationsPage() {
               </ul>
               <div className="mt-3 flex items-center justify-between border-t border-dashed border-border pt-3 text-sm font-semibold">
                 <span>Total</span>
-                <span className="text-olive-forest">₹{q.total}</span>
+                <span className="text-lime-brand">₹{q.total}</span>
               </div>
             </CardContent>
           </Card>

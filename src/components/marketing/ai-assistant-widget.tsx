@@ -31,7 +31,7 @@ type Exchange = { question: string; image?: string; result: AssistantResult; sou
 
 const URGENCY_STYLES: Record<AssistantResult["urgency"], string> = {
   low: "bg-muted text-muted-foreground",
-  medium: "bg-lime-tint text-olive-forest",
+  medium: "bg-lime-tint text-lime-brand",
   high: "bg-amber-100 text-amber-900",
   emergency: "bg-destructive text-destructive-foreground",
 };
@@ -166,7 +166,7 @@ export function AiAssistantWidget({ compact = false }: { compact?: boolean }) {
         <p className="flex items-center gap-2.5 text-sm font-semibold">
           <Sparkles className="h-4 w-4 text-lime-brand" />
           AI Fix Assistant
-          <span className="rounded-full bg-olive-forest px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-soft-lime">
+          <span className="rounded-full bg-olive-forest px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-lime-soft">
             Preliminary guidance
           </span>
         </p>
@@ -274,7 +274,7 @@ export function AiAssistantWidget({ compact = false }: { compact?: boolean }) {
                     {ex.source === "ai" ? "AI assessment" : "Rule-based assessment"}
                   </span>
                 </div>
-                <h4 className="mt-3 text-sm font-semibold text-soft-lime">{ex.result.possible_issue}</h4>
+                <h4 className="mt-3 text-sm font-semibold text-lime-soft">{ex.result.possible_issue}</h4>
                 <p className="mt-1.5 flex items-start gap-2 text-sm leading-relaxed text-cream/85">
                   <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-lime-brand" />
                   {ex.result.recommended_action}

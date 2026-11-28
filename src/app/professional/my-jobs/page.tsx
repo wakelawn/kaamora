@@ -55,7 +55,7 @@ export default async function ProfessionalMyJobsPage() {
               <CardContent className="flex flex-col items-center gap-2 p-8 text-center">
                 <FolderOpen className="h-8 w-8 text-muted-foreground/40" />
                 <p className="text-sm text-muted-foreground">No active jobs. Accept requests from the Available Jobs board.</p>
-                <Link href="/professional/jobs" className="text-sm font-semibold text-olive-forest underline">Open jobs board</Link>
+                <Link href="/professional/jobs" className="text-sm font-semibold text-lime-brand underline">Open jobs board</Link>
               </CardContent>
             </Card>
           )}

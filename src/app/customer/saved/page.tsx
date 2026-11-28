@@ -62,7 +62,7 @@ export default async function CustomerSavedPage() {
               <p className="text-sm text-muted-foreground">
                 Nothing saved yet — browse professionals and tap “Save” on a profile.
               </p>
-              <Link href="/services" className="text-sm font-semibold text-olive-forest underline">
+              <Link href="/services" className="text-sm font-semibold text-lime-brand underline">
                 Browse services
               </Link>
             </CardContent>

@@ -66,7 +66,7 @@ export default function LoginForm() {
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
-            <Link href="/forgot-password" className="text-xs font-medium text-olive-forest hover:underline">
+            <Link href="/forgot-password" className="text-xs font-medium text-lime-brand hover:underline">
               Forgot password?
             </Link>
           </div>
@@ -81,13 +81,13 @@ export default function LoginForm() {
 
       <p className="mt-6 text-sm text-muted-foreground">
         New to KAAMORA?{" "}
-        <Link href="/register" className="font-semibold text-olive-forest hover:underline">
+        <Link href="/register" className="font-semibold text-lime-brand hover:underline">
           Create an account
         </Link>
       </p>
 
       <div className="mt-8 rounded-lg border border-border bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
-        <p className="font-semibold text-olive-deep">Demo accounts (buildathon)</p>
+        <p className="font-semibold text-cream">Demo accounts (buildathon)</p>
         <p className="mt-1">customer@demo.kaamora.in · professional@demo.kaamora.in · admin@demo.kaamora.in</p>
         <p>Password for all: Demo@1234</p>
       </div>

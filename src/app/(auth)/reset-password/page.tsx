@@ -53,7 +53,7 @@ function ResetPasswordForm() {
         <h1 className="text-3xl font-semibold tracking-tight">Reset link missing</h1>
         <p className="mt-3 text-sm text-muted-foreground">
           This page needs a valid reset token.{" "}
-          <Link href="/forgot-password" className="font-semibold text-olive-forest underline">
+          <Link href="/forgot-password" className="font-semibold text-lime-brand underline">
             Request a new link
           </Link>
           .

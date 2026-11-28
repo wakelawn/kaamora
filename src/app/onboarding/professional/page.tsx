@@ -143,7 +143,7 @@ export default function ProfessionalOnboardingPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl px-4 py-10">
-      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-olive-forest">Become a KAAMORA Professional</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-lime-brand">Become a KAAMORA Professional</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Set up your professional profile</h1>
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
         This is how customers find you. Verification documents are stored privately and reviewed by the
@@ -286,7 +286,7 @@ export default function ProfessionalOnboardingPage() {
                   <p className="text-xs text-muted-foreground">JPG, PNG or PDF · max 5 MB</p>
                 </div>
                 {u.status === "done" ? (
-                  <span className="flex items-center gap-1.5 text-sm font-medium text-olive-forest">
+                  <span className="flex items-center gap-1.5 text-sm font-medium text-lime-brand">
                     <CheckCircle2 className="h-4 w-4" /> Uploaded
                   </span>
                 ) : (

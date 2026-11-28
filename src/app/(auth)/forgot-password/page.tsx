@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
             <div className="rounded-lg border border-dashed border-lime-brand bg-lime-tint p-4 text-sm">
               <p className="font-semibold">Demo mode — no email provider configured</p>
               <p className="mt-1 text-muted-foreground">{result.demoNotice}</p>
-              <Link href={result.demoResetUrl} className="mt-3 inline-block font-semibold text-olive-forest underline">
+              <Link href={result.demoResetUrl} className="mt-3 inline-block font-semibold text-lime-brand underline">
                 Open reset link
               </Link>
             </div>
@@ -85,7 +85,7 @@ export default function ForgotPasswordPage() {
 
       <p className="mt-6 text-sm text-muted-foreground">
         Remembered it?{" "}
-        <Link href="/login" className="font-semibold text-olive-forest hover:underline">
+        <Link href="/login" className="font-semibold text-lime-brand hover:underline">
           Back to sign in
         </Link>
       </p>

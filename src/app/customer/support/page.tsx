@@ -27,7 +27,7 @@ export default async function CustomerSupportPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
           <CardContent className="p-5">
-            <Phone className="h-5 w-5 text-olive-forest" />
+            <Phone className="h-5 w-5 text-lime-brand" />
             <h3 className="mt-3 font-semibold">Call support</h3>
             <p className="mt-1 text-sm text-muted-foreground">Mon–Sat, 8:00–20:00 IST</p>
             <p className="mt-2 text-sm font-semibold">1800-XXX-KAAM (demo)</p>
@@ -35,7 +35,7 @@ export default async function CustomerSupportPage() {
         </Card>
         <Card>
           <CardContent className="p-5">
-            <Mail className="h-5 w-5 text-olive-forest" />
+            <Mail className="h-5 w-5 text-lime-brand" />
             <h3 className="mt-3 font-semibold">Email</h3>
             <p className="mt-1 text-sm text-muted-foreground">Response within one working day</p>
             <p className="mt-2 text-sm font-semibold">support@kaamora.example</p>
@@ -43,7 +43,7 @@ export default async function CustomerSupportPage() {
         </Card>
         <Card>
           <CardContent className="p-5">
-            <MapPin className="h-5 w-5 text-olive-forest" />
+            <MapPin className="h-5 w-5 text-lime-brand" />
             <h3 className="mt-3 font-semibold">Operations office</h3>
             <p className="mt-1 text-sm text-muted-foreground">Jorhat, Assam — 785001</p>
             <p className="mt-2 text-xs text-muted-foreground">(demo address for the buildathon)</p>
@@ -54,12 +54,12 @@ export default async function CustomerSupportPage() {
       <Card>
         <CardContent className="p-5">
           <h3 className="flex items-center gap-2 font-semibold">
-            <Scale className="h-4 w-4 text-olive-forest" /> Your disputes
+            <Scale className="h-4 w-4 text-lime-brand" /> Your disputes
           </h3>
           {disputes.length === 0 ? (
             <p className="mt-3 text-sm text-muted-foreground">
               No disputes raised. If a booking goes wrong, open it from{" "}
-              <Link href="/customer/bookings" className="font-semibold text-olive-forest underline">My Bookings</Link>{" "}
+              <Link href="/customer/bookings" className="font-semibold text-lime-brand underline">My Bookings</Link>{" "}
               and use “Raise dispute”.
             </p>
           ) : (

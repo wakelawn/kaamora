@@ -30,7 +30,7 @@ export default async function AdminVerificationsPage() {
     <div className="space-y-8">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <ShieldCheck className="h-5 w-5 text-olive-forest" /> Verifications
+          <ShieldCheck className="h-5 w-5 text-lime-brand" /> Verifications
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Review submitted documents (private storage, authorized access only) and record the decision.

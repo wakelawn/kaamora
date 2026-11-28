@@ -84,7 +84,7 @@ export default function RegisterForm() {
                     : "border-border bg-card hover:border-olive-forest/50"
                 )}
               >
-                <Icon className={cn("h-5 w-5", role === value ? "text-olive-forest" : "text-muted-foreground")} />
+                <Icon className={cn("h-5 w-5", role === value ? "text-lime-brand" : "text-muted-foreground")} />
                 <span className="text-sm font-semibold">{label}</span>
                 <span className="text-xs text-muted-foreground">{sub}</span>
               </button>
@@ -121,14 +121,14 @@ export default function RegisterForm() {
         </Button>
         <p className="text-xs leading-relaxed text-muted-foreground">
           By continuing you agree to KAAMORA&apos;s{" "}
-          <Link href="/terms" className="underline hover:text-olive-deep">Terms of Service</Link> and{" "}
-          <Link href="/privacy" className="underline hover:text-olive-deep">Privacy Policy</Link>.
+          <Link href="/terms" className="underline hover:text-cream">Terms of Service</Link> and{" "}
+          <Link href="/privacy" className="underline hover:text-cream">Privacy Policy</Link>.
         </p>
       </form>
 
       <p className="mt-6 text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-olive-forest hover:underline">
+        <Link href="/login" className="font-semibold text-lime-brand hover:underline">
           Sign in
         </Link>
       </p>

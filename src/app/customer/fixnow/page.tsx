@@ -201,7 +201,7 @@ export default function CustomerFixNow() {
                       : "Waiting for a nearby professional to accept…"}
                   </span>
                   {u.booking && (
-                    <a href={`/customer/bookings/${u.booking.id}`} className="flex items-center gap-1 font-semibold text-olive-forest hover:underline">
+                    <a href={`/customer/bookings/${u.booking.id}`} className="flex items-center gap-1 font-semibold text-lime-brand hover:underline">
                       Booking {u.booking.code} <ArrowRight className="h-3 w-3" />
                     </a>
                   )}

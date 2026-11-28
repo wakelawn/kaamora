@@ -17,7 +17,7 @@ export default async function AdminDisputesPage() {
     <div className="space-y-6">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <Scale className="h-5 w-5 text-olive-forest" /> Disputes
+          <Scale className="h-5 w-5 text-lime-brand" /> Disputes
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
           Arbitrate with an audit-logged decision. Resolving can resume the booking (IN_PROGRESS) or cancel it.
@@ -44,7 +44,7 @@ export default async function AdminDisputesPage() {
                 </div>
               )}
               {d.resolution && (
-                <p className="mt-3 rounded-lg border border-lime-brand/50 bg-lime-tint p-3 text-xs text-olive-forest">
+                <p className="mt-3 rounded-lg border border-lime-brand/50 bg-lime-tint p-3 text-xs text-lime-brand">
                   Resolution: {d.resolution}
                 </p>
               )}

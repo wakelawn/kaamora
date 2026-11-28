@@ -73,7 +73,7 @@ export default async function ProfessionalCalendarPage() {
           <Card className="mt-3">
             <CardContent className="p-5">
               <p className="flex items-center gap-2 text-sm font-semibold">
-                <CalendarRange className="h-4 w-4 text-olive-forest" /> Set in onboarding · editable in Settings
+                <CalendarRange className="h-4 w-4 text-lime-brand" /> Set in onboarding · editable in Settings
               </p>
               <ul className="mt-3 space-y-1.5 text-sm">
                 {availability.map((a) => (

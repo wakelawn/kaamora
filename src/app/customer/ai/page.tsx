@@ -32,7 +32,7 @@ export default async function CustomerAiPage() {
         <Card>
           <CardContent className="p-5">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
-              <Info className="h-4 w-4 text-olive-forest" /> How to use it well
+              <Info className="h-4 w-4 text-lime-brand" /> How to use it well
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li>• Mention what the appliance/pipeline does and when it started.</li>
@@ -45,7 +45,7 @@ export default async function CustomerAiPage() {
         <Card>
           <CardContent className="p-5">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
-              <Sparkles className="h-4 w-4 text-olive-forest" /> Your past assessments
+              <Sparkles className="h-4 w-4 text-lime-brand" /> Your past assessments
             </h3>
             {conversations.length === 0 ? (
               <p className="mt-3 text-sm text-muted-foreground">No sessions yet — your triage history will appear here.</p>

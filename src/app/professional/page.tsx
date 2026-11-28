@@ -81,10 +81,10 @@ export default async function ProfessionalOverviewPage() {
           <Link key={c.label} href={c.href}>
             <Card className="h-full border-border bg-card transition-colors hover:border-olive-forest">
               <CardContent className="p-4">
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lime-tint text-olive-forest">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-lime-tint text-lime-brand">
                   <c.Icon className="h-4 w-4" aria-hidden />
                 </span>
-                <p className="mt-3 text-xl font-bold tabular-nums text-olive-deep">{c.value}</p>
+                <p className="mt-3 text-xl font-bold tabular-nums text-cream">{c.value}</p>
                 <p className="mt-0.5 text-xs leading-tight text-muted-foreground">{c.label}</p>
               </CardContent>
             </Card>
@@ -95,10 +95,10 @@ export default async function ProfessionalOverviewPage() {
       <div className="grid gap-6 lg:grid-cols-2">
         <section aria-labelledby="new-requests">
           <div className="flex items-center justify-between">
-            <h3 id="new-requests" className="text-sm font-semibold text-olive-deep">
+            <h3 id="new-requests" className="text-sm font-semibold text-cream">
               New requests matching your skills
             </h3>
-            <Link href="/professional/jobs" className="text-xs font-semibold text-olive-forest hover:underline">View all</Link>
+            <Link href="/professional/jobs" className="text-xs font-semibold text-lime-brand hover:underline">View all</Link>
           </div>
           <Card className="mt-3">
             <CardContent className="p-0">
@@ -109,7 +109,7 @@ export default async function ProfessionalOverviewPage() {
                       <p className="truncate text-sm font-medium">{b.service.name}</p>
                       <p className="truncate text-xs text-muted-foreground">{b.customer.name} · {b.addressText}</p>
                     </div>
-                    <Link href="/professional/jobs" className="flex shrink-0 items-center gap-1 text-xs font-semibold text-olive-forest hover:underline">
+                    <Link href="/professional/jobs" className="flex shrink-0 items-center gap-1 text-xs font-semibold text-lime-brand hover:underline">
                       Open <ArrowRight className="h-3 w-3" />
                     </Link>
                   </li>
@@ -123,7 +123,7 @@ export default async function ProfessionalOverviewPage() {
         </section>
 
         <section aria-labelledby="profile-status">
-          <h3 id="profile-status" className="text-sm font-semibold text-olive-deep">
+          <h3 id="profile-status" className="text-sm font-semibold text-cream">
             Profile status
           </h3>
           <Card className="mt-3">
@@ -148,7 +148,7 @@ export default async function ProfessionalOverviewPage() {
                 <Gauge className="h-3 w-3" /> {profile.completedJobsCount} jobs completed on KAAMORA
               </p>
               {profile.verificationStatus === "UNVERIFIED" && (
-                <p className="rounded-lg bg-lime-tint p-3 text-xs text-olive-forest">
+                <p className="rounded-lg bg-lime-tint p-3 text-xs text-lime-brand">
                   Upload verification documents from Settings to earn the verified badge — verified professionals
                   receive more requests.
                 </p>

@@ -72,7 +72,7 @@ export function CategoryManager({
               <p className="text-xs text-muted-foreground">from ₹{c.basePriceFrom} · {c.serviceCount} services</p>
             </div>
             <div className="flex items-center gap-2">
-              <Badge variant="outline" className={c.isActive ? "border-lime-brand text-olive-forest" : "border-border text-muted-foreground"}>
+              <Badge variant="outline" className={c.isActive ? "border-lime-brand text-lime-brand" : "border-border text-muted-foreground"}>
                 {c.isActive ? "Active" : "Hidden"}
               </Badge>
               <Button variant="ghost" size="icon" aria-label={`Toggle ${c.name}`} onClick={() => toggle(c.id)}>

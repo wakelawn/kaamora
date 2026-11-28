@@ -219,7 +219,7 @@ export function CustomerBookingActions({
                   onClick={() => setRating(n)}
                   className={cn(
                     "h-10 w-10 rounded-full border text-lg font-semibold transition-colors",
-                    n <= rating ? "border-lime-brand bg-lime-tint text-olive-forest" : "border-border bg-card text-muted-foreground"
+                    n <= rating ? "border-lime-brand bg-lime-tint text-lime-brand" : "border-border bg-card text-muted-foreground"
                   )}
                 >
                   {n}

@@ -28,7 +28,7 @@ export function ServicesGrid({ categories }: { categories: GridCategory[] }) {
                 </span>
                 <ArrowUpRight className="h-4 w-4 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
               </div>
-              <h3 className="mt-4 text-base font-semibold text-olive-deep">{cat.name}</h3>
+              <h3 className="mt-4 text-base font-semibold text-cream">{cat.name}</h3>
               <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
                 {cat.description}
               </p>
@@ -37,7 +37,7 @@ export function ServicesGrid({ categories }: { categories: GridCategory[] }) {
                   {cat.serviceCount} services
                 </p>
                 {cat.basePriceFrom > 0 && (
-                  <p className="text-sm font-semibold text-olive-forest">
+                  <p className="text-sm font-semibold text-lime-brand">
                     from ₹{cat.basePriceFrom}
                   </p>
                 )}

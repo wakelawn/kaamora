@@ -33,7 +33,7 @@ export default async function ProfessionalCommunityPage() {
     <div className="space-y-6">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <Network className="h-5 w-5 text-olive-forest" /> Community Jobs
+          <Network className="h-5 w-5 text-lime-brand" /> Community Jobs
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           Grouped neighbourhood jobs. Take a group, quote once for the whole job with per-household shares,

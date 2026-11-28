@@ -55,7 +55,7 @@ export default async function ProfessionalUrgentPage() {
                 <div className="flex items-start justify-between gap-2">
                   <p className="text-sm font-semibold">{u.category.name} <span className="text-xs text-muted-foreground">· {u.code}</span></p>
                   {u.distanceKm != null && (
-                    <span className="rounded-full bg-lime-tint px-2.5 py-1 text-[11px] font-semibold text-olive-forest">{u.distanceKm} km</span>
+                    <span className="rounded-full bg-lime-tint px-2.5 py-1 text-[11px] font-semibold text-lime-brand">{u.distanceKm} km</span>
                   )}
                 </div>
                 <p className="mt-2 rounded-lg bg-muted/60 p-3 text-sm leading-relaxed">{u.description}</p>
@@ -90,7 +90,7 @@ export default async function ProfessionalUrgentPage() {
                 {u.booking && (
                   <p className="mt-1 text-xs text-muted-foreground">
                     Linked booking {u.booking.code} — continue the quotation flow in{" "}
-                    <a href="/professional/my-jobs" className="font-semibold text-olive-forest underline">My Jobs</a>.
+                    <a href="/professional/my-jobs" className="font-semibold text-lime-brand underline">My Jobs</a>.
                   </p>
                 )}
                 <div className="mt-4">

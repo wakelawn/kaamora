@@ -137,8 +137,8 @@ export function SettingsForm({
               <li key={a.id} className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
                 <div className="min-w-0">
                   <p className="flex items-center gap-1.5 text-sm font-medium">
-                    <Home className="h-3.5 w-3.5 text-olive-forest" /> {a.label}
-                    {a.isDefault && <span className="rounded-full bg-lime-tint px-2 py-0.5 text-[10px] font-semibold text-olive-forest">default</span>}
+                    <Home className="h-3.5 w-3.5 text-lime-brand" /> {a.label}
+                    {a.isDefault && <span className="rounded-full bg-lime-tint px-2 py-0.5 text-[10px] font-semibold text-lime-brand">default</span>}
                   </p>
                   <p className="mt-1 truncate text-xs text-muted-foreground">{a.line1}</p>
                 </div>

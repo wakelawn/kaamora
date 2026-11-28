@@ -51,7 +51,7 @@ export default async function ProfessionalEarningsPage() {
           <CardContent className="p-5">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Transactions</p>
             <p className="mt-2 flex items-center gap-2 text-2xl font-bold">
-              <Coins className="h-5 w-5 text-olive-forest" /> {payments.length}
+              <Coins className="h-5 w-5 text-lime-brand" /> {payments.length}
             </p>
           </CardContent>
         </Card>

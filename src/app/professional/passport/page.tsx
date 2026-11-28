@@ -33,7 +33,7 @@ export default async function DigitalPassportPage() {
     <div className="space-y-6">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-          <IdCard className="h-5 w-5 text-olive-forest" /> Digital Passport
+          <IdCard className="h-5 w-5 text-lime-brand" /> Digital Passport
         </h2>
         <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
           Your portable professional identity on KAAMORA. Share the QR code anywhere — it opens your public
@@ -60,7 +60,7 @@ export default async function DigitalPassportPage() {
                 <p className="text-sm text-cream/70">{profile.headline}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {skills.map((s) => (
-                    <span key={s.id} className="rounded-full bg-olive-forest px-2.5 py-1 text-[11px] font-medium text-soft-lime">
+                    <span key={s.id} className="rounded-full bg-olive-forest px-2.5 py-1 text-[11px] font-medium text-lime-soft">
                       {s.category.name}
                     </span>
                   ))}
@@ -86,15 +86,15 @@ export default async function DigitalPassportPage() {
           <Card>
             <CardContent className="p-5">
               <h3 className="flex items-center gap-2 text-sm font-semibold">
-                <QrCode className="h-4 w-4 text-olive-forest" /> Share outside KAAMORA
+                <QrCode className="h-4 w-4 text-lime-brand" /> Share outside KAAMORA
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 Print the QR on your visiting card, van or shop front. Anyone who scans it sees your live
                 KAAMORA reputation — no app needed.
               </p>
               <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-olive-forest" /> Public: skills, experience, ratings, portfolio, completed jobs</li>
-                <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-olive-forest" /> Never public: phone, exact home location, verification documents</li>
+                <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-lime-brand" /> Public: skills, experience, ratings, portfolio, completed jobs</li>
+                <li className="flex gap-2"><CheckCircle2 className="h-4 w-4 text-lime-brand" /> Never public: phone, exact home location, verification documents</li>
               </ul>
               <a
                 href={publicUrl}

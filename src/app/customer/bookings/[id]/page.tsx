@@ -79,9 +79,9 @@ export default async function CustomerBookingDetail({
             <CardContent className="p-5">
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 text-sm font-semibold">
-                  <ReceiptText className="h-4 w-4 text-olive-forest" /> Quotation
+                  <ReceiptText className="h-4 w-4 text-lime-brand" /> Quotation
                 </h3>
-                <Badge variant="outline" className={latestQuotation.status === "APPROVED" ? "border-lime-brand text-olive-forest" : ""}>
+                <Badge variant="outline" className={latestQuotation.status === "APPROVED" ? "border-lime-brand text-lime-brand" : ""}>
                   {latestQuotation.status}
                 </Badge>
               </div>
@@ -117,7 +117,7 @@ export default async function CustomerBookingDetail({
                   </tr>
                   <tr className="font-semibold">
                     <td colSpan={4} className="pt-1 text-right">Total</td>
-                    <td className="pt-1 text-right text-olive-forest">₹{latestQuotation.total}</td>
+                    <td className="pt-1 text-right text-lime-brand">₹{latestQuotation.total}</td>
                   </tr>
                 </tfoot>
               </table>
@@ -155,7 +155,7 @@ export default async function CustomerBookingDetail({
             {booking.professional ? (
               <div className="mt-3 space-y-2 text-sm">
                 <Link href={`/professionals/${booking.professional.id}`} className="flex items-center gap-2 font-semibold hover:underline">
-                  <User className="h-4 w-4 text-olive-forest" /> {booking.professional.user.name}
+                  <User className="h-4 w-4 text-lime-brand" /> {booking.professional.user.name}
                 </Link>
                 {(booking.status === "SCHEDULED" || booking.status === "RESCHEDULED" || booking.status === "PROFESSIONAL_EN_ROUTE" || booking.status === "IN_PROGRESS") && booking.professional.user.phone && (
                   <p className="flex items-center gap-2 text-muted-foreground">
@@ -200,7 +200,7 @@ export default async function CustomerBookingDetail({
         <Card>
           <CardContent className="p-5">
             <h3 className="flex items-center gap-2 text-sm font-semibold">
-              <ShieldAlert className="h-4 w-4 text-olive-forest" /> Timeline
+              <ShieldAlert className="h-4 w-4 text-lime-brand" /> Timeline
             </h3>
             <ol className="mt-3 space-y-3">
               {booking.statusHistory.map((h) => (

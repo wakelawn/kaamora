@@ -57,9 +57,9 @@ export function MarketplaceActions({
               Booking requests come from customer accounts. As a{" "}
               {me?.role === "PROFESSIONAL" ? "professional" : "team member"}, your workspace is the{" "}
               {me?.role === "PROFESSIONAL" ? (
-                <a href="/professional/jobs" className="font-semibold text-olive-forest underline">jobs board</a>
+                <a href="/professional/jobs" className="font-semibold text-lime-brand underline">jobs board</a>
               ) : (
-                <a href="/admin" className="font-semibold text-olive-forest underline">admin dashboard</a>
+                <a href="/admin" className="font-semibold text-lime-brand underline">admin dashboard</a>
               )}
               .
             </DialogDescription>

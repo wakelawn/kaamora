@@ -76,11 +76,11 @@ export default async function AdminOverviewPage() {
         {cards.map((c) => (
           <Card key={c.label} className={c.accent ? "border-lime-brand" : undefined}>
             <CardContent className="p-4">
-              <c.Icon className={`h-4 w-4 ${c.accent ? "text-olive-forest" : "text-muted-foreground"}`} aria-hidden />
+              <c.Icon className={`h-4 w-4 ${c.accent ? "text-lime-brand" : "text-muted-foreground"}`} aria-hidden />
               <p className="mt-2 text-2xl font-bold">{c.value}</p>
               <p className="mt-0.5 text-[11px] leading-tight text-muted-foreground">{c.label}</p>
               {c.href && (
-                <Link href={c.href} className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-olive-forest hover:underline">
+                <Link href={c.href} className="mt-2 inline-flex items-center gap-1 text-[11px] font-semibold text-lime-brand hover:underline">
                   Manage <ArrowRight className="h-3 w-3" />
                 </Link>
               )}

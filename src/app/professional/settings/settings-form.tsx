@@ -167,7 +167,7 @@ export function ProfessionalSettingsForm({
                     aria-pressed={skills.includes(c.id)}
                     className={cn(
                       "rounded-full border px-3 py-1.5 text-xs font-medium",
-                      skills.includes(c.id) ? "border-lime-brand bg-lime-tint text-olive-forest" : "border-border bg-card text-muted-foreground"
+                      skills.includes(c.id) ? "border-lime-brand bg-lime-tint text-lime-brand" : "border-border bg-card text-muted-foreground"
                     )}
                   >
                     {c.name}
@@ -186,7 +186,7 @@ export function ProfessionalSettingsForm({
                     aria-pressed={days[i]}
                     className={cn(
                       "rounded-full border px-3 py-1.5 text-xs font-medium",
-                      days[i] ? "border-lime-brand bg-lime-tint text-olive-forest" : "border-border bg-card text-muted-foreground"
+                      days[i] ? "border-lime-brand bg-lime-tint text-lime-brand" : "border-border bg-card text-muted-foreground"
                     )}
                   >
                     {d.slice(0, 3)}
@@ -217,14 +217,14 @@ export function ProfessionalSettingsForm({
                       <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
                         <Clock3 className="h-3 w-3" />
                         {new Date(existing.createdAt).toLocaleDateString("en-IN")} ·{" "}
-                        <Badge variant="outline" className={existing.status === "APPROVED" ? "border-lime-brand text-olive-forest" : existing.status === "REJECTED" ? "border-destructive/40 text-destructive" : ""}>
+                        <Badge variant="outline" className={existing.status === "APPROVED" ? "border-lime-brand text-lime-brand" : existing.status === "REJECTED" ? "border-destructive/40 text-destructive" : ""}>
                           {existing.status}
                         </Badge>
                       </p>
                     )}
                   </div>
                   {existing?.status === "PENDING" ? (
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-olive-forest">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-lime-brand">
                       <CheckCircle2 className="h-4 w-4" /> Awaiting review
                     </span>
                   ) : (

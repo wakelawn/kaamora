@@ -162,7 +162,7 @@ function CommunityPageInner() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 text-xl font-semibold tracking-tight">
-            <Users2 className="h-5 w-5 text-olive-forest" /> Community Fix
+            <Users2 className="h-5 w-5 text-lime-brand" /> Community Fix
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             Group similar needs with neighbours — one professional visit, one group quotation, and each
@@ -203,7 +203,7 @@ function CommunityPageInner() {
                   </div>
                 )}
                 {r.shareApproved && (
-                  <p className="mt-3 rounded-lg bg-lime-tint p-3 text-sm font-semibold text-olive-forest">
+                  <p className="mt-3 rounded-lg bg-lime-tint p-3 text-sm font-semibold text-lime-brand">
                     Share approved (₹{r.shareAmount}) — waiting for the remaining households.
                   </p>
                 )}

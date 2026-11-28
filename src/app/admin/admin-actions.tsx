@@ -58,7 +58,7 @@ export function VerificationActions({
                     href={`/api/files/verification/${d.id}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-olive-forest hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-lime-brand hover:underline"
                   >
                     <FileDown className="h-3.5 w-3.5" /> View
                   </a>

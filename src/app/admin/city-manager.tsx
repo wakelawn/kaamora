@@ -130,7 +130,7 @@ export function CityManager({ cities }: { cities: Array<{ id: string; name: stri
             {cities.map((c) => (
               <li key={c.id} className="flex items-center justify-between rounded-lg border p-3 text-sm">
                 <span className="flex items-center gap-2 font-medium">
-                  <MapPin className="h-4 w-4 text-olive-forest" /> {c.name}, {c.state}
+                  <MapPin className="h-4 w-4 text-lime-brand" /> {c.name}, {c.state}
                 </span>
                 <span className="text-xs text-muted-foreground">{c.localities} localities</span>
               </li>

@@ -60,7 +60,7 @@ export default async function ProfessionalProfilePage({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{profile.user.name}</h1>
-                <VerificationBadge status={profile.verificationStatus} className="bg-cream" />
+                <VerificationBadge status={profile.verificationStatus} />
                 {profile.isOnline && (
                   <span className="flex items-center gap-1.5 text-xs font-medium text-lime-soft">
                     <span className="h-1.5 w-1.5 rounded-full bg-lime-brand" /> Online now
@@ -80,7 +80,7 @@ export default async function ProfessionalProfilePage({
             </div>
             <a
               href={`/p/${profile.passportCode}`}
-              className="flex items-center gap-2 rounded-xl border border-olive-line bg-olive-hover px-4 py-3 text-xs font-semibold text-soft-lime transition-colors hover:bg-olive-forest"
+              className="flex items-center gap-2 rounded-xl border border-olive-line bg-olive-hover px-4 py-3 text-xs font-semibold text-lime-soft transition-colors hover:bg-olive-forest"
             >
               <QrCode className="h-5 w-5 text-lime-brand" />
               Digital Passport
@@ -98,7 +98,7 @@ export default async function ProfessionalProfilePage({
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {profile.skills.map((s) => (
-                  <Badge key={s.id} variant="outline" className="bg-lime-tint text-olive-forest">
+                  <Badge key={s.id} variant="outline" className="bg-lime-tint text-lime-brand">
                     {s.category.name} · {s.experienceYears}y
                   </Badge>
                 ))}
@@ -114,7 +114,7 @@ export default async function ProfessionalProfilePage({
                     <a href={`/services?category=${s.category.slug}`} className="text-sm font-medium hover:underline">
                       {s.category.name}
                     </a>
-                    <span className="text-sm font-semibold text-olive-forest">from ₹{s.category.basePriceFrom}</span>
+                    <span className="text-sm font-semibold text-lime-brand">from ₹{s.category.basePriceFrom}</span>
                   </div>
                 ))}
               </div>
@@ -131,7 +131,7 @@ export default async function ProfessionalProfilePage({
                   {profile.portfolio.map((item) => (
                     <div key={item.id} className="rounded-xl border border-dashed border-border bg-muted/40 p-5">
                       <p className="flex items-center gap-2 text-sm font-medium">
-                        <Camera className="h-4 w-4 text-olive-forest" /> {item.caption}
+                        <Camera className="h-4 w-4 text-lime-brand" /> {item.caption}
                       </p>
                       <p className="mt-1 text-xs text-muted-foreground">Photo reference (demo build)</p>
                     </div>
@@ -173,7 +173,7 @@ export default async function ProfessionalProfilePage({
             <Card>
               <CardContent className="p-5">
                 <h3 className="flex items-center gap-2 text-sm font-semibold">
-                  <CalendarDays className="h-4 w-4 text-olive-forest" /> Availability
+                  <CalendarDays className="h-4 w-4 text-lime-brand" /> Availability
                 </h3>
                 <ul className="mt-3 space-y-1.5">
                   {profile.availability.length === 0 ? (

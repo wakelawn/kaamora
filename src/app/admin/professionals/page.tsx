@@ -21,7 +21,7 @@ export default async function AdminProfessionalsPage() {
         <h2 className="text-xl font-semibold tracking-tight">Professionals</h2>
         <p className="mt-1 text-sm text-muted-foreground">
           {professionals.length} professionals. Verification lives in the{" "}
-          <Link href="/admin/verifications" className="font-semibold text-olive-forest underline">Verifications</Link> console.
+          <Link href="/admin/verifications" className="font-semibold text-lime-brand underline">Verifications</Link> console.
         </p>
       </div>
       <Card>
