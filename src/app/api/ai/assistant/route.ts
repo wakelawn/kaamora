@@ -64,22 +64,12 @@ function parseAssistantJson(raw?: string | null): AssistantResult | null {
   return parsed.success ? parsed.data : null;
 }
 
-async function callNvidiaNim(message: string, imageDataUrl?: string): Promise<AssistantResult | null> {
-  const apiKey = process.env.NVIDIA_NIM_API_KEY ?? process.env.NVIDIA_API_KEY;
-  if (!apiKey) return null;
-
-  const baseUrl = (process.env.NVIDIA_NIM_BASE_URL ?? "https://integrate.api.nvidia.com/v1").replace(/\/+$/, "");
-  const model = imageDataUrl
-    ? (process.env.NVIDIA_NIM_VISION_MODEL ?? "meta/llama-3.2-11b-vision-instruct")
-    : (process.env.NVIDIA_NIM_MODEL ?? "meta/llama-3.1-70b-instruct");
-
-  const userContent = imageDataUrl
-    ? [
-      { type: "text", text: message },
-      { type: "image_url", image_url: { url: imageDataUrl } },
-    ]
-    : message;
-
+async function requestNimModel(
+  baseUrl: string,
+  apiKey: string,
+  model: string,
+  userContent: unknown
+): Promise<{ ok: true; data: AssistantResult | null } | { ok: false; status: number }> {
   const res = await fetch(`${baseUrl}/chat/completions`, {
     method: "POST",
     headers: {
@@ -99,11 +89,56 @@ async function callNvidiaNim(message: string, imageDataUrl?: string): Promise<As
     signal: AbortSignal.timeout(15_000),
   });
 
+  if (res.status === 404 || res.status === 410) {
+    return { ok: false, status: res.status };
+  }
   if (!res.ok) {
-    throw new Error(`NVIDIA NIM responded with HTTP ${res.status}`);
+    throw new Error(`NVIDIA NIM (${model}) responded with HTTP ${res.status}`);
   }
   const data = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
-  return parseAssistantJson(data.choices?.[0]?.message?.content);
+  return { ok: true, data: parseAssistantJson(data.choices?.[0]?.message?.content) };
+}
+
+async function callNvidiaNim(message: string, imageDataUrl?: string): Promise<AssistantResult | null> {
+  const apiKey = process.env.NVIDIA_NIM_API_KEY ?? process.env.NVIDIA_API_KEY;
+  if (!apiKey) return null;
+
+  const baseUrl = (process.env.NVIDIA_NIM_BASE_URL ?? "https://integrate.api.nvidia.com/v1").replace(/\/+$/, "");
+
+  if (imageDataUrl) {
+    const visionModels = Array.from(
+      new Set([
+        process.env.NVIDIA_NIM_VISION_MODEL,
+        "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "meta/llama-3.2-11b-vision-instruct",
+        "meta/llama-3.2-90b-vision-instruct",
+      ].filter(Boolean) as string[])
+    );
+    const visionContent = [
+      { type: "text", text: message },
+      { type: "image_url", image_url: { url: imageDataUrl } },
+    ];
+    for (const model of visionModels) {
+      const attempt = await requestNimModel(baseUrl, apiKey, model, visionContent);
+      if (attempt.ok) return attempt.data;
+    }
+  }
+
+  const textModels = Array.from(
+    new Set([
+      process.env.NVIDIA_NIM_MODEL,
+      "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "meta/llama-3.3-70b-instruct",
+      "qwen/qwen2.5-72b-instruct",
+      "meta/llama-3.1-8b-instruct",
+    ].filter(Boolean) as string[])
+  );
+  for (const model of textModels) {
+    const attempt = await requestNimModel(baseUrl, apiKey, model, message);
+    if (attempt.ok) return attempt.data;
+  }
+
+  throw new Error("All configured NVIDIA NIM models returned 404/410");
 }
 
 async function callAi(message: string, imageDataUrl?: string): Promise<AssistantResult | null> {

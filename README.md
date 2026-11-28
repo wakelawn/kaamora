@@ -27,8 +27,8 @@ App runs at `http://localhost:3000`.
 | `RAZORPAY_KEY_ID` | No | — | Enables Razorpay test/live orders when paired with secret |
 | `RAZORPAY_KEY_SECRET` | No | — | Enables HMAC payment verification; otherwise runs in simulated mode |
 | `NVIDIA_NIM_API_KEY` | No | — | Enables NVIDIA NIM for the AI Fix Assistant (falls back to rule-based triage) |
-| `NVIDIA_NIM_MODEL` | No | `meta/llama-3.1-70b-instruct` | Text model ID on NVIDIA NIM |
-| `NVIDIA_NIM_VISION_MODEL` | No | `meta/llama-3.2-11b-vision-instruct` | Vision model ID on NVIDIA NIM when photos are attached |
+| `NVIDIA_NIM_MODEL` | No | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Primary text model ID on NVIDIA NIM |
+| `NVIDIA_NIM_VISION_MODEL` | No | `nvidia/nemotron-3.5-super-vl-120b-a12b` | Primary vision model ID on NVIDIA NIM when photos are attached |
 
 ## Demo Accounts
 
