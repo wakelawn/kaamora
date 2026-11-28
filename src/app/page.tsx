@@ -65,42 +65,50 @@ export default async function LandingPage() {
     status: r.status,
   }));
 
-  // Anonymized city demand (seeded demo data): bookings + professionals per locality
-  const mapPoints: MapPoint[] = city
-    ? await Promise.all(
-        city.localities.map(async (loc) => {
-          const [demand, professionals] = await Promise.all([
-            db.booking.count({ where: { cityId: city.id, localityId: loc.id } }),
-            db.professionalProfile.count({ where: { cityId: city.id, localityId: loc.id } }),
-          ]);
-          return {
-            locality: loc.name,
-            lat: loc.lat,
-            lng: loc.lng,
-            demand: demand + 4, // floor so sparse demo localities still visualise
-            professionals,
-            underserved: loc.isUnderserved,
-          };
-        })
-      )
-    : [];
+  // Anonymized city demand (seeded demo data): 2 groupBy queries instead of 2N per-locality counts
+  let mapPoints: MapPoint[] = [];
+  if (city && city.localities.length > 0) {
+    const [bookingCounts, profCounts] = await Promise.all([
+      db.booking.groupBy({
+        by: ["localityId"],
+        where: { cityId: city.id, localityId: { not: null } },
+        _count: { _all: true },
+      }),
+      db.professionalProfile.groupBy({
+        by: ["localityId"],
+        where: { cityId: city.id, localityId: { not: null } },
+        _count: { _all: true },
+      }),
+    ]);
+    const demandByLoc = new Map(bookingCounts.map((b) => [b.localityId!, b._count._all]));
+    const prosByLoc = new Map(profCounts.map((p) => [p.localityId!, p._count._all]));
+    mapPoints = city.localities.map((loc) => ({
+      locality: loc.name,
+      lat: loc.lat,
+      lng: loc.lng,
+      demand: (demandByLoc.get(loc.id) ?? 0) + 4,
+      professionals: prosByLoc.get(loc.id) ?? 0,
+      underserved: loc.isUnderserved,
+    }));
+  }
 
   return (
     <div className="relative flex min-h-screen flex-col bg-[#031314]">
-      {/* Full-landing-page interactive WebGL2 ASCII backdrop */}
+      {/* Full-landing-page interactive WebGL2 ASCII backdrop (dpr capped at 1.25 for smooth 60fps on HiDPI) */}
       <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
         <GradientASCII
           colors={["#031314", "#051F20", "#0B2B26", "#163832", "#235347", "#8EB69B", "#DAF1DE"]}
           shape="horizon"
           characters=" =+xX0S8#@"
-          cellSize={17}
+          cellSize={18}
           density={0.78}
           glyphOpacity={0.85}
           gradientOpacity={0.72}
-          glow={0.32}
+          glow={0.22}
           flicker={0.2}
           speed={0.85}
-          grain={0.07}
+          grain={0.06}
+          dpr={1.25}
           lightMode={false}
           mouseInteraction={true}
           clickEffect="wave"

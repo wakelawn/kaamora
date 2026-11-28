@@ -1,17 +1,29 @@
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
+import SpotlightCard from "./SpotlightCard"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+function Card({ className, children, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
+    <SpotlightCard
       data-slot="card"
-      className={cn(
-        "bg-[#0B2B26]/58 text-card-foreground flex flex-col gap-6 rounded-xl border border-[#8EB69B]/20 py-6 backdrop-blur-xl shadow-[0_8px_32px_rgba(3,19,20,0.42),inset_0_1px_0_rgba(218,241,222,0.10)]",
-        className
-      )}
+      theme="dark"
+      spotlightColor="#8EB69B"
+      intensity={0.15}
+      spotlightSize={240}
+      softness={0.7}
+      shape="circle"
+      borderGlow={0.6}
+      proximity={80}
+      smoothing={0.3}
+      grain={0}
+      ambient={false}
+      flare
+      className={cn("rounded-xl py-6", className)}
       {...props}
-    />
+    >
+      <div className="flex h-full flex-col gap-6">{children}</div>
+    </SpotlightCard>
   )
 }
 

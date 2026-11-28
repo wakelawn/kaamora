@@ -20,6 +20,10 @@ const csp = [
 const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: false,
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   typescript: { ignoreBuildErrors: true },
   async headers() {
     return [

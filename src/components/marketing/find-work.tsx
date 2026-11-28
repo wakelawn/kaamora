@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Wallet, Star, CalendarClock, TrendingUp, ArrowRight, BadgeCheck, FileCheck2, LifeBuoy, Scale, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "./scroll-reveal";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 
 const BENEFITS = [
   {
@@ -104,13 +105,25 @@ export function TrustSafety() {
       <ScrollReveal>
         <div className="grid gap-4 sm:grid-cols-2">
           {TRUST.map((t) => (
-            <div key={t.title} className="rounded-2xl border border-olive-line bg-olive-deep p-5">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-olive-line bg-card text-lime-brand">
+            <SpotlightCard
+              key={t.title}
+              theme="dark"
+              spotlightColor="#8EB69B"
+              intensity={0.15}
+              spotlightSize={240}
+              softness={0.7}
+              borderGlow={0.6}
+              proximity={80}
+              smoothing={0.3}
+              flare
+              className="p-5"
+            >
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-olive-line bg-olive-deep text-lime-brand">
                 <t.Icon className="h-4 w-4" aria-hidden />
               </span>
               <h3 className="mt-3 text-sm font-semibold text-lime-soft">{t.title}</h3>
               <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t.body}</p>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </ScrollReveal>

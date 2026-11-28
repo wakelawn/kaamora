@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, MoveHorizontal, X } from "lucide-react";
 import { CategoryIcon } from "@/lib/category-icons";
 import { Button } from "@/components/ui/button";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import type { GridCategory } from "./services-grid";
 
 export function TradeCarousel({ categories }: { categories: GridCategory[] }) {
@@ -86,35 +87,51 @@ export function TradeCarousel({ categories }: { categories: GridCategory[] }) {
               onClick={() => {
                 if (!dragState.current.moved) setSelected(cat);
               }}
-              className="group relative flex h-[340px] w-[260px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-[#8EB69B]/20 bg-[#0B2B26]/55 p-6 text-left shadow-[0_8px_32px_rgba(3,19,20,0.45),inset_0_1px_0_rgba(218,241,222,0.12)] backdrop-blur-xl transition-all duration-200 hover:-translate-y-1 hover:border-[#8EB69B]/55 hover:bg-[#163832]/65 focus-visible:border-lime-brand sm:w-[280px]"
+              className="group shrink-0 snap-start text-left focus-visible:outline-none"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-bold tabular-nums text-lime-brand">
-                  {num}
-                </span>
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-olive-deep text-lime-brand transition-colors group-hover:bg-lime-brand group-hover:text-olive-deep">
-                  <CategoryIcon icon={cat.icon} className="h-5 w-5" />
-                </span>
-              </div>
+              <SpotlightCard
+                theme="dark"
+                spotlightColor="#DAF1DE"
+                intensity={0.14}
+                spotlightSize={240}
+                softness={0.7}
+                shape="circle"
+                borderGlow={0.6}
+                proximity={80}
+                smoothing={0.3}
+                flare
+                className="flex h-[340px] w-[260px] flex-col justify-between p-6 transition-transform duration-200 group-hover:-translate-y-1 sm:w-[280px]"
+              >
+                <div className="flex h-full flex-col justify-between">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-xs font-bold tabular-nums text-lime-brand">
+                      {num}
+                    </span>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-olive-deep text-lime-brand transition-colors group-hover:bg-lime-brand group-hover:text-olive-deep">
+                      <CategoryIcon icon={cat.icon} className="h-5 w-5" />
+                    </span>
+                  </div>
 
-              <div>
-                <h3 className="text-xl font-bold tracking-tight text-cream group-hover:text-lime-soft">
-                  {cat.name}
-                </h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-cream/70">
-                  {cat.description}
-                </p>
-              </div>
+                  <div>
+                    <h3 className="text-xl font-bold tracking-tight text-cream group-hover:text-lime-soft">
+                      {cat.name}
+                    </h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-cream/70">
+                      {cat.description}
+                    </p>
+                  </div>
 
-              <div className="flex items-center justify-between border-t border-olive-line pt-4 tabular-nums">
-                <span className="text-xs text-cream/65">
-                  {cat.serviceCount} services
-                </span>
-                <span className="inline-flex items-center gap-1 text-sm font-semibold text-lime-soft">
-                  {cat.basePriceFrom > 0 ? `from ₹${cat.basePriceFrom}` : "Explore"}
-                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
-              </div>
+                  <div className="flex items-center justify-between border-t border-olive-line pt-4 tabular-nums">
+                    <span className="text-xs text-cream/65">
+                      {cat.serviceCount} services
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-sm font-semibold text-lime-soft">
+                      {cat.basePriceFrom > 0 ? `from ₹${cat.basePriceFrom}` : "Explore"}
+                      <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </div>
+                </div>
+              </SpotlightCard>
             </button>
           );
         })}

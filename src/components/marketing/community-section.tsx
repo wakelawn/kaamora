@@ -6,6 +6,7 @@ import { gsap } from "@/lib/gsap";
 import { Users, Clock, MapPin, ArrowRight, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import SpotlightCard from "@/components/ui/SpotlightCard";
 import { cn } from "@/lib/utils";
 
 export type CommunityCard = {
@@ -59,11 +60,21 @@ export function CommunitySection({ requests }: { requests: CommunityCard[] }) {
       {requests.map((r) => {
         const pct = Math.min(100, Math.round((r.participants / Math.max(1, r.target)) * 100));
         return (
-          <article
+          <SpotlightCard
             key={r.id}
             data-community-card
-            className="flex flex-col rounded-2xl border border-border bg-card p-5 transition-shadow hover:shadow-md"
+            theme="dark"
+            spotlightColor="#8EB69B"
+            intensity={0.15}
+            spotlightSize={240}
+            softness={0.7}
+            borderGlow={0.6}
+            proximity={80}
+            smoothing={0.3}
+            flare
+            className="p-5"
           >
+            <article className="flex h-full flex-col">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-tint px-2.5 py-1 text-xs font-semibold text-lime-soft">
                 <Tag className="h-3 w-3 text-lime-brand" /> {r.categoryName}
@@ -107,7 +118,8 @@ export function CommunitySection({ requests }: { requests: CommunityCard[] }) {
                 {r.status === "OPEN" ? "Join Group" : "View group"} <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
               </Button>
             </Link>
-          </article>
+            </article>
+          </SpotlightCard>
         );
       })}
       {requests.length === 0 && (

@@ -154,6 +154,7 @@ export default function ParticleText({
     let dpr = 1;
     let particles: Particle[] = [];
     let raf = 0;
+    let visible = true;
     let startTime = performance.now();
     let baseRgb: [number, number, number] = [218, 241, 222];
     let hiRgb: [number, number, number] = [142, 182, 155];
@@ -276,19 +277,14 @@ export default function ParticleText({
     };
 
     const draw = (now: number) => {
+      raf = 0;
+      if (!visible || document.hidden) return;
       const p = propsRef.current;
       const elapsed = now - startTime;
       const tSec = now * 0.001;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-
-      if (p.glow) {
-        ctx.shadowColor = `rgba(${hiRgb[0]}, ${hiRgb[1]}, ${hiRgb[2]}, 0.45)`;
-        ctx.shadowBlur = 6;
-      } else {
-        ctx.shadowBlur = 0;
-      }
 
       const activeRepel = !reduced && (p.trigger === 'always' || pointer.inside);
       const radiusSq = p.repelRadius * p.repelRadius;
@@ -361,11 +357,26 @@ export default function ParticleText({
       }
     };
 
+    const wake = () => {
+      if (!raf && visible && !document.hidden) {
+        raf = requestAnimationFrame(draw);
+      }
+    };
+
     const ro = new ResizeObserver(resize);
     ro.observe(container);
+    const io = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
+      if (visible) wake();
+    });
+    io.observe(container);
+    const onVis = () => {
+      if (!document.hidden && visible) wake();
+    };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     container.addEventListener('pointerleave', onPointerLeave);
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    document.addEventListener('visibilitychange', onVis);
 
     resize();
     raf = requestAnimationFrame(draw);
@@ -373,9 +384,11 @@ export default function ParticleText({
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      io.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerleave', onPointerLeave);
       window.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('visibilitychange', onVis);
     };
   }, [text, fontSize, fontWeight, fontFamily, density]);
 
@@ -385,7 +398,12 @@ export default function ParticleText({
       className={`relative w-full select-none ${className}`}
       style={style}
     >
-      <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="block h-full w-full"
+        style={glow ? { filter: `drop-shadow(0 0 8px ${highlightColor}66)` } : undefined}
+        aria-hidden="true"
+      />
       <span className="sr-only">{text.replace(/\n/g, ' ')}</span>
     </div>
   );

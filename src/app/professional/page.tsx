@@ -19,17 +19,23 @@ export default async function ProfessionalOverviewPage() {
   todayStart.setHours(0, 0, 0, 0);
   const todayEnd = new Date(todayStart.getTime() + 86400000);
 
+  const skillRows = await db.professionalSkill.findMany({
+    where: { professionalId: profile.id },
+    select: { categoryId: true },
+  });
+  const skillCategoryIds = skillRows.map((s) => s.categoryId);
+
   const [todayAppointments, activeJobs, pendingRequests, completedCount, earningsAgg, newRequests] =
     await Promise.all([
       db.booking.count({
         where: { professionalId: profile.id, status: { in: ["SCHEDULED", "RESCHEDULED", "PROFESSIONAL_EN_ROUTE"] }, scheduledAt: { gte: todayStart, lt: todayEnd } },
       }),
       db.booking.count({ where: { professionalId: profile.id, status: { in: ["ACCEPTED", "QUOTATION_SUBMITTED", "QUOTATION_APPROVED", "PROFESSIONAL_EN_ROUTE", "IN_PROGRESS"] } } }),
-      db.booking.count({ where: { professionalId: null, status: "REQUESTED", categoryId: { in: (await db.professionalSkill.findMany({ where: { professionalId: profile.id } })).map((s) => s.categoryId) } } }),
+      db.booking.count({ where: { professionalId: null, status: "REQUESTED", categoryId: { in: skillCategoryIds } } }),
       db.booking.count({ where: { professionalId: profile.id, status: { in: ["COMPLETED", "PAYMENT_CONFIRMED", "REVIEWED"] } } }),
       db.payment.aggregate({ where: { payeeId: dash.user.id, status: "PAID" }, _sum: { amount: true } }),
       db.booking.findMany({
-        where: { professionalId: null, status: "REQUESTED", categoryId: { in: (await db.professionalSkill.findMany({ where: { professionalId: profile.id } })).map((s) => s.categoryId) } },
+        where: { professionalId: null, status: "REQUESTED", categoryId: { in: skillCategoryIds } },
         orderBy: { createdAt: "desc" },
         take: 4,
         include: { service: { select: { name: true } }, customer: { select: { name: true } } },
