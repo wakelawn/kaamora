@@ -16,8 +16,30 @@ else
   mkdir -p /app/db /app/uploads /app/public/uploads
 fi
 
-# Apply Prisma schema to the persistent SQLite database
+# Support external PostgreSQL (e.g., Neon/Supabase on Render Free tier)
+case "${DATABASE_URL:-}" in
+  postgres://*|postgresql://*)
+    echo "PostgreSQL DATABASE_URL detected — generating PostgreSQL Prisma client..."
+    sed -i 's/provider = "sqlite"/provider = "postgresql"/' /app/prisma/schema.prisma
+    bunx prisma generate
+    if [ -d "/app/.next/standalone/node_modules" ]; then
+      rm -rf /app/.next/standalone/node_modules/.prisma
+      cp -r /app/node_modules/.prisma /app/.next/standalone/node_modules/.prisma
+    fi
+    ;;
+esac
+
+# Apply Prisma schema to the database
 bunx prisma db push --skip-generate
+
+# Optional automatic seed on empty DB (useful on Render Free tier where Shell is unavailable)
+if [ "${AUTO_SEED:-}" = "true" ]; then
+  CITY_COUNT="$(bun -e 'import { PrismaClient } from "@prisma/client"; const db = new PrismaClient(); db.city.count().then(c => { console.log(c); process.exit(0); }).catch(() => { console.log(0); process.exit(0); });')"
+  if [ "${CITY_COUNT:-0}" = "0" ]; then
+    echo "Database is empty and AUTO_SEED=true — running seed..."
+    bun scripts/seed.ts
+  fi
+fi
 
 echo "Starting KAAMORA on ${HOSTNAME:-0.0.0.0}:${PORT:-3000}"
 exec bun .next/standalone/server.js

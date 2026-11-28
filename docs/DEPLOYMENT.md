@@ -16,7 +16,21 @@ This repo includes a production multi-stage `Dockerfile`, `docker-entrypoint.sh`
 - **Healthcheck**: `GET /api/health` runs `SELECT 1` against the database and returns `200 { ok: true, status: "healthy" }` (or `503` if DB is unreachable).
 - **Production UI & security**: Demo credential boxes and buildathon banners are automatically hidden when `NODE_ENV=production` (unless `NEXT_PUBLIC_DEMO_MODE=true` is explicitly set). `AUTH_SECRET` is required and fails closed if missing.
 
-### 1. Deploy to Render (one-click Blueprint)
+### 1. Deploy to Render Free ($0/month) + Free Postgres (Neon or Supabase)
+
+1. Create a free PostgreSQL database on [Neon](https://neon.tech) or [Supabase](https://supabase.com) and copy the `postgresql://...` connection string.
+2. Push the repository to GitHub (`git push origin main`).
+3. In Render, click **New + → Web Service**, select the repo, choose **Docker**, and pick the **Free ($0/month)** plan.
+4. Set environment variables:
+   - `NODE_ENV=production`
+   - `DATABASE_URL=<your postgresql://... connection string>`
+   - `UPLOAD_DIR=/tmp/uploads`
+   - `AUTH_SECRET` (click **Generate**)
+   - `AUTO_SEED=true` (seeds Jorhat cities/categories automatically on first boot if the DB is empty)
+5. Set **Health Check Path** to `/api/health` and click **Deploy web service**.
+6. `docker-entrypoint.sh` automatically switches Prisma to `postgresql`, pushes the schema, and seeds on first boot. *(Note: uploaded files on `/tmp` or container disk are ephemeral on Render Free; use a persistent `/data` disk on Starter or external object storage for permanent uploads.)*
+
+### 2. Deploy to Render Paid (Blueprint with Persistent Disk)
 
 1. Push the repository to GitHub.
 2. In Render, choose **New → Blueprint** and select the repo (`render.yaml` is detected automatically).
