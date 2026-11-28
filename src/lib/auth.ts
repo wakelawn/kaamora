@@ -10,13 +10,15 @@ import bcrypt from "bcryptjs";
 import { db } from "@/lib/db";
 import { SESSION_COOKIE, SESSION_MAX_AGE_SECONDS, ROLES, type Role } from "@/lib/constants";
 
-const rawSecret = process.env.AUTH_SECRET;
-if (process.env.NODE_ENV === "production" && !rawSecret) {
-  throw new Error("AUTH_SECRET environment variable must be set in production.");
+function getSecret(): Uint8Array {
+  const rawSecret = process.env.AUTH_SECRET;
+  if (process.env.NODE_ENV === "production" && !rawSecret) {
+    throw new Error("AUTH_SECRET environment variable must be set in production.");
+  }
+  return new TextEncoder().encode(
+    rawSecret ?? "kaamora-dev-secret-change-me-in-production"
+  );
 }
-const secret = new TextEncoder().encode(
-  rawSecret ?? "kaamora-dev-secret-change-me-in-production"
-);
 
 export type SessionPayload = {
   sub: string; // user id
@@ -40,7 +42,7 @@ export async function createSessionToken(payload: SessionPayload): Promise<strin
     .setIssuedAt()
     .setIssuer("kaamora")
     .setExpirationTime(`${SESSION_MAX_AGE_SECONDS}s`)
-    .sign(secret);
+    .sign(getSecret());
 }
 
 export async function setSessionCookie(payload: SessionPayload): Promise<void> {
@@ -66,7 +68,7 @@ export async function getSession(): Promise<SessionPayload | null> {
   const token = store.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secret, { issuer: "kaamora" });
+    const { payload } = await jwtVerify(token, getSecret(), { issuer: "kaamora" });
     if (!payload.sub || !payload.role) return null;
     return {
       sub: payload.sub,

@@ -86,11 +86,13 @@ export default function LoginForm() {
         </Link>
       </p>
 
-      <div className="mt-8 rounded-lg border border-border bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
-        <p className="font-semibold text-cream">Demo accounts (buildathon)</p>
-        <p className="mt-1">customer@demo.kaamora.in · professional@demo.kaamora.in · admin@demo.kaamora.in</p>
-        <p>Password for all: Demo@1234</p>
-      </div>
+      {(process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_DEMO_MODE === "true") && (
+        <div className="mt-8 rounded-lg border border-border bg-muted/50 p-4 text-xs leading-relaxed text-muted-foreground">
+          <p className="font-semibold text-cream">Demo accounts (dev/demo only)</p>
+          <p className="mt-1">customer@demo.kaamora.in · professional@demo.kaamora.in · admin@demo.kaamora.in</p>
+          <p>Password for all: Demo@1234</p>
+        </div>
+      )}
     </div>
   );
 }

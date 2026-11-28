@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: kaamora
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: kaamora-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:/data/db/custom.db
+      - key: UPLOAD_DIR
+        value: /data/uploads
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

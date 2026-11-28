@@ -1,87 +1,76 @@
-# KAAMORA — Making Local Work.
+# KAAMORA
 
-Hyperlocal service marketplace for India's Tier 2 & Tier 3 cities, starting with **Jorhat, Assam**. Connects households, businesses and communities with trusted local professionals — with AI triage, community group bookings, an urgent-repair network and a portable Digital Passport for workers.
+Local skilled-services marketplace for Tier 2 and Tier 3 cities in India (seeded for Jorhat, Assam). Handles service discovery, AI issue triage, line-item quotations, group bookings, urgent dispatch, and worker digital passports.
 
-![brand](public/brand/logo-horizontal.svg)
+## Setup
 
----
-
-## Quick start
+Requires [Bun](https://bun.sh) (or Node 20+).
 
 ```bash
-bun install            # dependencies
-bun run db:generate    # generate Prisma Client
-bun run db:push        # create SQLite schema (Prisma)
-bun run db:seed        # seed Jorhat demo data
-bun run dev            # http://localhost:3000
+bun install
+cp .env.example .env
+bun run db:generate
+bun run db:push
+bun run db:seed
+bun run dev
 ```
 
-### Environment variables
+App runs at `http://localhost:3000`.
 
-Copy `.env` (and keep secrets out of version control in production):
+## Environment Variables
 
-- `DATABASE_URL` — SQLite path for local development (`"file:../db/custom.db"`) or PostgreSQL pooler URL for Supabase.
-- `AUTH_SECRET` — **Required in production** (32+ random bytes, e.g. `openssl rand -hex 32`). Development falls back to a local-only secret.
-- `UPLOAD_DIR` — Optional private directory for verification documents (defaults to `./uploads`).
-- `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` — Optional Razorpay test/live keys; without them, payments run in clearly labelled demo mode.
+| Variable | Required | Default | Notes |
+| --- | --- | --- | --- |
+| `DATABASE_URL` | Yes | `file:../db/custom.db` | SQLite path (relative to `prisma/schema.prisma`) or Postgres URL |
+| `AUTH_SECRET` | Prod only | Dev fallback | 32+ byte random string (`openssl rand -hex 32`) |
+| `UPLOAD_DIR` | No | `./uploads` | Private storage for verification documents |
+| `RAZORPAY_KEY_ID` | No | — | Enables Razorpay test/live orders when paired with secret |
+| `RAZORPAY_KEY_SECRET` | No | — | Enables HMAC payment verification; otherwise runs in demo mode |
 
-Demo accounts (development only, password `Demo@1234` for all):
+## Demo Accounts
+
+Password for all seeded accounts: `Demo@1234`
 
 | Role | Email |
 | --- | --- |
 | Customer | `customer@demo.kaamora.in` |
 | Professional | `professional@demo.kaamora.in` |
-| Administrator | `admin@demo.kaamora.in` |
-| Extra neighbours | `neighbor@demo.kaamora.in`, `neighbor2@demo.kaamora.in` |
+| Admin | `admin@demo.kaamora.in` |
+| Neighbours (Community Fix) | `neighbor@demo.kaamora.in`, `neighbor2@demo.kaamora.in` |
+| Pending verification pro | `parash.gogoi@demo.kaamora.in` |
 
-Other demo professionals: `jitumoni.das@`, `anil.bora@`, `rukminipegu@`, `deep.hazarika@`, `parash.gogoi@demo.kaamora.in` (Parash is **pending verification** for the admin demo).
+## Commands
 
-## What's inside
+```bash
+bun run dev              # Development server on port 3000
+bun run build            # Production standalone build
+bun run start            # Run production build
+bun run lint             # ESLint
+bunx tsc --noEmit        # TypeScript check
+bunx vitest run          # Unit tests
+node scripts/e2e-demo.mjs # End-to-end check against running server
+```
 
-- **Landing page** — Dark emerald-teal frosted-glass design (`#031314`, `#0B2B26`, `#163832`, `#235347`, `#8EB69B`, `#DAF1DE`), interactive `<GradientASCII />` full-page backdrop, `<ParticleText />` hero headline, `<PillNav />` navigation, drag-to-explore trade carousel, numbered directory (`01`–`12`), AI Fix Assistant, Community Fix, How it works, Trust & Safety, Leaflet city-impact map, and FAQ.
-- **Auth** — email/password with bcrypt + JWT (`jose`) `httpOnly` sessions, three roles, edge middleware RBAC, password reset (dev-only token disclosure), professional onboarding with private document upload.
-- **Booking lifecycle** — `REQUESTED → ACCEPTED → QUOTATION_SUBMITTED → QUOTATION_APPROVED → SCHEDULED → PROFESSIONAL_EN_ROUTE → IN_PROGRESS → COMPLETED → PAYMENT_CONFIRMED → REVIEWED` plus `CANCELLED / REJECTED / DISPUTED / RESCHEDULED`. Server-side transition engine with role checks, timeline history, line-item quotations (server-computed totals), demo/Razorpay payments, and reviews with aggregate rating recomputation.
-- **AI Fix Assistant** — multimodal (text/photo/voice) via `z-ai-web-dev-sdk`, strict JSON schema validation, emergency detection (fire/gas/live-wire → hotlines, never repair instructions), rule-based fallback, rate limiting, and persisted conversation history.
-- **Community Fix** — group requests, join with dedupe + capacity, shareable invite links, professional self-assignment, single group quotation with per-household shares, share approval, and coordinated group booking creation.
-- **FixNow** — urgent network for burst pipes, electrical outages, and pump/lock/appliance failures; category whitelist, distance-ranked professionals, race-safe exclusive acceptance (`updateMany` guard on `OPEN`), arrival window from real distance, and linked booking lifecycle.
-- **Digital Passport** — worker ID, verified skills, ratings, portfolio, and QR code linking to the public profile `/p/[passportCode]` (no phone, home address, or documents exposed).
-- **Admin** — verification console with authorized private-doc viewer, user suspension, bookings/community/urgent monitors, category manager, city enablement, analytics, payments ledger, dispute arbitration, platform-wide notification stream, and append-only audit log.
+## Production Deployment (Option B: Docker / Railway / Render)
 
-## Security hardening
+Production container configs are included: `Dockerfile`, `docker-entrypoint.sh`, `railway.toml`, `render.yaml`, and `/api/health`.
 
-- Production fails closed if `AUTH_SECRET` is unset (`src/lib/auth.ts`, `src/middleware.ts`).
-- Razorpay callback verification requires signature fields when `RAZORPAY_KEY_SECRET` is configured and uses `crypto.timingSafeEqual`.
-- Password reset tokens are never returned in API responses in production, and suspended accounts cannot obtain sessions via reset confirmation.
-- Verification document references are strictly UUID-validated and path-traversal-guarded against `UPLOAD_DIR`.
-- Dispute creation enforces booking/community participation before creating a dispute record.
-- Production `500` responses redact internal error messages.
+- Mount a persistent volume at `/data` with `DATABASE_URL=file:/data/db/custom.db`, `UPLOAD_DIR=/data/uploads`, and a generated `AUTH_SECRET`.
+- In `NODE_ENV=production`, demo credential banners are hidden automatically unless `NEXT_PUBLIC_DEMO_MODE=true`.
+- See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Railway, Render, Docker, and Vercel + Supabase instructions.
 
-## Stack
-
-Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · shadcn/ui · WebGL2 (`GradientASCII`) · Canvas2D (`ParticleText`) · GSAP + Framer Motion · Lucide · React Hook Form + Zod · Prisma (SQLite demo / PostgreSQL + PostGIS) · Leaflet/OpenStreetMap · `z-ai-web-dev-sdk` · `qrcode`.
-
-## Repository layout
+## Structure
 
 ```
 src/
-  app/            (marketing) / (auth) / customer / professional / admin / onboarding / api/
-  components/     ui (shadcn) · layout · marketing (PillNav, Hero, ParticleText, GradientASCII, TradeCarousel, ServicesDirectory) · booking · services · dashboards
-  features/       ai-assistant · bookings (state machine engine) · community · professionals · dashboards
-  lib/            auth · constants (state machine) · geo · api helpers · audit · notify
-  schemas/        zod validation
-  middleware.ts   edge RBAC
-prisma/           schema.prisma
-scripts/          seed.ts · e2e-demo.mjs · gen-brand-assets.mjs
-supabase/         migrations (Postgres + PostGIS + RLS path)
-docs/             architecture, demo, deployment, security, testing
-tests/            vitest unit tests
-```
-
-## Verification
-
-```bash
-bunx tsc --noEmit      # TypeScript check
-bun run lint           # ESLint
-bunx vitest run        # Unit tests (17/17)
-bun run build          # Production build
+  app/          App Router pages and API routes
+  components/   UI primitives, marketing sections, booking dialogs, dashboard shell
+  features/     Booking state machine, AI triage engine, community logic
+  lib/          Auth (JWT/bcrypt), Prisma client, geo helpers, rate limiter, audit log
+  schemas/      Zod schemas
+prisma/         SQLite schema
+supabase/       PostgreSQL + PostGIS + RLS migration (production path)
+scripts/        Database seed and E2E verification script
+tests/          Vitest unit tests
+docs/           Architecture, deployment, security, and testing notes
 ```

@@ -2,13 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { jwtVerify } from "jose";
 import { SESSION_COOKIE } from "@/lib/constants";
 
-const rawSecret = process.env.AUTH_SECRET;
-if (process.env.NODE_ENV === "production" && !rawSecret) {
-  throw new Error("AUTH_SECRET environment variable must be set in production.");
+function getSecret(): Uint8Array {
+  const rawSecret = process.env.AUTH_SECRET;
+  if (process.env.NODE_ENV === "production" && !rawSecret) {
+    throw new Error("AUTH_SECRET environment variable must be set in production.");
+  }
+  return new TextEncoder().encode(
+    rawSecret ?? "kaamora-dev-secret-change-me-in-production"
+  );
 }
-const secret = new TextEncoder().encode(
-  rawSecret ?? "kaamora-dev-secret-change-me-in-production"
-);
 
 const ROLE_HOME: Record<string, string> = {
   CUSTOMER: "/customer",
@@ -20,7 +22,7 @@ async function readSession(req: NextRequest) {
   const token = req.cookies.get(SESSION_COOKIE)?.value;
   if (!token) return null;
   try {
-    const { payload } = await jwtVerify(token, secret, { issuer: "kaamora" });
+    const { payload } = await jwtVerify(token, getSecret(), { issuer: "kaamora" });
     return payload as { sub: string; role: string };
   } catch {
     return null;

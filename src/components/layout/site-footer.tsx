@@ -36,9 +36,11 @@ export function SiteFooter() {
             Hyperlocal services for India&apos;s Tier 2 and Tier 3 cities — trusted professionals, community
             bookings and urgent repairs, starting in Jorhat, Assam.
           </p>
-          <p className="inline-flex items-center gap-2 rounded-full bg-olive-forest/60 px-3 py-1.5 text-xs font-medium text-lime-soft">
-            <ShieldCheck className="h-3.5 w-3.5" /> Demo build — data shown is seeded for demonstration
-          </p>
+          {(process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_DEMO_MODE === "true") && (
+            <p className="inline-flex items-center gap-2 rounded-full bg-olive-forest/60 px-3 py-1.5 text-xs font-medium text-lime-soft">
+              <ShieldCheck className="h-3.5 w-3.5" /> Demo build — data shown is seeded for demonstration
+            </p>
+          )}
         </div>
 
         <div>
@@ -106,7 +108,11 @@ export function SiteFooter() {
       <div className="border-t border-olive-line">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-cream/50 sm:flex-row sm:px-6">
           <p>© {new Date().getFullYear()} KAAMORA. Making Local Work.</p>
-          <p>Built for the buildathon — demonstration environment, Jorhat seed data.</p>
+          <p>
+            {process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_DEMO_MODE === "true"
+              ? "Development / Demo environment — Jorhat seed data."
+              : "Jorhat, Assam — Verified Local Services."}
+          </p>
         </div>
       </div>
     </footer>

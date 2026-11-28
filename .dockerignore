@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+uploads
+public/uploads
+*.log
+coverage
+tests
+docs
